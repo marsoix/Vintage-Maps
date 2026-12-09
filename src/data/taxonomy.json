@@ -1,0 +1,82 @@
+{
+  "tags": [
+    {
+      "name": "World Maps & Planispheres",
+      "slug": "world-maps",
+      "description": "Global visions of the earth, from Ptolemaic world maps and Renaissance planispheres to hemisphere diagrams and pole-to-pole projections.",
+      "keywords": ["world", "mappemonde", "planisphere", "planisphère", "hemisph", "orbis", "terra", "globe", "globus", "weltkarte", "erdteil", "universal", "cosmograph", "totius", "universalis"]
+    },
+    {
+      "name": "Regional & Country Maps",
+      "slug": "regional-maps",
+      "description": "Maps of nations, provinces, kingdoms and regions, the bread and butter of the European map trade.",
+      "keywords": ["country", "region", "province", "kingdom", "duchy", "county", "territory", "comté", "grafschaft", "herzogtum", "landkarte", "royaume", "regni", "principality", "state"]
+    },
+    {
+      "name": "City Plans & Views",
+      "slug": "city-plans",
+      "description": "Urban plans, bird's-eye views and fortification surveys of towns and cities.",
+      "keywords": ["city", "town", "ville", "stadt", "plan of", "plan de", "pianta", "ciudad", "urbis", "city map", "city plan", "stadtplan", "plattegrond", "veduta", "view of", "prospect", "befestigung", "fortification", "siege plan"]
+    },
+    {
+      "name": "Nautical Charts",
+      "slug": "nautical-charts",
+      "description": "Sea charts, portolan-style coastlines and harbour surveys made for navigation.",
+      "keywords": ["sea chart", "chart", "nautical", "portolan", "harbour", "harbor", "hafen", "coast", "côte", "costa", "ocean", "navigation", "seekarte", "segelkarte", "admiralty", "gulf", "golfe", "mer "]
+    },
+    {
+      "name": "Atlases & Map Books",
+      "slug": "atlases",
+      "description": "Bound collections of maps, from grand folio atlases to pocket guides.",
+      "keywords": ["atlas", "atlante", "sammelband", "tabula", "corpus", "album", "volume", "map book", "blätter", "tafel", "pocket atlas", "handatlas", "schulatlas"]
+    },
+    {
+      "name": "Topographic Surveys",
+      "slug": "topographic-surveys",
+      "description": "Measured terrain, contour sheets and national surveys produced by military and civil engineers.",
+      "keywords": ["topographic", "topographique", "topographisch", "survey", "vermessung", "triangulation", "contour", "scale", "levé", "generalstab", "ordnance", "geological", "geognost", "relief", "terrain", "höhen"]
+    },
+    {
+      "name": "Celestial & Cosmological",
+      "slug": "celestial-maps",
+      "description": "Star charts, lunar maps and cosmographical diagrams that place the earth within the heavens.",
+      "keywords": ["celestial", "astronom", "star", "stern", "constellation", "planet", "moon", "mond", "luna", "solar", "zodiac", "sphere", "sphaera", "heaven", "himmel", "globe céleste", "planisphaerium"]
+    },
+    {
+      "name": "Railway & Route Maps",
+      "slug": "railway-route-maps",
+      "description": "Route diagrams for railways, canals, roads and stagecoach lines.",
+      "keywords": ["railway", "railroad", "eisenbahn", "chemin de fer", "route", "road", "strasse", "canal", "ligne", "strecke", "itinerary", "poste", "stage", "transit", "tramway", "bahn", "reisekarte"]
+    },
+    {
+      "name": "Military & Campaign Maps",
+      "slug": "military-maps",
+      "description": "Battle plans, campaign maps and defensive surveys from Europe's wars.",
+      "keywords": ["military", "militar", "campaign", "campagne", "feldzug", "battle", "schlacht", "bataille", "belagerung", "krieg", "guerre", "army", "armee", "defence", "fortress", "festung", "front"]
+    },
+    {
+      "name": "Travel & Exploration",
+      "slug": "travel-exploration",
+      "description": "Maps made for travellers, emigrants and expeditions, often folded into pocket guides.",
+      "keywords": ["travel", "voyage", "reise", "tourism", "tourist", "exploration", "expédition", "expedition", "guide", "baedeker", "pilgrim", "discovery", "entdeckung", "colonial", "colonisation"]
+    },
+    {
+      "name": "Decorative Cartography",
+      "slug": "decorative-cartography",
+      "description": "Maps as objects of beauty: allegorical cartouches, ornate borders and hand-coloured vignettes.",
+      "keywords": ["decorative", "cartouche", "allegor", "ornament", "illustrated", "handcolored", "hand-coloured", "panorama", "vignette", "pictorial", "emblem", "curios"]
+    },
+    {
+      "name": "Estate & Cadastral Maps",
+      "slug": "estate-cadastral",
+      "description": "Property boundaries, estate surveys and tax maps that record land ownership in detail.",
+      "keywords": ["cadastral", "kadaster", "kataster", "estate", "domaine", "property", "grundstück", "parcelle", "flurkarte", "manor", "seigneurie", "land registry", "ownership", "gemarkung"]
+    },
+    {
+      "name": "Ancient & Classical Geography",
+      "slug": "ancient-geography",
+      "description": "Reconstructions of the ancient world, Ptolemy's geography and maps of classical places.",
+      "keywords": ["ptolemy", "ptolemäus", "ancient", "antiqua", "roman", "römisch", "classical", "klassisch", "orbis terrarum", "antiquité", "graecia", "imperium", "historical map", "historische karte"]
+    }
+  ]
+}
