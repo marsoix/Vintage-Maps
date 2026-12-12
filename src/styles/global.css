@@ -218,6 +218,189 @@
     border: 1px solid var(--line);
     box-shadow: 0 18px 40px -34px color-mix(in srgb, var(--ink) 60%, transparent);
   }
+
+  /* Display & print editions: CSS-only frame preview. */
+  .print-preview {
+    --print-frame: #23211b;
+    --print-frame-edge: #3b362c;
+    --print-mat: #f4eddc;
+    --print-mat-rule: #cbbd9f;
+  }
+
+  .print-preview:has(#print-frame-wood:checked) {
+    --print-frame: #6f4a2a;
+    --print-frame-edge: #8a5f36;
+    --print-mat: #f7efdd;
+    --print-mat-rule: #d8c6a3;
+  }
+
+  .print-preview:has(#print-frame-parchment:checked) {
+    --print-frame: #cdbb95;
+    --print-frame-edge: #b3a17c;
+    --print-mat: #efe6cf;
+    --print-mat-rule: #c3b28a;
+  }
+
+  .print-preview-head {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+  }
+
+  .print-swatch {
+    align-items: center;
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    gap: 0.45rem;
+    letter-spacing: 0.08em;
+    padding: 0.45rem 0.65rem;
+    text-transform: uppercase;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .print-swatch:hover {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+
+  .print-swatch-chip {
+    border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+    display: inline-block;
+    height: 0.8rem;
+    width: 0.8rem;
+  }
+
+  .print-swatch-chip--matte {
+    background: #23211b;
+  }
+
+  .print-swatch-chip--wood {
+    background: #6f4a2a;
+  }
+
+  .print-swatch-chip--parchment {
+    background: #cdbb95;
+  }
+
+  .print-preview:has(#print-frame-matte:checked) label[for='print-frame-matte'],
+  .print-preview:has(#print-frame-wood:checked) label[for='print-frame-wood'],
+  .print-preview:has(#print-frame-parchment:checked) label[for='print-frame-parchment'] {
+    background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .print-preview:has(#print-frame-matte:focus-visible) label[for='print-frame-matte'],
+  .print-preview:has(#print-frame-wood:focus-visible) label[for='print-frame-wood'],
+  .print-preview:has(#print-frame-parchment:focus-visible) label[for='print-frame-parchment'] {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .print-stage {
+    align-items: center;
+    background:
+      radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--surface-strong) 70%, transparent), transparent 24rem),
+      var(--paper-deep);
+    border: 1px solid var(--line);
+    display: flex;
+    justify-content: center;
+    margin-top: 1.1rem;
+    min-height: 18rem;
+    padding: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  .print-frame {
+    background: var(--print-frame);
+    border: 1px solid var(--print-frame-edge);
+    box-shadow:
+      0 1.5rem 3rem -2.2rem color-mix(in srgb, var(--ink) 60%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, #ffffff 8%, transparent);
+    padding: clamp(0.7rem, 1.8vw, 1.15rem);
+    transition:
+      background-color 240ms ease,
+      border-color 240ms ease,
+      box-shadow 240ms ease;
+  }
+
+  .print-mat {
+    background: var(--print-mat);
+    border: 1px solid var(--print-mat-rule);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, #ffffff 55%, transparent),
+      inset 0 14px 28px -24px color-mix(in srgb, #000000 60%, transparent);
+    padding: clamp(0.9rem, 2.4vw, 2rem);
+    transition:
+      background-color 240ms ease,
+      border-color 240ms ease;
+  }
+
+  .print-mat img {
+    box-shadow: 0 0.35rem 1rem -0.4rem color-mix(in srgb, #000000 40%, transparent);
+    display: block;
+    height: auto;
+    margin-inline: auto;
+    max-height: clamp(16rem, 56vh, 34rem);
+    max-width: 100%;
+    width: auto;
+  }
+
+  .print-offer {
+    align-items: flex-start;
+    background: color-mix(in srgb, var(--surface) 45%, transparent);
+    border: 1px solid var(--line);
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .print-offer:hover {
+    background: var(--surface);
+    border-color: var(--line-strong);
+    transform: translateX(2px);
+  }
+
+  .print-offer-index {
+    color: var(--ochre);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    padding-top: 0.3rem;
+  }
+
+  .print-offer-arrow {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1;
+    padding-top: 0.2rem;
+    transition:
+      color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .print-offer:hover .print-offer-arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
 }
 
 @keyframes rise {
@@ -246,5 +429,20 @@
 
   .map-frame {
     transition: none;
+  }
+
+  .print-frame,
+  .print-mat,
+  .print-offer,
+  .print-offer-arrow {
+    transition: none;
+  }
+
+  .print-offer:hover {
+    transform: none;
+  }
+
+  .print-offer:hover .print-offer-arrow {
+    transform: none;
   }
 }

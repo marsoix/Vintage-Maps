@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DisplayEditions from '../../components/DisplayEditions.astro';
 import MapTile from '../../components/MapTile.astro';
 import PinLink from '../../components/PinLink.astro';
 import { SITE } from '../../config/site';
@@ -171,6 +172,8 @@ const imageAlt = `${item.title}${item.year ? `, ${item.year}` : ''}${item.countr
         </div>
       </div>
     </div>
+
+    <DisplayEditions item={item} />
 
     {
       related.length > 0 && (

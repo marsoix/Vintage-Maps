@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CollectionPrintCallout from '../../components/CollectionPrintCallout.astro';
 import Gallery from '../../components/gallery/Gallery';
 import { SITE } from '../../config/site';
 import {
@@ -115,5 +116,7 @@ const indexShards =
         </div>
       )
     }
+
+    <CollectionPrintCallout collection={collection} />
   </section>
 </BaseLayout>
