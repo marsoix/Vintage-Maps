@@ -1,0 +1,230 @@
+{
+  "meta": {
+    "source": "Wikidata (Q559411) and Wikipedia REST API",
+    "qid": "Q559411",
+    "generatedAt": "2026-12-23T19:57:35.157Z",
+    "note": "Structured facts, the encyclopedic summary and a short historical-context note are cached here so the article renders without external requests."
+  },
+  "person": {
+    "name": "William Smith",
+    "description": "English lexicographer (1813–1893)",
+    "aliases": [
+      "Sir William Smith",
+      "William George Smith",
+      "William Smith"
+    ],
+    "birth": {
+      "iso": "1813-05-20",
+      "display": "May 20, 1813",
+      "calendar": "Gregorian",
+      "precision": 11
+    },
+    "death": {
+      "iso": "1893-10-07",
+      "display": "October 7, 1893",
+      "calendar": "Gregorian",
+      "precision": 11
+    },
+    "birthPlace": {
+      "name": "Municipal Borough of Enfield",
+      "wikidata": "Q1952823",
+      "description": "former local government district in the UK"
+    },
+    "deathPlace": {
+      "name": "London",
+      "wikidata": "Q84",
+      "description": "capital and largest city of England and the United Kingdom"
+    },
+    "birthPlaces": [
+      {
+        "name": "London",
+        "wikidata": "Q84",
+        "description": "capital and largest city of England and the United Kingdom"
+      },
+      {
+        "name": "Municipal Borough of Enfield",
+        "wikidata": "Q1952823",
+        "description": "former local government district in the UK"
+      }
+    ],
+    "deathPlaces": [
+      {
+        "name": "London",
+        "wikidata": "Q84",
+        "description": "capital and largest city of England and the United Kingdom"
+      }
+    ],
+    "citizenship": [
+      {
+        "name": "United Kingdom of Great Britain and Ireland",
+        "wikidata": "Q174193",
+        "description": "historical sovereign state (1801–1922)"
+      },
+      {
+        "name": "United Kingdom",
+        "wikidata": "Q145",
+        "description": "island country in north-west Europe"
+      }
+    ],
+    "occupations": [
+      {
+        "name": "lexicographer",
+        "wikidata": "Q14972848",
+        "description": "writer, editor, or compiler of dictionaries"
+      },
+      {
+        "name": "linguist",
+        "wikidata": "Q14467526",
+        "description": "language scholar specialized in linguistics"
+      },
+      {
+        "name": "classical philologist",
+        "wikidata": "Q16267607",
+        "description": "person studying ancient Greek or Latin texts"
+      },
+      {
+        "name": "writer",
+        "wikidata": "Q36180",
+        "description": "person who uses written words to communicate ideas and to produce literary works"
+      },
+      {
+        "name": "translator",
+        "wikidata": "Q333634",
+        "description": "person who translates written text from one language to another"
+      },
+      {
+        "name": "literary editor",
+        "wikidata": "Q2516852",
+        "description": "editor in a press editorial department, publishing house or similar organization who deals with aspects concerning literature and books, especially reviews"
+      }
+    ],
+    "fields": [
+      {
+        "name": "lexicography",
+        "wikidata": "Q184524",
+        "description": "study of the sum collection of all words in a language"
+      }
+    ],
+    "notableWorks": [
+      {
+        "name": "Dictionary of Greek and Roman Antiquities",
+        "wikidata": "Q783118",
+        "description": "encyclopedia"
+      },
+      {
+        "name": "Dictionary of Greek and Roman Geography",
+        "wikidata": "Q742042",
+        "description": "classical dictionary"
+      },
+      {
+        "name": "Dictionary of Greek and Roman Biography and Mythology",
+        "wikidata": "Q1210336",
+        "description": "encyclopedia/biographical dictionary"
+      },
+      {
+        "name": "A Dictionary of Christian Biography, Literature, Sects and Doctrines: Being a Continuation of 'The Dictionary of the Bible'",
+        "wikidata": "Q116165803",
+        "description": "dictionary"
+      },
+      {
+        "name": "Smith's Bible Dictionary",
+        "wikidata": "Q7544840",
+        "description": "book by William Smith"
+      }
+    ],
+    "educatedAt": [
+      {
+        "name": "University College London",
+        "wikidata": "Q193196",
+        "description": "public research university in London, England, United Kingdom"
+      }
+    ],
+    "employers": [],
+    "spouses": [],
+    "children": [],
+    "languages": [
+      {
+        "name": "English",
+        "wikidata": "Q1860",
+        "description": "West Germanic language"
+      }
+    ],
+    "workLocations": [],
+    "awards": [
+      {
+        "name": "Knight Bachelor",
+        "wikidata": "Q833163",
+        "description": "title granted to a man who has been knighted by the British monarch but not as a member of one of the organised orders of chivalry"
+      }
+    ],
+    "commonsImages": [
+      {
+        "file": "George Reid - William Smith lexicographer.jpeg",
+        "page": "https://commons.wikimedia.org/wiki/File:George_Reid_-_William_Smith_lexicographer.jpeg",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/George_Reid_-_William_Smith_lexicographer.jpeg",
+        "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/George_Reid_-_William_Smith_lexicographer.jpeg?width=960"
+      },
+      {
+        "file": "Sir William Smith lexicographer 1.PNG",
+        "page": "https://commons.wikimedia.org/wiki/File:Sir_William_Smith_lexicographer_1.PNG",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Sir_William_Smith_lexicographer_1.PNG",
+        "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Sir_William_Smith_lexicographer_1.PNG?width=960"
+      }
+    ]
+  },
+  "wikipedia": {
+    "title": "William Smith (lexicographer)",
+    "description": "English lexicographer (1813–1893)",
+    "extract": "Sir William Smith was an English lexicographer. He became known for his advances in the teaching of Greek and Latin in schools.",
+    "url": "https://en.wikipedia.org/wiki/William_Smith_(lexicographer)",
+    "thumbnail": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sir_William_Smith_lexicographer_1.PNG/330px-Sir_William_Smith_lexicographer_1.PNG",
+      "width": 330,
+      "height": 394
+    },
+    "originalImage": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Sir_William_Smith_lexicographer_1.PNG",
+      "width": 623,
+      "height": 743
+    },
+    "revision": "1384311033",
+    "timestamp": "2026-11-07T17:43:28Z"
+  },
+  "historicalContext": {
+    "period": "Victorian Britain, 1813–1893",
+    "summary": "Smith’s career ran through the reform of classical teaching in British schools, the expansion of cheap printing and the growth of London as a publishing center. His dictionaries, schoolbooks, the Quarterly Review and his work for the Royal Literary Fund placed him at the center of Victorian scholarly publishing, while the classical world he codified was being reshaped by German research and by archaeology.",
+    "relatedEvents": [
+      "Reform of classical teaching in British schools and the rise of the school dictionary",
+      "Expansion of John Murray’s publishing list under John Murray III",
+      "Growth of the Victorian periodical press and the Quarterly Review",
+      "Professionalization of classical scholarship in Britain and Germany",
+      "Public debates over copyright and literary charities in the 1870s"
+    ]
+  },
+  "sameAs": [
+    "https://www.wikidata.org/wiki/Q559411",
+    "https://en.wikipedia.org/wiki/William_Smith_(lexicographer)",
+    "https://commons.wikimedia.org/wiki/Category:William_Smith_(lexicographer)",
+    "https://openlibrary.org/authors/OL840316A/William_Smith"
+  ],
+  "sitelinks": {
+    "commonswiki": {
+      "title": "Category:William Smith (lexicographer)"
+    },
+    "dewiki": {
+      "title": "William Smith (Lexikograf)"
+    },
+    "enwiki": {
+      "title": "William Smith (lexicographer)"
+    },
+    "enwikisource": {
+      "title": "Author:William Smith (1813-1893)"
+    },
+    "eswiki": {
+      "title": "William Smith (lexicógrafo)"
+    },
+    "frwiki": {
+      "title": "William Smith (lexicographe)"
+    }
+  }
+}

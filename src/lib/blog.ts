@@ -4,6 +4,7 @@
  * All third-party data (Europeana, Wikidata/Wikipedia, Open Library) is fetched
  * once at development time by `scripts/fetch-mercator.mjs` and committed as
  * static JSON in src/data/blog/. Nothing here calls an API at request time.
+ * Editorial data for the William Smith essay lives in blog-william-smith.ts.
  */
 import europeanaJson from '../data/blog/mercator-europeana.json';
 import wikidataJson from '../data/blog/mercator-wikidata.json';
@@ -108,10 +109,11 @@ export const mercatorPost: BlogPostMeta = {
 
 export const blogTopics = [
   { label: 'World maps', href: '/collections/world-maps/' },
+  { label: 'Ancient geography', href: '/collections/ancient-geography/' },
   { label: 'Atlases', href: '/collections/atlases/' },
   { label: 'Nautical charts', href: '/collections/nautical-charts/' },
-  { label: '16th century', href: '/collections/16th-century/' },
-  { label: '17th century', href: '/collections/17th-century/' },
+  { label: '19th century', href: '/collections/19th-century/' },
+  { label: 'City plans', href: '/collections/city-plans/' },
 ];
 
 /** Section navigation. `id` values must match the headings in the article page. */

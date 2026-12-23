@@ -1,0 +1,1323 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MapTile from '../../components/MapTile.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ArticleToc from '../../components/blog/ArticleToc.astro';
+import EuropeanaGallery from '../../components/blog/EuropeanaGallery.astro';
+import { SITE } from '../../config/site';
+import { getMapById } from '../../lib/maps';
+import { getCollectionBySlug } from '../../lib/collections';
+import { breadcrumbJsonLd } from '../../lib/seo';
+import {
+  smithAssets,
+  smithBibliography,
+  smithEuropeana,
+  smithFaq,
+  smithPost as post,
+  smithSources,
+  smithTimeline,
+  smithToc,
+} from '../../lib/blog-william-smith';
+import { faqJsonLd, smithArticleJsonLd, smithPersonJsonLd } from '../../lib/blog-seo';
+import { amazonSearchUrl } from '../../lib/amazon';
+
+const canonical = new URL(`/blog/${post.slug}/`, SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: 'William Smith', href: `/blog/${post.slug}/` },
+];
+const jsonLd = [
+  smithArticleJsonLd(canonical),
+  smithPersonJsonLd(canonical),
+  faqJsonLd(smithFaq, canonical),
+  breadcrumbJsonLd(crumbs),
+];
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+const publishedLabel = formatDate(post.datePublished);
+const modifiedLabel = formatDate(post.dateModified);
+
+const hero = smithAssets.hero;
+const portrait = smithAssets.portrait;
+const engraving = smithAssets.engraving;
+
+const highlights = smithEuropeana.highlights;
+const findHighlight = (prefix: string) => highlights.find((item) => item.displayTitle.startsWith(prefix));
+const geographyVol1 = findHighlight('Dictionary of Greek and Roman Geography, vol. I');
+const pnyx = findHighlight('Plan of the Pnyx');
+
+const featuredMaps = post.featuredMapIds
+  .map((id) => getMapById(id))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+const collectionPitches: Record<string, string> = {
+  'ancient-geography': 'Reconstructions of the ancient world, from Ptolemaic and Roman geography to nineteenth-century school atlases.',
+  atlases: 'Bound atlases and atlas plates, including the visual compendia that carried ancient geography into classrooms.',
+  '19th-century': 'Maps from Smith’s own century, when engraved reference works and school atlases reached a mass readership.',
+  'city-plans': 'Urban plans and bird’s-eye views, like the city plans engraved for Smith’s Dictionary of Greek and Roman Geography.',
+  'regional-maps': 'Maps of nations, provinces and regions — the bread and butter of the nineteenth-century map trade.',
+};
+const relatedCollections = post.relatedCollectionSlugs
+  .map((slug) => ({ slug, collection: getCollectionBySlug(slug), pitch: collectionPitches[slug] ?? '' }))
+  .filter((entry): entry is { slug: string; collection: NonNullable<typeof entry.collection>; pitch: string } =>
+    Boolean(entry.collection),
+  );
+
+const topTopicLinks = [
+  { label: 'Ancient geography', href: '/collections/ancient-geography/' },
+  { label: 'Atlases', href: '/collections/atlases/' },
+  { label: '19th century', href: '/collections/19th-century/' },
+  { label: 'City plans', href: '/collections/city-plans/' },
+];
+
+const recommendedBooks = smithBibliography.recommended.map((book) => ({
+  ...book,
+  amazonUrl: amazonSearchUrl(`${book.title} ${book.authors[0] ?? ''}`.trim()),
+}));
+const historicalWorks = smithBibliography.historical;
+---
+
+<BaseLayout
+  title={post.seoTitle}
+  description={post.description}
+  image={post.ogImage}
+  imageAlt={post.ogImageAlt}
+  type="article"
+  canonical={canonical}
+  publishedTime={post.datePublished}
+  modifiedTime={post.dateModified}
+  articleSection={post.category}
+  tags={post.tags}
+  jsonLd={jsonLd}
+>
+  <!-- ============================== HERO ============================== -->
+  <header class="border-b border-line">
+    <div class="mx-auto max-w-[1440px] px-5 py-9 sm:px-8 sm:py-12">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div class="max-w-4xl">
+          <p class="eyebrow">Blog · {post.category}</p>
+          <h1 class="display-title mt-4 text-[clamp(2.5rem,5.6vw,4.9rem)]">
+            William <span class="italic text-accent">Smith</span>: The Lexicographer Who Put the Ancient World in Order
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{post.dek}</p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          By <span class="text-ink">{post.author.name}</span>
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Published <time datetime={post.datePublished} class="text-ink">{publishedLabel}</time>
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          <span class="text-ink">{post.readingMinutes} min</span> read
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Updated <time datetime={post.dateModified}>{modifiedLabel}</time>
+        </p>
+      </div>
+
+      <div class="mt-5 flex flex-wrap gap-2">
+        {topTopicLinks.map((topic) => <a href={topic.href} class="chip">{topic.label}</a>)}
+      </div>
+    </div>
+  </header>
+
+  <div>
+    <!-- ============================== HERO FIGURE ============================== -->
+    <div class="mx-auto max-w-[1440px] px-5 pt-8 sm:px-8 sm:pt-10">
+      <figure class="paper-note p-3 sm:p-5">
+        <img
+          src={hero.src}
+          alt={hero.alt}
+          width={hero.width}
+          height={hero.height}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          class="h-auto w-full"
+        />
+        <figcaption class="mt-4 flex flex-col gap-1 border-t border-line px-1 pt-3 text-[13px] leading-relaxed text-muted sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          <span class="max-w-4xl">
+            <span class="text-ink">The Peutinger Table</span>, the ancient Roman road map, in the engraving published in
+            Nicolas Bergier’s <em>Histoire des grands chemins de l’Empire romain</em> (1728). Its compressed, schematic world
+            of seas, roads and staging posts is the kind of ancient geography that Smith’s <em>Dictionary of Greek and Roman
+            Geography</em> set out to explain.
+          </span>
+          <a
+            href={hero.source}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent"
+          >
+            {hero.credit} ↗
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- ============================== TL;DR + KEY FACTS ============================== -->
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8">
+      <div class="mx-auto mt-10 grid max-w-5xl gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <section aria-labelledby="tldr-heading" class="paper-note p-5 sm:p-7">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="tldr-heading" class="eyebrow">TL;DR · Summary</h2>
+            <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">3 sentences</span>
+          </div>
+          <p class="mt-3 font-display text-xl leading-relaxed tracking-tight text-ink sm:text-[1.32rem] sm:leading-[1.55]">
+            Sir William Smith (1813–1893) was an English schoolmaster, lexicographer and editor who organized the Greek
+            and Roman world into a series of dictionaries that became standard reference works in Victorian Britain and
+            beyond. His <em>Dictionary of Greek and Roman Antiquities</em> (1842), <em>Dictionary of Greek and Roman
+            Biography and Mythology</em> (1844–49) and <em>Dictionary of Greek and Roman Geography</em> (1854–57) combined
+            original scholarship by dozens of contributors with maps, plans and wood engravings — and his schoolbooks,
+            Bible dictionaries and <em>Principia</em> series carried classical learning to a much wider public. The first
+            <em>Oxford Classical Dictionary</em> (1949) was hailed as “the new Smith,” and although modern scholarship has
+            moved far beyond his nineteenth-century framework, his works remain in the public domain and still offer a
+            remarkably detailed map of how the Victorians understood antiquity.
+          </p>
+        </section>
+
+        <section aria-labelledby="key-facts-heading" class="paper-note p-5 sm:p-7">
+          <h2 id="key-facts-heading" class="eyebrow">Key facts</h2>
+          <table class="mt-3 w-full border-collapse text-left text-sm leading-snug">
+            <caption class="sr-only">Key facts about William Smith (1813–1893)</caption>
+            <tbody class="divide-y divide-line">
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Born
+                </th>
+                <td class="py-2.5">May 20, 1813 · Enfield, Middlesex, England</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Died
+                </th>
+                <td class="py-2.5">October 7, 1893, aged 80 · London, England (buried at Highgate Cemetery)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Nationality
+                </th>
+                <td class="py-2.5">English; British subject of the United Kingdom of Great Britain and Ireland</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Education
+                </th>
+                <td class="py-2.5">
+                  Madras House school, Hackney; University College London (Greek and Latin prizes); Gray’s Inn (1830)
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Occupations
+                </th>
+                <td class="py-2.5">Schoolmaster, lexicographer, classical editor, translator, journal editor</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Classical dictionaries
+                </th>
+                <td class="py-2.5">
+                  <em>Antiquities</em> (1842) · <em>Biography and Mythology</em> (3 vols., 1844–49) · <em>Geography</em> (2
+                  vols., 1854–57)
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Bible &amp; church
+                </th>
+                <td class="py-2.5">
+                  <em>Dictionary of the Bible</em> (1860–63) · <em>Christian Antiquities</em> (1875–80) · <em>Christian
+                  Biography</em> (1877–87)
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Maps &amp; atlases
+                </th>
+                <td class="py-2.5">
+                  <em>An Atlas of Ancient Geography, Biblical and Classical</em>, completed 1875 with Sir George Grove
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Publisher
+                </th>
+                <td class="py-2.5">Taylor and Walton, then John Murray (London); Harper &amp; Brothers and Little, Brown in the U.S.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Other posts
+                </th>
+                <td class="py-2.5">
+                  Classical examiner, University of London (1853–69); editor, <em>Quarterly Review</em> (1867–93);
+                  registrar, Royal Literary Fund (from 1869)
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Honors
+                </th>
+                <td class="py-2.5">D.C.L. Oxford (1870) and Dublin (1890); knighted in 1892</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Legacy
+                </th>
+                <td class="py-2.5">
+                  The <em>Oxford Classical Dictionary</em> (1949) was hailed as “the new Smith”; his works remain in the
+                  public domain and online
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- ============================== BODY + ASIDE ============================== -->
+      <div class="mx-auto mt-14 grid max-w-5xl gap-12 pb-16 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
+        <article class="article-body min-w-0">
+          <details class="paper-note mb-10 p-5 lg:hidden">
+            <summary class="eyebrow cursor-pointer select-none">In this guide · {smithToc.length} sections</summary>
+            <ol class="not-prose mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
+              {
+                smithToc.map((item, index) => (
+                  <li>
+                    <a href={`#${item.id}`} class="flex gap-2 text-muted transition-colors hover:text-accent">
+                      <span class="pt-0.5 font-mono text-[10px] tabular-nums text-ochre" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+          </details>
+
+          <p class="text-[1.15rem] leading-[1.75] text-ink sm:text-[1.22rem]">
+            If Gerardus Mercator gave the early modern world a new way to draw the globe, William Smith gave the
+            nineteenth century a new way to look it up. The <a href="/blog/gerardus-mercator/">Flemish mapmaker’s 1569
+            projection</a> turned a sphere into a straight-line chart; three centuries later, a London schoolmaster and
+            editor turned the whole of Greek and Roman antiquity — its laws, gods, cities, battles, writers and diseases —
+            into a shelf of dictionaries that any serious reader could consult.
+          </p>
+          <p>
+            Smith is easy to underestimate because he did not fit the romantic image of the solitary scholar. He never
+            held a university chair. He wrote no single masterpiece in the sense that Newton, Darwin or Gibbon did. What
+            he did was organize: he spotted what English readers needed, recruited the best specialists he could find,
+            wrote large parts himself, kept contributors to deadlines, commissioned illustrations, and sold the results
+            through some of the most enterprising publishers of the age. In doing so he created the modern classical
+            reference work in English.
+          </p>
+
+          <!-- 1 -->
+          <section>
+            <h2 id="who-was-william-smith">Who was William Smith?</h2>
+            <p>
+              Sir William Smith was an English lexicographer, classical scholar and editor, born in Enfield in 1813 and
+              active until his death in 1893. In the history of classical scholarship he occupies a peculiar position:
+              he was not one of the great researchers who reshaped the discipline in the nineteenth century, yet for
+              two generations of readers in Britain, the United States and the empire, his dictionaries <em>were</em>
+              classical scholarship. If you wanted to know what a Roman toga looked like, who was who in Greek myth, or
+              where Actium stood, you reached for Smith.
+            </p>
+
+            <figure class="paper-note p-3 sm:float-right sm:mb-6 sm:ml-8 sm:w-60">
+              <img
+                src={portrait.src}
+                alt={portrait.alt}
+                width={portrait.width}
+                height={portrait.height}
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full"
+              />
+              <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                Sir George Reid’s portrait of William Smith, painted before 1893 and reproduced in <em>The Quarterly
+                Review</em> in 1909.
+                <a
+                  href={portrait.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                >
+                  Public domain · Wikimedia Commons ↗
+                </a>
+              </figcaption>
+            </figure>
+
+            <p>
+              His contemporaries saw him as a force of nature. “His name will always be associated with a revival of
+              classical teaching in this country,” wrote Edgar Cardew Marchant in the <em>Dictionary of National
+              Biography</em> shortly after Smith’s death. The judgment is generous but not idle: Smith’s reference
+              books, school editions and language courses reached hundreds of thousands of pupils and helped to make
+              “classics” a mass-school subject in the Victorian age.
+            </p>
+
+            <blockquote>
+              <p>
+                “His name will always be associated with a revival of classical teaching in this country.”
+              </p>
+              <footer>
+                E. C. Marchant, <em>Dictionary of National Biography</em>, 1898
+              </footer>
+            </blockquote>
+
+            <h3 id="what-smith-is-known-for">What Smith is known for</h3>
+            <ul>
+              <li>
+                <strong>The classical dictionaries.</strong> <em>A Dictionary of Greek and Roman Antiquities</em> (1842),
+                the <em>Dictionary of Greek and Roman Biography and Mythology</em> (1844–49) and the <em>Dictionary of Greek
+                and Roman Geography</em> (1854–57) — three overlapping encyclopedias of the ancient world.
+              </li>
+              <li>
+                <strong>Schoolbooks and language courses.</strong> The “smaller” dictionaries from 1850, the <em>Principia
+                </em> series of Latin and Greek textbooks from 1853, the Student’s Manuals of History and Literature, and
+                his 1,200-page Latin–English Dictionary of 1855.
+              </li>
+              <li>
+                <strong>Biblical and ecclesiastical reference works.</strong> <em>A Dictionary of the Bible</em>
+                (1860–63), <em>A Dictionary of Christian Antiquities</em> (1875–80) with Samuel Cheetham, and <em>A
+                Dictionary of Christian Biography, Literature, Sects and Doctrines</em> (1877–87) with Henry Wace.
+              </li>
+              <li>
+                <strong>Maps and atlases.</strong> Woodcut maps and city plans inside the <em>Geography</em>, and the
+                <em>Atlas of Ancient Geography, Biblical and Classical</em> (completed 1875) with Sir George Grove.
+              </li>
+              <li>
+                <strong>Editing on a grand scale.</strong> His annotated eight-volume edition of Gibbon (1854–55), and
+                the editorship of the <em>Quarterly Review</em> from 1867 until his death.
+              </li>
+            </ul>
+            <p>
+              The common thread is not a single subject but a method: take a large field of knowledge, break it into
+              alphabetical entries, commission experts, illustrate it lavishly, and make it affordable enough to be
+              bought by schools and middle-class households. Smith did not invent the dictionary; he turned it into an
+              engine for organizing the past.
+            </p>
+          </section>
+
+          <!-- 2 -->
+          <section>
+            <h2 id="early-life">Early life: Enfield, Hackney and university</h2>
+            <h3 id="a-nonconformist-upbringing">A Nonconformist upbringing</h3>
+            <p>
+              William Smith was born on May 20, 1813, in Enfield, then a market town north of London, and was the eldest
+              son of William Smith and his wife. The household belonged to the Protestant Dissenting, or Nonconformist,
+              tradition — English Protestants outside the Church of England — and young William was at first intended
+              for a theological career. His younger brother Philip Smith later became well known enough to have his own
+              notice in the <em>Dictionary of National Biography</em>.
+            </p>
+            <p>
+              Smith attended the Madras House school of John Allen at Hackney, where the curriculum gave him a thorough
+              grounding in Latin and Greek. The Dissenting academies and private schools of the period were often
+              stronger in classical languages and modern subjects than their reputation suggested, and Smith’s later
+              concern with clear teaching and affordable textbooks can be traced back to his own experience as a pupil.
+            </p>
+
+            <h3 id="law-classics-and-university-college">Law, classics and University College</h3>
+            <p>
+              Instead of entering the ministry, Smith was articled to a London solicitor. Law did not hold him. In his
+              spare hours he taught himself classics so effectively that when he entered University College London he
+              carried off first prizes in both Greek and Latin. He was entered at Gray’s Inn on May 8, 1830, but soon
+              abandoned legal study for a mastership at University College School, then under the lively classical
+              teacher Thomas Hewitt Key. It was from Key, the 1898 memoir notes, that Smith learned many of the
+              principles he later applied in his grammars and exercise books.
+            </p>
+            <p>
+              Teaching gave him a window into what pupils actually needed, and writing gave him an entry into the London
+              publishing world. He contributed articles to the <em>Penny Cyclopædia</em>, edited Plato’s <em>Apology</em>
+              and selections from Tacitus, and began to see that the market for accurate, well-organized classical
+              information was much larger than the small circle of university-trained scholars. In 1834 he married Mary
+              Crump, daughter of James Crump of Birmingham, and settled into the life of a London schoolmaster with
+              literary ambitions.
+            </p>
+          </section>
+
+          <!-- 3 -->
+          <section>
+            <h2 id="antiquities-1842">The Dictionary of Greek and Roman Antiquities (1842)</h2>
+            <p>
+              Smith’s first great dictionary appeared in 1842, published in London by Taylor and Walton. Its subject was
+              not persons or places but the material and institutional texture of ancient life: law, religion,
+              architecture, warfare, agriculture, dress, cooking, money, ships, medicine and daily manners. Much of the
+              text was written by Smith himself, and the book immediately established his name.
+            </p>
+
+            <h3 id="what-antiquities-covered">What the Antiquities covered</h3>
+            <p>
+              The <em>Dictionary of Greek and Roman Antiquities</em> was an ambitious act of cultural translation. Each
+              entry explained an ancient practice or object in the light of written sources and surviving monuments, and
+              the pages were illustrated with hundreds of wood engravings: plans of houses and temples, cuts of tools and
+              weapons, diagrams of phalanxes and warships, drawings of inscriptions and coins. For a reader who knew the
+              words but not the world — <em>toga</em>, <em>trireme</em>, <em>insula</em>, <em>comitium</em> — the
+              dictionary supplied the missing pictures.
+            </p>
+            <p>
+              The scale was enormous. The work runs well over a million words in its various editions, and Smith kept
+              revising it: an improved and enlarged second edition appeared in 1848, and a third edition prepared with
+              William Wayte and George E. Marindin was published in 1890, roughly doubling the length of the original.
+              Marchant later observed that for more than half a century it held its own as the best work of its kind
+              English scholarship had produced.
+            </p>
+
+            <h3 id="from-antiquities-to-biography">From Antiquities to Biography</h3>
+            <p>
+              The <em>Antiquities</em> also revealed a business truth that shaped the rest of Smith’s life: a well-edited
+              classical dictionary could sell far beyond the universities. Abridgements and school versions followed, including
+              <em>A Smaller Dictionary of Greek and Roman Antiquities</em>, first published in 1853 and reprinted for
+              decades. Before long Smith was planning companion volumes on the people and places that the first
+              dictionary kept mentioning but could not contain.
+            </p>
+            <p>
+              The result was the most productive decade of his career. Between 1844 and 1857 he launched two more great
+              dictionaries, began his schoolbook series, and consolidated his partnership with the publisher John Murray
+              — the house that would remain his principal publisher for the rest of his life.
+            </p>
+          </section>
+
+          <!-- 4 -->
+          <section>
+            <h2 id="biography-mythology">Biography and Mythology: a who’s who of antiquity</h2>
+            <p>
+              The <em>Dictionary of Greek and Roman Biography and Mythology</em> appeared in three volumes between 1844
+              and 1849, with more than 3,700 pages. If the <em>Antiquities</em> explained how Greeks and Romans lived,
+              the <em>Biography</em> told readers who they were: poets and philosophers, generals and emperors, gods and
+              heroes, artists and courtesans. It is still one of the most complete biographical dictionaries of classical
+              antiquity ever compiled in English.
+            </p>
+
+            <h3 id="thirty-five-contributors">Thirty-five contributors</h3>
+            <p>
+              Smith did not write this work alone. The title page announced that it was “by various writers,” and the
+              preface lists thirty-five contributors besides the editor, who also supplied many unsigned articles. The
+              team was a remarkable cross-section of early Victorian scholarship: Henry Liddell, later co-author of the
+              great Greek–English lexicon; Benjamin Jowett, soon to be Master of Balliol; George Long, editor and
+              translator of many classical texts; Henry Hart Milman, church historian and Dean of St Paul’s; the
+              mathematician and logician Augustus De Morgan; the poet Arthur Hugh Clough; and the German-born classicist
+              Leonhard Schmitz, who wrote many of the mythological entries and helped to bring German methods to English
+              readers.
+            </p>
+            <p>
+              The presence of scholars from Oxford, Cambridge, Rugby School and the University of Bonn gave the book a
+              range that no single author could have matched. Smith’s role was to decide the shape of the whole, divide
+              the alphabet, smooth the styles, and keep the volumes moving through the press. The result was a work that
+              felt authoritative precisely because it was collective.
+            </p>
+
+            <h3 id="what-the-dictionary-contains">What the dictionary contains</h3>
+            <p>
+              Smith intended the biographies to be comprehensive. In his preface he promised “the names of all persons
+              of any importance which occur in the Greek and Roman writers, from the earliest times down to the
+              extinction of the Western Empire in the year 476 of our era,” and onward to the fall of Constantinople in
+              1453. Articles often cite the ancient sources in detail, note variant traditions, and summarize the views of
+              modern scholarship from the Renaissance to the 1840s.
+            </p>
+            <p>
+              That makes the dictionary a rich but uneven instrument. It was indispensable for the factual questions that
+              depend on literary sources, and modern classicists still quote it with respect — a 2013 review called it
+              “still surprisingly useful.” But it also carries the blind spots of its time. Troy and Knossos still
+              appeared as figures of legend rather than excavated Bronze Age sites; discoveries such as Aristotle’s
+              <em>Constitution of the Athenians</em>, the decipherment of Linear B and the great expansion of Greek
+              epigraphy lay in the future. The <em>Biography</em> is therefore best read as a Victorian portrait of
+              antiquity: learned, lucid and confident, but bounded by what a scholar in 1849 could know.
+            </p>
+          </section>
+
+          <!-- 5 -->
+          <section>
+            <h2 id="geography-dictionary">The Dictionary of Greek and Roman Geography</h2>
+            <p>
+              The last of Smith’s three great classical dictionaries is also the one closest to a map archive’s heart.
+              The <em>Dictionary of Greek and Roman Geography</em> was first published in 1854, with the second volume
+              following in 1857. It is a gazetteer of the ancient world: every country, region, town, city, river,
+              mountain and people that a diligent reader was likely to meet in Greek and Latin literature — and in the
+              Bible.
+            </p>
+
+            {
+              geographyVol1 && (
+                <figure class="paper-note p-3 sm:float-right sm:mb-6 sm:ml-8 sm:w-48">
+                  <a href={geographyVol1.europeanaUrl} target="_blank" rel="noopener noreferrer" class="block bg-paper-deep">
+                    <img
+                      src={geographyVol1.preview}
+                      alt="Title page of the first volume of Smith’s Dictionary of Greek and Roman Geography, 1856"
+                      loading="lazy"
+                      decoding="async"
+                      class="mx-auto h-auto max-h-80 w-auto object-contain"
+                    />
+                  </a>
+                  <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                    Title page of the first volume of the <em>Geography</em>, 1856 printing, in the Austrian National
+                    Library.
+                    <a
+                      href={geographyVol1.europeanaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                    >
+                      {geographyVol1.credit} · Europeana ↗
+                    </a>
+                  </figcaption>
+                </figure>
+              )
+            }
+
+            <p>
+              In his preface Smith was explicit about the purpose of the work. The dictionary, he wrote, was “designed
+              mainly to illustrate the Greek and Roman writers, and to enable a diligent student to read them in the
+              most profitable manner.” This was geography in the service of reading. A note on a battle in Xenophon or a
+              journey in the Acts of the Apostles was only intelligible if the reader could picture the terrain, the
+              distances and the neighboring peoples; the <em>Geography</em> supplied that picture in alphabetical order.
+            </p>
+
+            <h3 id="two-volumes-1854-1857">Two volumes, 1854–1857</h3>
+            <p>
+              The first volume runs from <em>Abacaenum</em> to <em>Hytanis</em> and appeared in 1854; the second, from
+              <em>Iabadius</em> to <em>Zymethus</em>, completed the work in 1857. The two volumes are massive, closely
+              argued and still surprisingly readable. Each entry places a place in its historical landscape, cites the
+              ancient authors who mention it, and weighs the conflicting identifications proposed by travelers,
+              antiquaries and geographers. The work was reissued in later editions and facsimiles, and was last reissued
+              in 2005 — a remarkable afterlife for a mid-Victorian reference book.
+            </p>
+
+            <h3 id="places-people-and-maps">Places, peoples and maps</h3>
+            <p>
+              The <em>Geography</em> reflects the world of nineteenth-century classical learning. Its contributors drew
+              on the grand tradition of German historical geography, on the travels and surveys of British and French
+              scholars in the eastern Mediterranean, and on a rapidly growing body of inscriptions and excavation
+              reports. For places associated with the Bible, the dictionary doubled as a historical geography of the Holy
+              Land, tracing the routes of the patriarchs, the kingdoms of Israel and Judah, and the journeys of Paul.
+            </p>
+            <p>
+              That combination of classical and biblical geography helps explain the book’s long reach. It was used by
+              schoolboys preparing for Oxford and Cambridge, by clergymen reading their Greek Testaments, by armchair
+              travelers following the campaigns of Alexander or Caesar, and by mapmakers who needed to know which ancient
+              names belonged on a map of the eastern Mediterranean.
+            </p>
+
+            <h3 id="maps-and-plans-in-the-geography">Maps and plans in the Geography</h3>
+            <p>
+              Smith’s dictionaries did not merely describe places; they showed them. The <em>Geography</em> was
+              illustrated with maps and with detailed ground plans of famous cities and sanctuaries. The British Library’s
+              digitized copy preserves a remarkable set of these engravings, from the harbor and ruins of Cnidus to the
+              walls of Paestum, the peninsula of Constantinople, the gulf of Actium and the Pnyx at Athens. Each plan is
+              keyed to the text, so that a reader can move between a passage in Thucydides or Plutarch and the numbered
+              or lettered spaces of the site itself.
+            </p>
+
+            {
+              pnyx && (
+                <figure class="paper-note p-3 sm:float-left sm:mb-6 sm:mr-8 sm:w-52">
+                  <a href={pnyx.europeanaUrl} target="_blank" rel="noopener noreferrer" class="block bg-paper-deep">
+                    <img
+                      src={pnyx.preview}
+                      alt="Engraved ground plan of the Pnyx at Athens from Smith’s Dictionary of Greek and Roman Geography"
+                      loading="lazy"
+                      decoding="async"
+                      class="mx-auto h-auto max-h-80 w-auto object-contain"
+                    />
+                  </a>
+                  <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                    Plan of the Pnyx, Athens, engraved for the <em>Geography</em> and digitized by the British Library.
+                    <a
+                      href={pnyx.europeanaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                    >
+                      {pnyx.credit} · Europeana ↗
+                    </a>
+                  </figcaption>
+                </figure>
+              )
+            }
+
+            <p>
+              Eight of those British Library plates are reproduced in the gallery below, and they show how Smith’s
+              editors thought about ancient places: as sites to be measured, rebuilt in the mind and compared with the
+              surviving ruins. The archive’s own <a href="/collections/ancient-geography/">ancient and classical geography
+              collection</a> follows the same instinct across five centuries of mapmaking, from a 1582 reconstruction of
+              ancient Rome (<a href="/map/antiqua-urbis-perfecta-imago-accuratissime-delineata-iux-f004f5/">Antiqua urbis
+              perfecta imago</a>) to the <a href="/map/plan-de-jerusalem-au-tems-de-jesus-christ-721da1/">1841 Plan
+              de Jerusalem</a> and an 1884 school map of the ancient world (<a href="/map/orbis-terrarum-antiquus-in-scholarum-usum-descriptus-b78112/">Orbis terrarum antiquus</a>).
+              For a Renaissance predecessor to this visual antiquarianism, see how <a href="/blog/gerardus-mercator/">Mercator
+              re-engraved Ptolemy’s maps in 1578</a>; Smith’s contributors were working in a tradition that went back far
+              beyond the Victorians.
+            </p>
+          </section>
+
+          <!-- 6 -->
+          <section>
+            <h2 id="bible-and-church">The Bible Dictionary and the Christian dictionaries</h2>
+            <p>
+              In the 1860s Smith turned from the pagan classical world to the world of the Bible and the early Church.
+              The result was a second trilogy of reference works that, if anything, reached an even larger popular
+              audience than his classical dictionaries. They show how seamlessly classical learning, biblical
+              scholarship and church history were woven together in the Victorian mind.
+            </p>
+
+            <h3 id="dictionary-of-the-bible">A Dictionary of the Bible</h3>
+            <p>
+              <em>A Dictionary of the Bible</em> was published in three volumes between 1860 and 1863 (older reference
+              works often date the set to 1860–65). Its full title describes the scope: “comprising its antiquities,
+              biography, geography, and natural history.” Smith assembled a distinguished team, including Bishop Harold
+              Browne, J. B. Lightfoot, B. F. Westcott and other Cambridge scholars, and the work combined close attention
+              to the Hebrew and Greek texts with the kind of archaeological and geographical detail that Victorian
+              readers loved.
+            </p>
+            <p>
+              The dictionary was a publishing phenomenon. It was condensed as <em>A Concise Dictionary of the Bible</em>
+              (1865) and <em>A Smaller Dictionary of the Bible</em> (1866), expanded as <em>A Comprehensive Dictionary of
+              the Bible</em> (1868), reprinted in four volumes in Boston in 1871, and revised by F. N. and M. A. Peloubet
+              in 1884. Its popular name, “Smith’s Bible Dictionary,” survived long after the original books had passed
+              out of copyright — a rare case of an editor’s surname becoming a household brand. The archive’s <a href="/map/geography-of-the-bible-87f555/">1846 Geography of the Bible</a>,
+              published in New York only a few years before Smith’s own dictionary, shows the same appetite for maps that
+              made the biblical past legible.
+            </p>
+
+            <h3 id="christian-antiquities">Dictionary of Christian Antiquities</h3>
+            <p>
+              <em>A Dictionary of Christian Antiquities</em> (1875–1880), edited with Archdeacon Samuel Cheetham, was
+              conceived as a companion to the Bible dictionary. Its two volumes covered the institutions, worship, art,
+              architecture, discipline and archaeology of the early and medieval Church: churches and altars, vestments
+              and liturgies, councils and monastic orders, catacombs and inscriptions. It drew on the same mixture of
+              textual scholarship and material evidence that had made the <em>Antiquities</em> so useful for classical
+              readers.
+            </p>
+
+            <h3 id="christian-biography">Dictionary of Christian Biography</h3>
+            <p>
+              Even larger was <em>A Dictionary of Christian Biography, Literature, Sects and Doctrines</em> (1877–1887),
+              edited with Henry Wace. Four volumes surveyed the writers, theologians and heretics of the early and
+              medieval Church, from the apostolic fathers to the schoolmen, and traced the major controversies and sects
+              in long synthetic articles. The work extended Smith’s alphabetical method to the whole of ecclesiastical
+              history. Its family tree ran on into the twentieth century: a one-volume revision edited by Wace and William
+              C. Piercy appeared in 1911 as <em>A Dictionary of Christian Biography and Literature to the End of the Sixth
+              Century</em>, and was later reprinted as <em>A Dictionary of Early Christian Biography</em>.
+            </p>
+            <p>
+              Meanwhile the French-reading public met Smith’s classical dictionaries through the <em>Dictionnaire de
+              biographie, mythologie, géographie anciennes</em> (Paris, 1865), translated in large part from his English
+              by M. N. Theil and illustrated with nearly a thousand engravings after the antique. Several of Smith’s
+              works were also translated or adapted in Germany and the United States — evidence that his model of the
+              illustrated alphabetical reference work had become an international standard.
+            </p>
+          </section>
+
+          <!-- 7 -->
+          <section>
+            <h2 id="atlas-and-schoolbooks">The Atlas, schoolbooks and the classroom</h2>
+            <p>
+              The scholarly dictionaries made Smith’s reputation, but his schoolbooks made his fortune and spread his
+              influence furthest. He understood, better than almost any editor of his generation, that classical
+              learning in the nineteenth century was becoming a mass enterprise, and that mass teaching required cheap,
+              portable, carefully graduated books.
+            </p>
+
+            <h3 id="principia-and-school-dictionaries">Principia and the school dictionaries</h3>
+            <p>
+              Smith began publishing his “smaller” school dictionaries in 1850. In 1853, working with the publisher John
+              Murray, he launched the <em>Principia</em> series — graded Latin and Greek courses built on graduated
+              exercises, clear rules and constant practice. The series marked a real advance in the school teaching of
+              ancient languages and was widely imitated by other publishers. A parallel <em>Student’s Manuals of History
+              and Literature</em> followed, and Smith wrote the Greek history volume himself: his <em>History of Greece,
+              from the Earliest Times to the Roman Conquest</em>, first published in 1854 and reprinted in New York in
+              1855.
+            </p>
+            <p>
+              Language dictionaries completed the classroom package. His <em>Latin–English Dictionary</em>, completed in
+              1855 and based on the work of Forcellini and Freund, ran to more than 1,200 pages and was reissued for some
+              35 years; later editions were expanded with Theophilus D. Hall. A companion <em>Smaller Latin–English
+              Dictionary</em>, an <em>English–Latin Dictionary</em> and smaller classical dictionaries kept the firm of
+              John Murray busy for decades. Smith’s books were not simply abridged versions of his larger works: they were
+              carefully redesigned for pupils, with shorter entries, clearer typography and a lower price.
+            </p>
+
+            <h3 id="atlas-ancient-geography">An Atlas of Ancient Geography</h3>
+            <p>
+              Maps were central to this educational project. In 1875 Smith completed <em>An Atlas of Ancient Geography,
+              Biblical and Classical</em>, prepared with Sir George Grove — later famous as the first editor of <em>Grove’s
+              Dictionary of Music and Musicians</em>. The biblical maps were drawn from recent surveys of the Holy Land,
+              while the classical maps were drawn by Dr. Charles Müller, one of the most respected historical geographers
+              of the day. The atlas supplied the visual framework that the dictionaries and school histories assumed: the
+              Mediterranean and Near East as a connected stage for Greek, Roman and biblical history.
+            </p>
+            <p>
+              The archive’s <a href="/collections/atlases/">atlases collection</a> and <a href="/collections/19th-century/">nineteenth-century collection</a>
+              show how the same visual language spread through commercial map publishing. School atlases, historical
+              wall maps and illustrated gazetteers turned ancient geography into a shared mental furniture. A map such as
+              the archive’s <a href="/map/orbis-terrarum-antiquus-in-scholarum-usum-descriptus-b78112/">1884 Orbis terrarum
+              antiquus</a>, explicitly made “for the use of schools,” belongs to the same world as Smith’s atlas: the
+              conviction that a student who could see the ancient world on a single sheet could understand its history
+              more easily.
+            </p>
+
+            <h3 id="selling-scholarship">Selling scholarship to the Victorian public</h3>
+            <p>
+              The economics of these projects were as important as their scholarship. Large dictionaries were expensive
+              to produce: contributors had to be paid, engravings commissioned, type set and corrected, and volumes
+              marketed to schools and private buyers. When the original publishers of the dictionaries ran into
+              difficulties, John Murray stepped in and took a share in the undertaking; the partnership gave Smith a
+              stable commercial home and made his books a fixture of the Victorian book trade.
+            </p>
+            <p>
+              Smith’s success shows that reference publishing was not a genteel sideline but a large and competitive
+              industry. School boards, examination requirements, the growth of the middle-class home library and the
+              expansion of print all created demand for reliable digests of classical knowledge. Smith met that demand
+              with a consistent formula — authoritative contributors, exhaustive breadth, clear layout and illustrations —
+              and applied it to field after field.
+            </p>
+          </section>
+
+          <!-- 8 -->
+          <section>
+            <h2 id="how-smith-worked">How Smith worked: editor as impresario</h2>
+            <p>
+              The secret of Smith’s productivity was that he treated editing as a creative and entrepreneurial act. He
+              chose the subjects, designed the alphabets, divided the labor, set the tone and kept the whole machine
+              running. His own prose was clear and serviceable, but his deeper talent was for choosing people and getting
+              the best out of them. Marchant’s memoir lists the qualities that contemporaries noticed: a quick
+              discernment of what the public needed, a gift for choosing assistants, skill as an organizer, and “tact,
+              judgment, and courtesy” that enabled him to work with men of very different tempers and opinions.
+            </p>
+            <p>
+              He was also an innovative publisher’s partner. He understood that a dictionary is never just a book: it is a
+              system of cross-references, illustrations, abbreviations and conventions that make random access possible.
+              The wood engravings in the <em>Antiquities</em>, the citation habits of the <em>Biography</em>, the plans and
+              maps in the <em>Geography</em>, and the graded exercises of the <em>Principia</em> were all design choices
+              aimed at the reader’s needs. Smith’s editorial intelligence lay in making a huge cooperative work feel like
+              a single, trustworthy voice.
+            </p>
+            <p>
+              That achievement had its costs. Collaborative reference books are uneven by nature, and Smith’s name on the
+              title page inevitably concentrated credit on the editor at the expense of the thirty-five scholars who
+              wrote the <em>Biography</em> or the contributors who supplied the <em>Geography</em>. But his model also made
+              careers: contributors such as Liddell and Schmitz became closely identified with the works they helped to
+              build, and the project trained a generation of English classical scholars in exact reference conventions that
+              they carried into their own teaching and editing.
+            </p>
+          </section>
+
+          <!-- 9 -->
+          <section>
+            <h2 id="quarterly-review-and-honors">The Quarterly Review, honors and last years</h2>
+            <h3 id="editor-of-the-quarterly-review">Editor of the Quarterly Review</h3>
+            <p>
+              In 1867, at the age of 54, Smith became editor of the <em>Quarterly Review</em>, the long-running London
+              quarterly that had been founded in 1809 and had become one of the most influential periodicals of the
+              nineteenth century. He held the post until his death and, according to the <em>1911 Encyclopædia
+              Britannica</em>, directed it “with marked success,” his memory, accuracy, tact and courtesy fitting him
+              unusually well for the work. The appointment confirmed his arrival at the center of London literary life:
+              he was now not only a maker of reference books but an arbiter of what the educated public read and thought.
+            </p>
+            <p>
+              His other honors and offices trace the same rise. From 1853 to 1869 he was classical examiner at the
+              University of London, and on his retirement he joined its Senate. He sat on the copyright commission of
+              1875 and for several years served as registrar of the Royal Literary Fund, the charity for impoverished
+              authors. He was a member of the informal London dining club known simply as “The Club,” and he collected
+              honorary degrees: a D.C.L. from Oxford in 1870, a D.C.L. from Dublin in 1890, an LL.D. from Glasgow and a
+              Ph.D. from Leipzig.
+            </p>
+
+            <h3 id="knighthood-and-death">Knighthood and death</h3>
+            <p>
+              In 1892, the year before his death, Smith accepted a knighthood. According to his <em>Dictionary of
+              National Biography</em> notice he did so reluctantly, at the age of 79, after a career spent mostly behind
+              the editor’s desk rather than in the public eye. He died in London on October 7, 1893, and was
+              buried in a family grave on the eastern side of Highgate Cemetery. The <em>Graphic</em> published an
+              engraved portrait of him on October 14, 1893, based on a photograph taken in Munich; it shows the same
+              round spectacles, high forehead and dark coat that appear in Sir George Reid’s painted portrait.
+            </p>
+
+            <figure class="paper-note p-3 sm:float-left sm:mb-6 sm:mr-8 sm:w-52">
+              <img
+                src={engraving.src}
+                alt={engraving.alt}
+                width={engraving.width}
+                height={engraving.height}
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full"
+              />
+              <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                Engraved portrait of William Smith published in <em>The Graphic</em> on October 14, 1893, a week after his
+                death.
+                <a
+                  href={engraving.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                >
+                  Public domain · Wikimedia Commons ↗
+                </a>
+              </figcaption>
+            </figure>
+
+            <p>
+              His final years were not idle. The third edition of the <em>Antiquities</em>, revised and enlarged by
+              William Wayte and George E. Marindin, had appeared in 1890, roughly doubling the length of the original
+              book, and he continued to preside over the <em>Quarterly Review</em> almost to the end. Obituaries
+              remembered not a remote scholar but a genial, hard-working man of letters whose name had become synonymous
+              with reliable classical reference.
+            </p>
+          </section>
+
+          <!-- 10 -->
+          <section>
+            <h2 id="legacy">Smith’s legacy in classics and geography</h2>
+            <p>
+              Smith’s direct influence faded as the twentieth century brought new discoveries, new methods and new
+              reference works. But the shape of the classical reference book in English — the single-volume dictionary,
+              the multi-volume encyclopedia of antiquity, the atlas of the ancient world — remains recognizably his.
+            </p>
+
+            <h3 id="the-new-smith">“The new Smith”: the Oxford Classical Dictionary</h3>
+            <p>
+              The clearest tribute came in 1949, when Oxford University Press published the first edition of the
+              <em>Oxford Classical Dictionary</em>. Reviewers immediately hailed it as “the new Smith.” The comparison was
+              apt: like Smith’s works, the <em>OCD</em> was an alphabetical, multi-author reference work designed for
+              students and general readers, and like Smith’s works it became a standard possession of every serious
+              classicist. The fourth edition (2012) and its companion volumes still follow the format Smith established,
+              even as their scholarship has been transformed.
+            </p>
+
+            <h3 id="public-domain-afterlife">Public-domain afterlife</h3>
+            <p>
+              Because Smith’s books were published before 1900, they are now in the public domain and have had an
+              energetic digital afterlife. Their full texts are available through digital libraries and the Perseus
+              Digital Library; Open Library records hundreds of editions and reprints; and the <em>Dictionary of Greek
+              and Roman Geography</em> was reissued in print as recently as 2005. Teachers still use Smith’s articles as
+              clear introductions to obscure places and cults, and historians of scholarship treat his dictionaries as a
+              record of Victorian classical knowledge at its most ambitious.
+            </p>
+
+            <h3 id="limits-and-criticism">Limits and criticism</h3>
+            <p>
+              That record has real limits. Smith’s dictionaries were written before the great archaeological discoveries
+              of the late nineteenth and twentieth centuries, before the decipherment of Linear B, and before the modern
+              critical study of epigraphy, papyrology and social history. Their perspective is that of the liberal
+              Victorian scholar: learned, moralizing, often Eurocentric, and inclined to treat the classical tradition as
+              a single story of civilization. The <em>Biography</em> dismissed Troy and Knossos as minstrels’ fantasies;
+              the <em>Geography</em> reflects the maps and frontiers of its own age as much as those of antiquity.
+            </p>
+            <p>
+              Yet those limitations are precisely why the books remain valuable. They are not a neutral window onto
+              Greece and Rome; they are a detailed map of how one influential strand of the Victorian world imagined
+              Greece and Rome, and of the machinery — contributors, publishers, illustrators, schoolmasters — that made
+              that imagination available to millions of readers. Read alongside modern scholarship, they are both a tool
+              and a historical document. And for anyone interested in the visual culture of ancient geography, Smith’s
+              maps and plans are a reminder that the classical past has always been reconstructed with pen, rule and
+              engraving as much as with text.
+            </p>
+          </section>
+
+          <AdSlot placement="in-article" class="my-12" label="Advertisement" />
+
+          <!-- 11 -->
+          <section>
+            <h2 id="books">William Smith in print: books and editions</h2>
+            <p>
+              The reading list below was drawn from Open Library and begins with modern reference works and scholarship
+              for English-speaking readers, followed by Smith’s own publications and later editions for anyone who wants
+              to go deeper. Each book links to its Open Library record; the “Search on Amazon” links are affiliate links
+              that help support the archive at no extra cost to you.
+            </p>
+
+            <h3 id="recommended-books">Modern reference and scholarship</h3>
+            <ul class="not-prose mt-6 space-y-4">
+              {
+                recommendedBooks.map((book) => (
+                  <li class="paper-note flex gap-4 p-4 sm:gap-5 sm:p-5">
+                    {book.coverUrl ? (
+                      <a
+                        href={book.olUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="block shrink-0 self-start bg-paper-deep"
+                        aria-label={`${book.title} — Open Library record`}
+                      >
+                        <img
+                          src={book.coverUrl}
+                          alt={`Cover of ${book.title}`}
+                          loading="lazy"
+                          decoding="async"
+                          class="h-auto w-[74px] border border-line sm:w-[86px]"
+                        />
+                      </a>
+                    ) : (
+                      <div
+                        class="flex h-32 w-[74px] shrink-0 flex-col justify-between border border-line bg-paper-deep p-2 sm:w-[86px]"
+                        aria-hidden="true"
+                      >
+                        <span class="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">{book.year ?? 'Book'}</span>
+                        <span class="font-display text-2xl leading-none text-ochre">“</span>
+                        <span class="font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-muted">
+                          Vintage Maps Archive
+                        </span>
+                      </div>
+                    )}
+                    <div class="min-w-0 flex-1">
+                      <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-ochre">
+                        {book.year} · {book.category}
+                      </p>
+                      <h4 class="mt-1 font-display text-xl font-medium leading-snug tracking-tight text-ink">
+                        <a href={book.olUrl} target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent">
+                          {book.title}
+                        </a>
+                      </h4>
+                      <p class="mt-1 text-sm leading-relaxed text-muted">
+                        {`${book.authors.join(', ')}${book.publisher ? ` · ${book.publisher}` : ''}${book.place ? `, ${book.place}` : ''}`}
+                      </p>
+                      <p class="mt-2 text-[15px] leading-relaxed text-muted">{book.note}</p>
+                      <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[9px] uppercase tracking-[0.12em]">
+                        <a
+                          href={book.olUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-accent hover:underline"
+                        >
+                          Open Library record ↗
+                        </a>
+                        <a
+                          href={book.amazonUrl}
+                          target="_blank"
+                          rel="sponsored nofollow noopener noreferrer"
+                          class="text-muted hover:text-accent hover:underline"
+                        >
+                          Search on Amazon ↗
+                        </a>
+                      </p>
+                      {book.isbn13 && (
+                        <p class="mt-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+                          ISBN {book.isbn13}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <h3 id="historical-works">Smith’s works, early editions and facsimiles</h3>
+            <ol class="not-prose mt-6 divide-y divide-line border-y border-line">
+              {
+                historicalWorks.map((work) => (
+                  <li class="grid gap-2 py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:gap-5">
+                    <p class="pt-1 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-ochre">
+                      {work.year}
+                      {work.editionYear && (
+                        <>
+                          <br />
+                          <span class="text-muted">ed. {work.editionYear}</span>
+                        </>
+                      )}
+                    </p>
+                    <div>
+                      <h4 class="font-display text-lg font-medium leading-snug tracking-tight text-ink">
+                        <a href={work.olUrl} target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent">
+                          {work.title}
+                        </a>
+                      </h4>
+                      <p class="mt-1 text-[13px] leading-relaxed text-muted">
+                        {`${work.authors.join(', ')}${work.publisher ? ` · ${work.publisher}` : ''}${work.place ? `, ${work.place}` : ''}`}
+                      </p>
+                      <p class="mt-1.5 text-[15px] leading-relaxed text-muted">{work.note}</p>
+                      <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.12em]">
+                        <a
+                          href={work.olUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-accent hover:underline"
+                        >
+                          Open Library record ↗
+                        </a>
+                      </p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-muted">
+              Bibliographic data and cover images from Open Library. Titles, imprints and dates of early printed books
+              follow the catalog records and may vary between copies.
+            </p>
+          </section>
+
+          <!-- 12 -->
+          <section>
+            <h2 id="gallery">Gallery: Smith’s dictionaries in European collections</h2>
+            <p>
+              Search Europeana, the European Union’s shared cultural heritage platform, for the person “William Smith,”
+              and the <a href="https://www.europeana.eu/en/collections/person/168187-william-smith" target="_blank" rel="noopener noreferrer">Europeana
+              person collection</a> returns 13 records linked to his agent entity. Several are editions of his
+              dictionaries digitized by the Austrian National Library and the National Library of Spain; the rest are
+              records that do not belong to his works, including four eighteenth-century Livy volumes and a Gaelic audio
+              recording. Targeted searches for his dictionaries add further editions and a remarkable series of map plates
+              from a British Library copy of the <em>Dictionary of Greek and Roman Geography</em>.
+            </p>
+            <p>
+              Seventeen highlights from 23 cached records are gathered below, grouped by theme. Each image is linked to its
+              Europeana record and contributing institution, and each carries its own rights statement; some are public
+              domain, while others are released under Creative Commons licenses or no-known-copyright labels, so check
+              before reusing an image. Every record shown here — title, institution, media type, preview image, credit and
+              rights — was cached at build time from the Europeana Search API, so the page makes no search requests when
+              you open it.
+            </p>
+            <EuropeanaGallery
+              groups={smithEuropeana.groups}
+              highlights={smithEuropeana.highlights}
+              totalRecords={smithEuropeana.meta.fetched}
+              entityUrl="https://www.europeana.eu/en/collections/person/168187-william-smith"
+              rightsNote={smithEuropeana.meta.rightsNote}
+            />
+          </section>
+
+          <!-- 13 -->
+          <section>
+            <h2 id="timeline">Timeline of William Smith’s life and works</h2>
+            <p>A chronological overview of Smith’s life, publications and afterlife.</p>
+            <ol class="not-prose relative mt-8 space-y-0 border-l border-line pl-6 sm:pl-8">
+              {
+                smithTimeline.map((entry) => (
+                  <li class="relative pb-8 last:pb-0">
+                    <span
+                      class="absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-paper bg-ochre sm:-left-[2.35rem]"
+                      aria-hidden="true"
+                    />
+                    <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ochre">{entry.year}</p>
+                    <h3 class="mt-1 font-display text-xl font-medium leading-snug tracking-tight text-ink sm:text-[1.35rem]">
+                      {entry.title}
+                    </h3>
+                    <p class="mt-1.5 text-[15px] leading-relaxed text-muted sm:text-base">{entry.body}</p>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+
+          <!-- 14 -->
+          <section>
+            <h2 id="faq">Frequently asked questions about William Smith</h2>
+            <p>
+              Short answers to the questions readers ask most about Smith, his classical dictionaries and his place in the
+              history of scholarship.
+            </p>
+            <div class="not-prose mt-8 divide-y divide-line border-y border-line">
+              {
+                smithFaq.map((item, index) => (
+                  <div class="grid gap-2 py-5 sm:grid-cols-[2rem_minmax(0,1fr)] sm:gap-4">
+                    <span class="pt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ochre" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div>
+                      <h3 id={item.id} class="scroll-mt-28 font-display text-xl font-medium leading-snug tracking-tight text-ink">
+                        {item.question}
+                      </h3>
+                      <p class="mt-2 text-base leading-relaxed text-muted">{item.answer}</p>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- 15 -->
+          <section>
+            <h2 id="sources">Sources and credits</h2>
+            <p>
+              The facts in this article were checked against the sources below and cached at build time. Where the
+              article draws on Wikipedia, attribution is given under its Creative Commons Attribution-ShareAlike license.
+            </p>
+            <ul class="not-prose mt-6 space-y-4">
+              {
+                smithSources.map((source) => (
+                  <li class="border-l-2 border-line pl-4">
+                    <a
+                      href={source.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-display text-lg font-medium text-ink hover:text-accent"
+                    >
+                      {source.label} ↗
+                    </a>
+                    <p class="mt-1 text-sm leading-relaxed text-muted">{source.note}</p>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="mt-6 text-sm leading-relaxed text-muted">
+              <strong>Images.</strong> The painted portrait is Sir George Reid’s portrait of William Smith, painted before
+              1893 (public domain, via Wikimedia Commons). The 1893 engraving is from <em>The Graphic</em> of October 14,
+              1893 (public domain, via Wikimedia Commons). The hero image is a segment of the Peutinger Table from Nicolas
+              Bergier’s <em>Histoire des grands chemins de l’Empire romain</em> (1728), via Wikimedia Commons (public
+              domain). Gallery images are reproduced from Europeana preview images with each item’s institution and rights
+              label shown. Book covers are supplied by Open Library.
+            </p>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong>How this article was made.</strong> Structured facts (Wikidata Q559411), catalog records (Europeana
+              agent entity 168187, plus targeted title searches) and bibliographic data (Open Library author OL840316A)
+              were fetched once with a Node script during development and saved as static JSON. When you open this page, no
+              API calls are made; preview images and book covers load from their respective catalogs.
+            </p>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong>Disclosure.</strong> This page contains Amazon affiliate links. If you buy through them, the
+              archive may earn a small commission at no extra cost to you; this does not affect which books are
+              recommended.
+            </p>
+          </section>
+        </article>
+
+        <aside class="hidden lg:block" aria-label="Article sidebar">
+          <div class="sticky top-24 space-y-5">
+            <ArticleToc items={smithToc} class="toc-scroll max-h-[calc(100vh-7.5rem)] overflow-y-auto" />
+            <AdSlot placement="sidebar" format="rectangle" />
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== RELATED READING / EXPLORE MORE ============================== -->
+  <section id="explore" class="border-t border-line bg-surface/30">
+    <div class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16">
+      <div class="mx-auto max-w-5xl">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+          <div>
+            <p class="eyebrow">Related reading</p>
+            <h2 class="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">Explore more</h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-muted">
+            Ancient geography in the archive, the collections where Smith’s world lives, and a way back to the journal.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+              <h3 class="font-display text-2xl font-medium tracking-tight">Ancient geography in the archive</h3>
+              <a
+                href="/collections/ancient-geography/"
+                class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent transition-colors hover:text-ink"
+              >
+                All ancient geography →
+              </a>
+            </div>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+              Smith’s readers looked up places in his <em>Geography</em>; these maps from the archive show how ancient
+              geography was reconstructed and taught from the sixteenth century to the twentieth. Each record links to its
+              source institution and license.
+            </p>
+            <div class="mt-5 grid gap-5 sm:grid-cols-2">
+              {featuredMaps.map((item) => <MapTile item={item} />)}
+            </div>
+
+            <h3 class="mt-10 font-display text-2xl font-medium tracking-tight">Continue reading</h3>
+            <ul class="mt-4 divide-y divide-line border-y border-line">
+              <li class="py-3.5">
+                <a href="/blog/gerardus-mercator/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      Gerardus Mercator: The Mapmaker Who Gave the Sea Its Map
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      How a Flemish cartographer re-engraved Ptolemy, built Europe’s finest globes and gave navigators
+                      straight-line compass courses.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="py-3.5">
+                <a href="/blog/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      The Blog: all articles
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      Long-form guides to the people, techniques and objects behind historical maps.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="py-3.5">
+                <a href="/about/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      About the archive
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      How the Vintage Maps Archive gathers open cultural heritage cartography, and how to credit it.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="py-3.5">
+                <a href="/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      Browse the gallery
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      Search every map in the archive by title, institution, era, country or license.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-display text-2xl font-medium tracking-tight">Collections to browse</h3>
+            <ul class="mt-4 divide-y divide-line border-y border-line">
+              {
+                relatedCollections.map(({ slug, collection, pitch }) => (
+                  <li>
+                    <a href={`/collections/${slug}/`} class="group flex items-baseline justify-between gap-4 py-3.5">
+                      <span>
+                        <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                          {collection.title}
+                        </span>
+                        <span class="mt-1 block text-sm leading-relaxed text-muted">{pitch}</span>
+                      </span>
+                      <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                        {collection.items.length} maps
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <div class="paper-note mt-8 p-5">
+              <p class="eyebrow">Keep exploring</p>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Enjoyed this guide? Start from the
+                <a href="/collections/ancient-geography/" class="font-medium text-accent underline underline-offset-4 hover:text-ink">ancient geography collection</a>
+                or see how
+                <a href="/collections/city-plans/" class="font-medium text-accent underline underline-offset-4 hover:text-ink">city plans</a>
+                in the archive turn the classical city into something you can walk through on paper.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

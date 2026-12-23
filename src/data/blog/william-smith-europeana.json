@@ -1,0 +1,1001 @@
+{
+  "meta": {
+    "source": "Europeana Search API",
+    "entity": "168187-william-smith",
+    "edmAgent": "http://data.europeana.eu/agent/168187",
+    "query": "edm_agent:\"http://data.europeana.eu/agent/168187\"",
+    "totalResults": 13,
+    "entityResults": 13,
+    "entityFetched": 13,
+    "titleSearchTotals": {
+      "geography": 89,
+      "antiquities": 7,
+      "biography": 10
+    },
+    "fetched": 23,
+    "highlights": 17,
+    "generatedAt": "2026-12-23T19:57:34.077Z",
+    "note": "Cached at development time from the William Smith agent entity plus targeted title searches for his dictionaries. The article and gallery render from this static file; visitors never query the Europeana API.",
+    "rightsNote": "Rights labels and source links are reproduced from Europeana metadata. Check each item page before reusing an image."
+  },
+  "stats": {
+    "byType": [
+      {
+        "name": "TEXT",
+        "count": 14
+      },
+      {
+        "name": "IMAGE",
+        "count": 8
+      },
+      {
+        "name": "SOUND",
+        "count": 1
+      }
+    ],
+    "byInstitution": [
+      {
+        "name": "The British Library",
+        "count": 8
+      },
+      {
+        "name": "Austrian National Library",
+        "count": 6
+      },
+      {
+        "name": "National Library of the Czech Republic",
+        "count": 4
+      },
+      {
+        "name": "National Library of Spain",
+        "count": 2
+      },
+      {
+        "name": "Bavarian State Library",
+        "count": 1
+      },
+      {
+        "name": "Heidelberg University Library",
+        "count": 1
+      },
+      {
+        "name": "Sabhal Mòr Ostaig and Tobar an Dualchais",
+        "count": 1
+      }
+    ],
+    "byCountry": [
+      {
+        "name": "United Kingdom",
+        "count": 9
+      },
+      {
+        "name": "Austria",
+        "count": 6
+      },
+      {
+        "name": "Czech Republic",
+        "count": 4
+      },
+      {
+        "name": "Germany",
+        "count": 2
+      },
+      {
+        "name": "Spain",
+        "count": 2
+      }
+    ],
+    "byRights": [
+      {
+        "name": "NoC-NC (no known copyright, non-commercial)",
+        "count": 11
+      },
+      {
+        "name": "Public Domain",
+        "count": 9
+      },
+      {
+        "name": "CC BY-NC-SA",
+        "count": 2
+      },
+      {
+        "name": "In Copyright",
+        "count": 1
+      }
+    ]
+  },
+  "groups": [
+    "The classical dictionaries",
+    "Maps from the Geographical Dictionary",
+    "Christian biography and the French edition"
+  ],
+  "highlights": [
+    {
+      "id": "/206/item_YI7EIXZSZTBOPPOY3PIPNCQNHQLZ2TAL",
+      "title": "A smaller dictionary of Greek and Roman antiquities",
+      "description": "",
+      "year": 1871,
+      "type": "TEXT",
+      "institution": "Heidelberg University Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "Heidelberg University Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigi.ub.uni-heidelberg.de%2FdiglitData%2Fimage%2Fsmith1871%2F2%2F001.jpg&type=TEXT",
+      "fullImage": "https://digi.ub.uni-heidelberg.de/diglitData/image/smith1871/2/001.jpg",
+      "sourceUrl": "https://digi.ub.uni-heidelberg.de/diglit/smith1871",
+      "europeanaUrl": "https://www.europeana.eu/item/206/item_YI7EIXZSZTBOPPOY3PIPNCQNHQLZ2TAL",
+      "volume": null,
+      "group": "The classical dictionaries",
+      "kind": "Dictionary",
+      "displayTitle": "A Smaller Dictionary of Greek and Roman Antiquities",
+      "dateLabel": "1871",
+      "caption": "A page from the 1871 Heidelberg copy of Smith’s abridged dictionary, with its two-column text and wood engravings after ancient monuments — the format that made his reference books usable in classrooms."
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_3d19e75b_e72e_4ae4_ac30_b5b40229ef55_cho",
+      "title": "Dictionary of greek and roman Geography. 1. Abacaenum - Hytanis",
+      "description": "",
+      "year": 1856,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ260092807&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ260092807",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ260092807",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_3d19e75b_e72e_4ae4_ac30_b5b40229ef55_cho",
+      "volume": null,
+      "group": "The classical dictionaries",
+      "kind": "Dictionary",
+      "displayTitle": "Dictionary of Greek and Roman Geography, vol. I",
+      "dateLabel": "1856",
+      "caption": "Title page of the first volume (Abacaenum–Hytanis), held by the Austrian National Library. Smith designed the work to illustrate the Greek and Roman writers and the Bible, combining a gazetteer with maps and plans."
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_d3034d70_9ac9_45a1_831c_29526580ddc5_cho",
+      "title": "Dictionary of greek and roman Geography. 2. Iabadius - Zymethus",
+      "description": "",
+      "year": 1857,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ26009290X&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ26009290X",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ26009290X",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_d3034d70_9ac9_45a1_831c_29526580ddc5_cho",
+      "volume": null,
+      "group": "The classical dictionaries",
+      "kind": "Dictionary",
+      "displayTitle": "Dictionary of Greek and Roman Geography, vol. II",
+      "dateLabel": "1857",
+      "caption": "Title page of the second volume (Iabadius–Zymethus), dated 1857, completing the two-volume dictionary that remained a standard work of reference well into the twentieth century."
+    },
+    {
+      "id": "/358/item_6ZV3TS6SDQEKGD72XKWOZ5V46WLSTTSW",
+      "title": "A Dictionary of Greek and Roman biography and mythology :By various writers. Ed. by William Smith. Illustr. by numerous engravings on wood. In 3 vols.. 3",
+      "description": "München, Bayerische Staatsbibliothek -- Ant. 482 g-3",
+      "year": 1872,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fwww.bsb-muenchen-digital.de%2Fweb1099%2Fbsb10997258%2Fimages%2Fbsb10997258_00007.jpg&type=TEXT",
+      "fullImage": "https://www.bsb-muenchen-digital.de/web1099/bsb10997258/images/bsb10997258_00007.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10997258-1",
+      "europeanaUrl": "https://www.europeana.eu/item/358/item_6ZV3TS6SDQEKGD72XKWOZ5V46WLSTTSW",
+      "volume": null,
+      "group": "The classical dictionaries",
+      "kind": "Dictionary",
+      "displayTitle": "Dictionary of Greek and Roman Biography and Mythology, vol. III",
+      "dateLabel": "1872",
+      "caption": "Title page of the third volume (Oarses–Zygia) of the 1872 John Murray edition. Thirty-five contributors besides Smith wrote for the three-volume dictionary, among them Henry Liddell, Benjamin Jowett, George Long and Leonhard Schmitz."
+    },
+    {
+      "id": "/2022717/bnesearch_detalle_bdh0000096228",
+      "title": "Dictionary of Greek and Roman antiquities [Texto impreso",
+      "description": "Índice",
+      "year": 1848,
+      "type": "TEXT",
+      "institution": "National Library of Spain",
+      "aggregator": "Hispana",
+      "country": "Spain",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "label": "CC BY-NC-SA"
+      },
+      "credit": "National Library of Spain · CC BY-NC-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000096228%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000096228%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "sourceUrl": "https://bdh-rd.bne.es/viewer.vm?id=0000096228&page=1",
+      "europeanaUrl": "https://www.europeana.eu/item/2022717/bnesearch_detalle_bdh0000096228",
+      "volume": null,
+      "group": "The classical dictionaries",
+      "kind": "Dictionary",
+      "displayTitle": "Dictionary of Greek and Roman Antiquities",
+      "dateLabel": "1848",
+      "caption": "The National Library of Spain’s copy of the 1848 edition of Smith’s first dictionary, the book that made his name and became the model for the series. Its microfilm-derived preview is dark, but the record documents the full scholarly edition behind the smaller school versions."
+    },
+    {
+      "id": "/2059209/3668_11020744894_464c0521c0_o_jpg",
+      "title": "plan from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000302 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm4.staticflickr.com%2F3668%2F11020744894_464c0521c0_o.jpg&type=IMAGE",
+      "fullImage": "https://farm4.staticflickr.com/3668/11020744894_464c0521c0_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11020744894",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/3668_11020744894_464c0521c0_o_jpg",
+      "volume": 1,
+      "group": "Maps from the Geographical Dictionary",
+      "kind": "Plan",
+      "displayTitle": "Plan of the Pnyx, Athens",
+      "dateLabel": "vol. I",
+      "caption": "A ground plan of the Pnyx, the hill where the Athenian assembly met, engraved for the Geography. Letters mark the retaining wall and the speaker’s platform."
+    },
+    {
+      "id": "/2059209/7306_11020646833_f4db43c4d8_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000658 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm8.staticflickr.com%2F7306%2F11020646833_f4db43c4d8_o.jpg&type=IMAGE",
+      "fullImage": "https://farm8.staticflickr.com/7306/11020646833_f4db43c4d8_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11020646833",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/7306_11020646833_f4db43c4d8_o_jpg",
+      "volume": 1,
+      "group": "Maps from the Geographical Dictionary",
+      "kind": "Map",
+      "displayTitle": "Harbor and ruins of Cnidus",
+      "dateLabel": "vol. I",
+      "caption": "The two harbors and ruins of Cnidus, a Greek port on the Carian coast of Asia Minor, surveyed for the Society of Dilettanti and adapted for Smith’s dictionary."
+    },
+    {
+      "id": "/2059209/3765_11019213513_4b6a220147_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000532 from volume 02 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm4.staticflickr.com%2F3765%2F11019213513_4b6a220147_o.jpg&type=IMAGE",
+      "fullImage": "https://farm4.staticflickr.com/3765/11019213513_4b6a220147_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11019213513",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/3765_11019213513_4b6a220147_o_jpg",
+      "volume": 2,
+      "group": "Maps from the Geographical Dictionary",
+      "kind": "Plan",
+      "displayTitle": "Plan of Paestum",
+      "dateLabel": "vol. II",
+      "caption": "A ground plan of Paestum, the Greek city of Poseidonia in southern Italy, showing its walls, gates and streets as reconstructed in the Geography."
+    },
+    {
+      "id": "/2059209/3826_11018692606_c50f2bd4ce_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000041 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm4.staticflickr.com%2F3826%2F11018692606_c50f2bd4ce_o.jpg&type=IMAGE",
+      "fullImage": "https://farm4.staticflickr.com/3826/11018692606_c50f2bd4ce_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11018692606",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/3826_11018692606_c50f2bd4ce_o_jpg",
+      "volume": 1,
+      "group": "Maps from the Geographical Dictionary",
+      "kind": "Plan",
+      "displayTitle": "Plan of Actium",
+      "dateLabel": "vol. I",
+      "caption": "The gulf and headlands of Actium, where Octavian defeated Antony and Cleopatra in 31 BC. The plan illustrates the Geography’s entry on the town and the battle."
+    },
+    {
+      "id": "/2059209/5536_11234643754_0581cd1627_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000682 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm6.staticflickr.com%2F5536%2F11234643754_0581cd1627_o.jpg&type=IMAGE",
+      "fullImage": "https://farm6.staticflickr.com/5536/11234643754_0581cd1627_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11234643754",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/5536_11234643754_0581cd1627_o_jpg",
+      "volume": 1,
+      "group": "Maps from the Geographical Dictionary",
+      "kind": "Plan",
+      "displayTitle": "Plan of Constantinople",
+      "dateLabel": "vol. I",
+      "caption": "Constantinople, showing the peninsula between the Golden Horn and the Sea of Marmara, the numbered regions of the city and the suburb of Galata across the water."
+    },
+    {
+      "id": "/2059209/2861_11020742695_334146bc4a_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 001047 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm3.staticflickr.com%2F2861%2F11020742695_334146bc4a_o.jpg&type=IMAGE",
+      "fullImage": "https://farm3.staticflickr.com/2861/11020742695_334146bc4a_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11020742695",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/2861_11020742695_334146bc4a_o_jpg",
+      "volume": 1,
+      "group": "Maps from the Geographical Dictionary",
+      "kind": "Map",
+      "displayTitle": "Boudroum, or Halicarnassus",
+      "dateLabel": "vol. I",
+      "caption": "Map of the harbor, walls and acropolis of Halicarnassus — modern Bodrum in Turkey — engraved for the Geography’s account of Caria."
+    },
+    {
+      "id": "/2059209/3667_11020708804_c7b47b6032_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000569 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm4.staticflickr.com%2F3667%2F11020708804_c7b47b6032_o.jpg&type=IMAGE",
+      "fullImage": "https://farm4.staticflickr.com/3667/11020708804_c7b47b6032_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11020708804",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/3667_11020708804_c7b47b6032_o_jpg",
+      "volume": 1,
+      "group": "Maps from the Geographical Dictionary",
+      "kind": "Plan",
+      "displayTitle": "Plan of Carthage (Mannert)",
+      "dateLabel": "vol. I",
+      "caption": "A plan of Carthage based on the reconstruction by the German geographer Konrad Mannert, showing the Byrsa, the harbors and the circuit of the city as early nineteenth-century scholars imagined them."
+    },
+    {
+      "id": "/2059209/3806_11018475736_e525d0371e_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000223 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm4.staticflickr.com%2F3806%2F11018475736_e525d0371e_o.jpg&type=IMAGE",
+      "fullImage": "https://farm4.staticflickr.com/3806/11018475736_e525d0371e_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11018475736",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/3806_11018475736_e525d0371e_o_jpg",
+      "volume": 1,
+      "group": "Maps from the Geographical Dictionary",
+      "kind": "Plan",
+      "displayTitle": "Plan of Argos",
+      "dateLabel": "vol. I",
+      "caption": "Plan of Argos in the plain of the Inachus, showing the circuit of the ancient city, its hills and the course of the Charadrus."
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_6c86017a_d0d6_446c_b223_5e573f7ff5c4_cho",
+      "title": "A dictionary of Christian biography, literature, sects and doctrines. being a continuation of \"The dictionary of the bible\". Ed. by William Smith ; Henry Wace. 1. A - D",
+      "description": "",
+      "year": 1877,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ253090809&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ253090809",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ253090809",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_6c86017a_d0d6_446c_b223_5e573f7ff5c4_cho",
+      "volume": null,
+      "group": "Christian biography and the French edition",
+      "kind": "Dictionary",
+      "displayTitle": "A Dictionary of Christian Biography, vol. I",
+      "dateLabel": "1877",
+      "caption": "Title page of the first volume (A–D), edited by William Smith and Henry Wace and published in London by John Murray in 1877. The four-volume work carried Smith’s dictionary method into church history, doctrine and literature."
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_3fbb05a1_314c_44bc_ba1a_351682f3bca1_cho",
+      "title": "A dictionary of Christian biography, literature, sects and doctrines. being a continuation of \"The dictionary of the bible\". Ed. by William Smith ; Henry Wace. 2. Eaba - Hermocrates",
+      "description": "",
+      "year": 1880,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ319179002&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ319179002",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ319179002",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_3fbb05a1_314c_44bc_ba1a_351682f3bca1_cho",
+      "volume": null,
+      "group": "Christian biography and the French edition",
+      "kind": "Dictionary",
+      "displayTitle": "A Dictionary of Christian Biography, vol. II",
+      "dateLabel": "1880",
+      "caption": "A two-column page from the second volume (Eaba–Hermocrates), dated 1880, showing the dictionary’s dense citations of councils, fathers and ecclesiastical historians."
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_01ed52d1_a828_4241_8e28_90515483641b_cho",
+      "title": "A dictionary of Christian biography, literature, sects and doctrines. being a continuation of \"The dictionary of the bible\". Ed. by William Smith ; Henry Wace. 3. Hermogenes - Myensis",
+      "description": "",
+      "year": 1882,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ319179105&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ319179105",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ319179105",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_01ed52d1_a828_4241_8e28_90515483641b_cho",
+      "volume": null,
+      "group": "Christian biography and the French edition",
+      "kind": "Dictionary",
+      "displayTitle": "A Dictionary of Christian Biography, vol. III",
+      "dateLabel": "1882",
+      "caption": "An opening page from the third volume (Hermogenes–Myensis), dated 1882, in the Austrian National Library copy."
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_c391a19f_01ba_475f_b20f_6e635cdf6fc0_cho",
+      "title": "Dictionnaire de biographie, mythologie, géographie anciennes. accompagné de prés de 1000 gravures d'après l'Antique. traduit, en grande partie, de l'Anglais du Docteur Smith par M. N. Theil",
+      "description": "",
+      "year": 1865,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ255239006&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ255239006",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ255239006",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_c391a19f_01ba_475f_b20f_6e635cdf6fc0_cho",
+      "volume": null,
+      "group": "Christian biography and the French edition",
+      "kind": "Dictionary",
+      "displayTitle": "Dictionnaire de biographie, mythologie, géographie anciennes",
+      "dateLabel": "1865",
+      "caption": "Title page of the 1865 Paris edition for French readers, translated in large part from Smith’s classical dictionaries by M. N. Theil and illustrated with nearly a thousand engravings after the antique."
+    }
+  ],
+  "all": [
+    {
+      "id": "/92004/object_NKCR__6C000020T1__1E16MRD",
+      "title": "T. Livii Patavini Historiarum ab urbe condita libri, qui supersunt, omnes.",
+      "description": "Lepenková vazba potažená hnědou kůží, hřbet o 5 zvýrazněných vazech, mezipolí zdobena zlacenými ornamenty, zlacený nápis v červeném poli: \"T. Livius cura Drakenborchii\" a \"Tom. I.\", štítek se sign., červená ořízka.",
+      "year": 1738,
+      "type": "TEXT",
+      "institution": "National Library of the Czech Republic",
+      "aggregator": "Manuscriptorium",
+      "country": "Czech Republic",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "National Library of the Czech Republic · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fimagines.manuscriptorium.com%2Floris%2FNKCR__-NKCR__6C000020T1__1E16MRD-cs%2FIMG00000001%2Ffull%2F%21400%2C400%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://imagines.manuscriptorium.com/loris/NKCR__-NKCR__6C000020T1__1E16MRD-cs/IMG00000001/full/full/0/default.jpg",
+      "sourceUrl": "https://www.manuscriptorium.com/apps/index.php?direct=record&pid=NKCR__-NKCR__6C000020T1__1E16MRD-cs",
+      "europeanaUrl": "https://www.europeana.eu/item/92004/object_NKCR__6C000020T1__1E16MRD",
+      "volume": null
+    },
+    {
+      "id": "/2059215/data_sounds_TDF007562",
+      "title": "Dèanamaid Adhradh",
+      "description": "",
+      "year": null,
+      "type": "SOUND",
+      "institution": "Sabhal Mòr Ostaig and Tobar an Dualchais",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Sabhal Mòr Ostaig and Tobar an Dualchais · In Copyright",
+      "preview": "",
+      "fullImage": "",
+      "sourceUrl": "https://www.tobarandualchais.co.uk/track/25455",
+      "europeanaUrl": "https://www.europeana.eu/item/2059215/data_sounds_TDF007562",
+      "volume": null
+    },
+    {
+      "id": "/2022717/bnesearch_detalle_bdh0000096228",
+      "title": "Dictionary of Greek and Roman antiquities [Texto impreso",
+      "description": "Índice",
+      "year": 1848,
+      "type": "TEXT",
+      "institution": "National Library of Spain",
+      "aggregator": "Hispana",
+      "country": "Spain",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "label": "CC BY-NC-SA"
+      },
+      "credit": "National Library of Spain · CC BY-NC-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000096228%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000096228%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "sourceUrl": "https://bdh-rd.bne.es/viewer.vm?id=0000096228&page=1",
+      "europeanaUrl": "https://www.europeana.eu/item/2022717/bnesearch_detalle_bdh0000096228",
+      "volume": null
+    },
+    {
+      "id": "/92004/object_NKCR__6C000020T2__3HLF487",
+      "title": "T. Livii Patavini Historiarum ab urbe condita libri, qui supersunt, omnes.",
+      "description": "Lepenková vazba potažená hnědou kůží, hřbet o 5 zvýrazněných vazech, mezipolí zdobena zlacenými ornamenty, zlacený nápis v červeném poli: \"T. Livius cura Drakenborchii\" a \"Tom. II.\", červená ořízka.",
+      "year": 1738,
+      "type": "TEXT",
+      "institution": "National Library of the Czech Republic",
+      "aggregator": "Manuscriptorium",
+      "country": "Czech Republic",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "National Library of the Czech Republic · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fimagines.manuscriptorium.com%2Floris%2FNKCR__-NKCR__6C000020T2__3HLF487-cs%2FIMG00000001%2Ffull%2F%21400%2C400%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://imagines.manuscriptorium.com/loris/NKCR__-NKCR__6C000020T2__3HLF487-cs/IMG00000001/full/full/0/default.jpg",
+      "sourceUrl": "https://www.manuscriptorium.com/apps/index.php?direct=record&pid=NKCR__-NKCR__6C000020T2__3HLF487-cs",
+      "europeanaUrl": "https://www.europeana.eu/item/92004/object_NKCR__6C000020T2__3HLF487",
+      "volume": null
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_3fbb05a1_314c_44bc_ba1a_351682f3bca1_cho",
+      "title": "A dictionary of Christian biography, literature, sects and doctrines. being a continuation of \"The dictionary of the bible\". Ed. by William Smith ; Henry Wace. 2. Eaba - Hermocrates",
+      "description": "",
+      "year": 1880,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ319179002&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ319179002",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ319179002",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_3fbb05a1_314c_44bc_ba1a_351682f3bca1_cho",
+      "volume": null
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_c391a19f_01ba_475f_b20f_6e635cdf6fc0_cho",
+      "title": "Dictionnaire de biographie, mythologie, géographie anciennes. accompagné de prés de 1000 gravures d'après l'Antique. traduit, en grande partie, de l'Anglais du Docteur Smith par M. N. Theil",
+      "description": "",
+      "year": 1865,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ255239006&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ255239006",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ255239006",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_c391a19f_01ba_475f_b20f_6e635cdf6fc0_cho",
+      "volume": null
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_d3034d70_9ac9_45a1_831c_29526580ddc5_cho",
+      "title": "Dictionary of greek and roman Geography. 2. Iabadius - Zymethus",
+      "description": "",
+      "year": 1857,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ26009290X&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ26009290X",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ26009290X",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_d3034d70_9ac9_45a1_831c_29526580ddc5_cho",
+      "volume": null
+    },
+    {
+      "id": "/92004/object_NKCR__6C000020T3__3APY9T1",
+      "title": "T. Livii Patavini Historiarum ab urbe condita libri, qui supersunt, omnes.",
+      "description": "Lepenková vazba potažená hnědou kůží, hřbet o 5 zvýrazněných vazech, mezipolí zdobena zlacenými ornamenty, zlacený nápis v červeném poli: \"T. Livius cura Drakenborchii\" a \"Tom. III.\", červená ořízka.",
+      "year": 1738,
+      "type": "TEXT",
+      "institution": "National Library of the Czech Republic",
+      "aggregator": "Manuscriptorium",
+      "country": "Czech Republic",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "National Library of the Czech Republic · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fimagines.manuscriptorium.com%2Floris%2FNKCR__-NKCR__6C000020T3__3APY9T1-cs%2FIMG00000001%2Ffull%2F%21400%2C400%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://imagines.manuscriptorium.com/loris/NKCR__-NKCR__6C000020T3__3APY9T1-cs/IMG00000001/full/full/0/default.jpg",
+      "sourceUrl": "https://www.manuscriptorium.com/apps/index.php?direct=record&pid=NKCR__-NKCR__6C000020T3__3APY9T1-cs",
+      "europeanaUrl": "https://www.europeana.eu/item/92004/object_NKCR__6C000020T3__3APY9T1",
+      "volume": null
+    },
+    {
+      "id": "/92004/object_NKCR__6C000020T4__0K62L72",
+      "title": "T. Livii Patavini Historiarum ab urbe condita libri, qui supersunt, omnes.",
+      "description": "Lepenková vazba potažená hnědou kůží, hřbet o 5 zvýrazněných vazech, mezipolí zdobena zlacenými ornamenty, zlacený nápis v červeném poli: \"T. Livius cura Drakenborchii\" a \"Tom. IV.\", červená ořízka.",
+      "year": 1741,
+      "type": "TEXT",
+      "institution": "National Library of the Czech Republic",
+      "aggregator": "Manuscriptorium",
+      "country": "Czech Republic",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "National Library of the Czech Republic · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fimagines.manuscriptorium.com%2Floris%2FNKCR__-NKCR__6C000020T4__0K62L72-cs%2FIMG00000001%2Ffull%2F%21400%2C400%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://imagines.manuscriptorium.com/loris/NKCR__-NKCR__6C000020T4__0K62L72-cs/IMG00000001/full/full/0/default.jpg",
+      "sourceUrl": "https://www.manuscriptorium.com/apps/index.php?direct=record&pid=NKCR__-NKCR__6C000020T4__0K62L72-cs",
+      "europeanaUrl": "https://www.europeana.eu/item/92004/object_NKCR__6C000020T4__0K62L72",
+      "volume": null
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_01ed52d1_a828_4241_8e28_90515483641b_cho",
+      "title": "A dictionary of Christian biography, literature, sects and doctrines. being a continuation of \"The dictionary of the bible\". Ed. by William Smith ; Henry Wace. 3. Hermogenes - Myensis",
+      "description": "",
+      "year": 1882,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ319179105&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ319179105",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ319179105",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_01ed52d1_a828_4241_8e28_90515483641b_cho",
+      "volume": null
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_3d19e75b_e72e_4ae4_ac30_b5b40229ef55_cho",
+      "title": "Dictionary of greek and roman Geography. 1. Abacaenum - Hytanis",
+      "description": "",
+      "year": 1856,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ260092807&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ260092807",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ260092807",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_3d19e75b_e72e_4ae4_ac30_b5b40229ef55_cho",
+      "volume": null
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_6c86017a_d0d6_446c_b223_5e573f7ff5c4_cho",
+      "title": "A dictionary of Christian biography, literature, sects and doctrines. being a continuation of \"The dictionary of the bible\". Ed. by William Smith ; Henry Wace. 1. A - D",
+      "description": "",
+      "year": 1877,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ253090809&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ253090809",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ253090809",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_6c86017a_d0d6_446c_b223_5e573f7ff5c4_cho",
+      "volume": null
+    },
+    {
+      "id": "/2022717/bnesearch_detalle_bdh0000014578",
+      "title": "Dictionary of Greek and Roman biography and mythology [Texto impreso",
+      "description": "",
+      "year": null,
+      "type": "TEXT",
+      "institution": "National Library of Spain",
+      "aggregator": "Hispana",
+      "country": "Spain",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "label": "CC BY-NC-SA"
+      },
+      "credit": "National Library of Spain · CC BY-NC-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000014578%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000014578%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "sourceUrl": "https://bdh-rd.bne.es/viewer.vm?id=0000014578&page=1",
+      "europeanaUrl": "https://www.europeana.eu/item/2022717/bnesearch_detalle_bdh0000014578",
+      "volume": null
+    },
+    {
+      "id": "/206/item_YI7EIXZSZTBOPPOY3PIPNCQNHQLZ2TAL",
+      "title": "A smaller dictionary of Greek and Roman antiquities",
+      "description": "",
+      "year": 1871,
+      "type": "TEXT",
+      "institution": "Heidelberg University Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "Heidelberg University Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigi.ub.uni-heidelberg.de%2FdiglitData%2Fimage%2Fsmith1871%2F2%2F001.jpg&type=TEXT",
+      "fullImage": "https://digi.ub.uni-heidelberg.de/diglitData/image/smith1871/2/001.jpg",
+      "sourceUrl": "https://digi.ub.uni-heidelberg.de/diglit/smith1871",
+      "europeanaUrl": "https://www.europeana.eu/item/206/item_YI7EIXZSZTBOPPOY3PIPNCQNHQLZ2TAL",
+      "volume": null
+    },
+    {
+      "id": "/358/item_6ZV3TS6SDQEKGD72XKWOZ5V46WLSTTSW",
+      "title": "A Dictionary of Greek and Roman biography and mythology :By various writers. Ed. by William Smith. Illustr. by numerous engravings on wood. In 3 vols.. 3",
+      "description": "München, Bayerische Staatsbibliothek -- Ant. 482 g-3",
+      "year": 1872,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fwww.bsb-muenchen-digital.de%2Fweb1099%2Fbsb10997258%2Fimages%2Fbsb10997258_00007.jpg&type=TEXT",
+      "fullImage": "https://www.bsb-muenchen-digital.de/web1099/bsb10997258/images/bsb10997258_00007.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10997258-1",
+      "europeanaUrl": "https://www.europeana.eu/item/358/item_6ZV3TS6SDQEKGD72XKWOZ5V46WLSTTSW",
+      "volume": null
+    },
+    {
+      "id": "/2059209/3668_11020744894_464c0521c0_o_jpg",
+      "title": "plan from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000302 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm4.staticflickr.com%2F3668%2F11020744894_464c0521c0_o.jpg&type=IMAGE",
+      "fullImage": "https://farm4.staticflickr.com/3668/11020744894_464c0521c0_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11020744894",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/3668_11020744894_464c0521c0_o_jpg",
+      "volume": 1
+    },
+    {
+      "id": "/2059209/7306_11020646833_f4db43c4d8_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000658 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm8.staticflickr.com%2F7306%2F11020646833_f4db43c4d8_o.jpg&type=IMAGE",
+      "fullImage": "https://farm8.staticflickr.com/7306/11020646833_f4db43c4d8_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11020646833",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/7306_11020646833_f4db43c4d8_o_jpg",
+      "volume": 1
+    },
+    {
+      "id": "/2059209/3765_11019213513_4b6a220147_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000532 from volume 02 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm4.staticflickr.com%2F3765%2F11019213513_4b6a220147_o.jpg&type=IMAGE",
+      "fullImage": "https://farm4.staticflickr.com/3765/11019213513_4b6a220147_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11019213513",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/3765_11019213513_4b6a220147_o_jpg",
+      "volume": 2
+    },
+    {
+      "id": "/2059209/3826_11018692606_c50f2bd4ce_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000041 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm4.staticflickr.com%2F3826%2F11018692606_c50f2bd4ce_o.jpg&type=IMAGE",
+      "fullImage": "https://farm4.staticflickr.com/3826/11018692606_c50f2bd4ce_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11018692606",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/3826_11018692606_c50f2bd4ce_o_jpg",
+      "volume": 1
+    },
+    {
+      "id": "/2059209/5536_11234643754_0581cd1627_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000682 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm6.staticflickr.com%2F5536%2F11234643754_0581cd1627_o.jpg&type=IMAGE",
+      "fullImage": "https://farm6.staticflickr.com/5536/11234643754_0581cd1627_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11234643754",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/5536_11234643754_0581cd1627_o_jpg",
+      "volume": 1
+    },
+    {
+      "id": "/2059209/2861_11020742695_334146bc4a_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 001047 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm3.staticflickr.com%2F2861%2F11020742695_334146bc4a_o.jpg&type=IMAGE",
+      "fullImage": "https://farm3.staticflickr.com/2861/11020742695_334146bc4a_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11020742695",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/2861_11020742695_334146bc4a_o_jpg",
+      "volume": 1
+    },
+    {
+      "id": "/2059209/3667_11020708804_c7b47b6032_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000569 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm4.staticflickr.com%2F3667%2F11020708804_c7b47b6032_o.jpg&type=IMAGE",
+      "fullImage": "https://farm4.staticflickr.com/3667/11020708804_c7b47b6032_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11020708804",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/3667_11020708804_c7b47b6032_o_jpg",
+      "volume": 1
+    },
+    {
+      "id": "/2059209/3806_11018475736_e525d0371e_o_jpg",
+      "title": "map from \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\".",
+      "description": "This image has been taken from scan 000223 from volume 01 of \"A Dictionary of Greek and Roman Geography ... Edited by W. Smith\". The title and subject terms of this image have been generated from tags, created by users of the British Library's flickr photostream.",
+      "year": null,
+      "type": "IMAGE",
+      "institution": "The British Library",
+      "aggregator": "Europeana Sounds",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "Public Domain"
+      },
+      "credit": "The British Library · Public Domain",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffarm4.staticflickr.com%2F3806%2F11018475736_e525d0371e_o.jpg&type=IMAGE",
+      "fullImage": "https://farm4.staticflickr.com/3806/11018475736_e525d0371e_o.jpg",
+      "sourceUrl": "https://flickr.com/photos/britishlibrary/11018475736",
+      "europeanaUrl": "https://www.europeana.eu/item/2059209/3806_11018475736_e525d0371e_o_jpg",
+      "volume": 1
+    }
+  ]
+}

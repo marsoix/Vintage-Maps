@@ -1,4 +1,4 @@
-# Vintage Maps Archive
+﻿# Vintage Maps Archive
 
 A static, SEO-friendly archive of historical maps, atlases, charts and city plans. Built with **Astro + React + TypeScript + Tailwind CSS** and designed to stay fast with 1,000–3,000+ records.
 
@@ -18,7 +18,7 @@ The site is fully static: no backend, database, accounts or tracking. It deploys
 - JSON-LD (`Map`, `CollectionPage`, `BreadcrumbList`, `WebSite`), dynamic Open Graph/Twitter tags, `sitemap.xml` (plus `sitemap-index.xml`) and `robots.txt`.
 - Pinterest-ready metadata and save buttons on cards, modal and detail pages.
 - Cloudflare Pages `_headers` file with caching and security defaults.
-- A static `/blog/` with long-form guides, build-time cached reference data (Europeana, Wikidata, Open Library), a public `/llms.txt` and optional Google AdSense slots.
+- A static `/blog/` with long-form guides (Gerardus Mercator and William Smith), build-time cached reference data (Europeana, Wikidata, Open Library), a public `/llms.txt` and optional Google AdSense slots.
 
 ## Scalable gallery index
 
@@ -142,26 +142,41 @@ EUROPEANA_ROWS=100
 
 ## Blog and cached research data
 
-The blog lives at `/blog/` and is plain static Astro pages. Its first essay,
-`/blog/gerardus-mercator/`, reads build-time snapshots instead of calling
-third-party APIs during a visit:
+The blog lives at `/blog/` and is plain static Astro pages. Its essays,
+`/blog/gerardus-mercator/` and `/blog/william-smith/`, read build-time
+snapshots instead of calling third-party APIs during a visit:
 
-1. `npm run fetch:blog` runs `scripts/fetch-mercator.mjs` with
-   `EUROPEANA_API_KEY` set. It writes three cached files to
-   `src/data/blog/`:
+1. `npm run fetch:blog` runs `scripts/fetch-mercator.mjs` and writes three
+   cached files to `src/data/blog/`:
    - `mercator-europeana.json` — 183 Europeana records for the Mercator agent
-     entity, plus 22 curated highlights grouped for the gallery.
+     entity (166673), plus 22 curated highlights grouped for the gallery.
    - `mercator-wikidata.json` — structured facts and the Wikipedia summary
      from Wikidata (Q6353).
    - `mercator-bibliography.json` — modern books and historical editions from
      Open Library.
-2. Hand-written editorial copy (timeline, FAQ, TOC, SEO strings) lives in
-   `src/lib/blog.ts`; JSON-LD builders live in `src/lib/blog-seo.ts`.
-3. The article is `src/pages/blog/gerardus-mercator.astro`; the index is
+2. `npm run fetch:blog:smith` runs `scripts/fetch-william-smith.mjs` and
+   writes a parallel set for William Smith (Europeana agent 168187, Wikidata
+   Q559411, Open Library author OL840316A):
+   - `william-smith-europeana.json` — 13 entity records plus 10 curated
+     supplementary records found through targeted title searches, with 17
+     highlights (including eight British Library map plates from the
+     *Dictionary of Greek and Roman Geography*).
+   - `william-smith-wikidata.json` — structured facts, the Wikipedia summary,
+     portrait files and a short historical-context note.
+   - `william-smith-bibliography.json` — 7 recommended modern works and 11
+     historical editions from Open Library.
+   `npm run fetch:blog:all` refreshes both caches. Both scripts use
+   `EUROPEANA_API_KEY` when present and otherwise fall back to Europeana's
+   public demo key.
+3. Hand-written editorial copy (timeline, FAQ, TOC, SEO strings) lives in
+   `src/lib/blog.ts` (Mercator) and `src/lib/blog-william-smith.ts` (Smith);
+   JSON-LD builders live in `src/lib/blog-seo.ts`.
+4. The articles are `src/pages/blog/gerardus-mercator.astro` and
+   `src/pages/blog/william-smith.astro`; the index is
    `src/pages/blog/index.astro`. Shared pieces are
    `src/components/blog/ArticleToc.astro` and
    `src/components/blog/EuropeanaGallery.astro`.
-4. `public/llms.txt` is a hand-maintained, static Markdown guide for AI
+5. `public/llms.txt` is a hand-maintained, static Markdown guide for AI
    agents: site architecture, canonical citation policy and key pages. It is
    copied verbatim to `/llms.txt`, uses the canonical origin configured in
    `astro.config.mjs` (rewritten at build time if `SITE_URL` differs) and is
@@ -194,7 +209,7 @@ The template is data-driven:
 1. **`src/config/site.ts`** — site name, description, navigation, UI copy, items per page, collection threshold and era blurbs.
 2. **`src/data/taxonomy.json`** — category names, slugs, descriptions and keyword rules used by the extractor to infer tags.
 3. **`src/data/items.json`** — the archive records.
-4. **`src/styles/global.css`** — colour tokens and typography for light/dark themes.
+4. **`src/styles/global.css`** — color tokens and typography for light/dark themes.
 
 ## Project structure
 

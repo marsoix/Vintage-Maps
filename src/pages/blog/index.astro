@@ -6,7 +6,8 @@ import { SITE } from '../../config/site';
 import { getArchiveStats } from '../../lib/maps';
 import { getCollectionBySlug } from '../../lib/collections';
 import { breadcrumbJsonLd } from '../../lib/seo';
-import { blogTopics, mercatorAssets, mercatorPost as post } from '../../lib/blog';
+import { blogTopics, mercatorAssets, mercatorPost } from '../../lib/blog';
+import { smithAssets, smithEuropeana, smithPost } from '../../lib/blog-william-smith';
 import { blogIndexJsonLd } from '../../lib/blog-seo';
 
 const canonical = new URL('/blog/', SITE.url).toString();
@@ -14,10 +15,12 @@ const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Blog', href: '/blog/' },
 ];
-const jsonLd = [blogIndexJsonLd([post], canonical), breadcrumbJsonLd(crumbs)];
+
+// Newest first. The featured card shows the latest essay; the grid below lists all of them.
+const posts = [smithPost, mercatorPost];
+const jsonLd = [blogIndexJsonLd(posts, canonical), breadcrumbJsonLd(crumbs)];
 
 const archiveStats = getArchiveStats();
-const postUrl = `/blog/${post.slug}/`;
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
@@ -26,13 +29,22 @@ const formatDate = (iso: string) =>
     year: 'numeric',
     timeZone: 'UTC',
   });
-const publishedLabel = formatDate(post.datePublished);
+
+const essayCards = posts.map((item) => ({
+  ...item,
+  href: `/blog/${item.slug}/`,
+  image: item.slug === smithPost.slug ? smithAssets.hero : mercatorAssets.worldMap,
+}));
+const featured = essayCards[0];
+const featuredPublishedLabel = formatDate(featured.datePublished);
 
 const topicPitches: Record<string, string> = {
   'world-maps': 'Five centuries of world maps and planispheres, from Ptolemaic reconstructions to charts drawn on Mercator’s projection.',
-  atlases: 'Bound atlases and atlas plates from the age of Ortelius, Mercator and Hondius onwards.',
+  'ancient-geography': 'Reconstructions of the ancient world, from Roman and biblical geography to nineteenth-century school atlases.',
+  atlases: 'Bound atlases and atlas plates from the age of Ortelius, Mercator and Hondius onward.',
   'nautical-charts': 'Sea charts and ocean charts — the working maps of pilots, hydrographers and shipping lines.',
-  '16th-century': 'Maps from Mercator’s own century, when the modern atlas and the printed globe took shape.',
+  '19th-century': 'Maps from the century when Smith’s dictionaries, schoolbooks and atlases were fixtures of classrooms and libraries.',
+  'city-plans': 'Urban plans, bird’s-eye views and fortification surveys, including the city plans that accompanied classical studies.',
 };
 
 const topicCards = blogTopics
@@ -62,16 +74,16 @@ const upcoming = [
 ];
 
 const metaRows = [
-  { label: 'Published', value: publishedLabel },
-  { label: 'Category', value: post.category },
-  { label: 'Reading time', value: `${post.readingMinutes} min` },
-  { label: 'Author', value: post.author.name },
+  { label: 'Published', value: featuredPublishedLabel },
+  { label: 'Category', value: featured.category },
+  { label: 'Reading time', value: `${featured.readingMinutes} min` },
+  { label: 'Author', value: featured.author.name },
 ];
 ---
 
 <BaseLayout
   title="Blog"
-  description="In-depth guides to cartographers, atlases and map projections. First up: Gerardus Mercator, his 1569 world map and the projection behind modern maps."
+  description="In-depth guides to cartographers, classical dictionaries and map projections, from Gerardus Mercator’s 1569 world map to William Smith’s ancient geography."
   canonical={canonical}
   jsonLd={jsonLd}
 >
@@ -84,8 +96,8 @@ const metaRows = [
         Stories from the <span class="italic text-accent">map room</span>.
       </h1>
       <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-        Long-form guides to the people, techniques and objects behind historical maps — researched from open
-        cultural heritage data and illustrated with maps, globes and rare books from European collections.
+        Long-form guides to the people, ideas and objects behind historical maps and ancient geography — researched
+        from open cultural heritage data and illustrated with maps, globes and rare books from European collections.
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-2">
         <span class="eyebrow mr-1">Start with</span>
@@ -104,17 +116,17 @@ const metaRows = [
         </h2>
       </div>
       <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-        1 essay · {archiveStats.total.toLocaleString('en-US')} maps in the archive
+        {posts.length} essays · {archiveStats.total.toLocaleString('en-US')} maps in the archive
       </p>
     </div>
 
     <article class="paper-note mt-7 overflow-hidden">
-      <a href={postUrl} class="group block border-b border-line bg-paper-deep" tabindex="-1" aria-hidden="true">
+      <a href={featured.href} class="group block border-b border-line bg-paper-deep" tabindex="-1" aria-hidden="true">
         <img
-          src={mercatorAssets.worldMap.src}
+          src={featured.image.src}
           alt=""
-          width={mercatorAssets.worldMap.width}
-          height={mercatorAssets.worldMap.height}
+          width={featured.image.width}
+          height={featured.image.height}
           loading="eager"
           decoding="async"
           fetchpriority="high"
@@ -124,22 +136,22 @@ const metaRows = [
 
       <div class="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12 lg:p-10">
         <div class="min-w-0">
-          <p class="eyebrow">Featured essay · {post.category}</p>
+          <p class="eyebrow">Featured essay · {featured.category}</p>
           <h3 class="mt-3 font-display text-[clamp(2rem,3.8vw,3.3rem)] font-medium leading-[1.03] tracking-[-0.03em]">
-            <a href={postUrl} class="transition-colors hover:text-accent">
-              Gerardus <span class="italic text-accent">Mercator</span>: The Mapmaker Who Gave the Sea Its Map
+            <a href={featured.href} class="transition-colors hover:text-accent">
+              William <span class="italic text-accent">Smith</span>: The Lexicographer Who Put the Ancient World in Order
             </a>
           </h3>
-          <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{post.dek}</p>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{featured.dek}</p>
 
           <ul class="mt-6 flex flex-wrap gap-2" aria-label="Topics in this essay">
-            {post.tags.slice(0, 4).map((tag) => <li class="chip">{tag}</li>)}
+            {featured.tags.slice(0, 4).map((tag) => <li class="chip">{tag}</li>)}
           </ul>
 
           <div class="mt-7 flex flex-wrap items-center gap-4">
-            <a href={postUrl} class="btn btn-primary">Read the essay →</a>
+            <a href={featured.href} class="btn btn-primary">Read the essay →</a>
             <a
-              href={`${postUrl}#faq`}
+              href={`${featured.href}#faq`}
               class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted underline decoration-line underline-offset-4 transition-colors hover:text-accent"
             >
               Jump to the FAQ
@@ -150,17 +162,17 @@ const metaRows = [
         <div class="flex flex-col">
           <div class="flex items-center gap-4">
             <img
-              src={mercatorAssets.portrait.src}
-              alt={mercatorAssets.portrait.alt}
-              width={mercatorAssets.portrait.width}
-              height={mercatorAssets.portrait.height}
+              src={smithAssets.portrait.src}
+              alt={smithAssets.portrait.alt}
+              width={smithAssets.portrait.width}
+              height={smithAssets.portrait.height}
               loading="lazy"
               decoding="async"
               class="h-auto w-16 border border-line bg-paper-deep"
             />
             <div>
-              <p class="font-display text-lg font-medium leading-tight tracking-tight">Gerardus Mercator</p>
-              <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">1512–1594 · Flemish cartographer</p>
+              <p class="font-display text-lg font-medium leading-tight tracking-tight">William Smith</p>
+              <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">1813–1893 · English lexicographer</p>
             </div>
           </div>
 
@@ -176,8 +188,8 @@ const metaRows = [
           </dl>
 
           <p class="mt-4 text-[13px] leading-relaxed text-muted">
-            Includes a three-sentence summary, a key-facts table, a 22-item gallery from Europeana and a reading list
-            drawn from Open Library.
+            Includes a three-sentence summary, a key-facts table, a {smithEuropeana.highlights.length}-item gallery from
+            Europeana and a reading list drawn from Open Library.
           </p>
         </div>
       </div>
@@ -187,6 +199,60 @@ const metaRows = [
   <div class="mx-auto max-w-[1440px] px-5 sm:px-8">
     <AdSlot placement="index" class="mb-14" />
   </div>
+
+  <!-- ============================== ALL ESSAYS ============================== -->
+  <section class="mx-auto max-w-[1440px] px-5 pb-14 sm:px-8" aria-labelledby="essays-heading">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+      <div>
+        <p class="eyebrow">The journal</p>
+        <h2 id="essays-heading" class="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">
+          All essays
+        </h2>
+      </div>
+      <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+        {posts.length} long-form guides · each in English
+      </p>
+    </div>
+
+    <div class="mt-7 grid gap-6 sm:grid-cols-2">
+      {
+        essayCards.map((item) => (
+          <article class="paper-note group flex flex-col overflow-hidden">
+            <a href={item.href} class="block border-b border-line bg-paper-deep" tabindex="-1" aria-hidden="true">
+              <img
+                src={item.image.src}
+                alt=""
+                width={item.image.width}
+                height={item.image.height}
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full transition-transform duration-[1200ms] ease-out group-hover:scale-[1.015]"
+              />
+            </a>
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <p class="eyebrow">{item.category} · {item.readingMinutes} min read</p>
+              <h3 class="mt-3 font-display text-2xl font-medium leading-tight tracking-tight sm:text-[1.7rem]">
+                <a href={item.href} class="transition-colors hover:text-accent">{item.title}</a>
+              </h3>
+              <p class="mt-3 text-[15px] leading-relaxed text-muted">{item.description}</p>
+              <ul class="mt-5 flex flex-wrap gap-2" aria-label={`Topics in ${item.title}`}>
+                {item.tags.slice(0, 3).map((tag) => <li class="chip">{tag}</li>)}
+              </ul>
+              <div class="mt-auto flex flex-wrap items-center gap-4 pt-6">
+                <a href={item.href} class="btn btn-primary">Read the essay →</a>
+                <a
+                  href={`${item.href}#faq`}
+                  class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted underline decoration-line underline-offset-4 transition-colors hover:text-accent"
+                >
+                  Jump to the FAQ
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
 
   <!-- ============================== START IN THE ARCHIVE ============================== -->
   <section class="border-y border-line bg-surface/30" aria-labelledby="archive-heading">
@@ -206,7 +272,7 @@ const metaRows = [
         </a>
       </div>
 
-      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
           topicCards.map(({ label, href, collection, pitch }) => (
             <a href={href} class="map-frame group flex flex-col p-5">

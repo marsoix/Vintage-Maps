@@ -7,6 +7,7 @@ import {
   mercatorPost,
   mercatorWikidata,
 } from './blog';
+import { smithAssets, smithPost, smithWikidata } from './blog-william-smith';
 import { absoluteUrl } from './seo';
 
 const BLOG_NAME = `${SITE.name} Blog`;
@@ -35,7 +36,7 @@ export function blogIndexJsonLd(posts: BlogPostMeta[], canonical: string) {
     '@id': `${canonical}#blog`,
     name: BLOG_NAME,
     description:
-      'In-depth guides to cartographers, atlases, globes and map projections, researched from open cultural heritage data.',
+      'In-depth guides to cartographers, classical dictionaries, atlases and map projections, researched from open cultural heritage data.',
     url: canonical,
     inLanguage: 'en-US',
     publisher: organizationRef(),
@@ -216,6 +217,161 @@ export function mercatorPersonJsonLd(canonical: string) {
     })),
     sameAs: mercatorWikidata.sameAs,
   };
+}
+
+/** Article JSON-LD for the William Smith post (about the Person defined by smithPersonJsonLd). */
+export function smithArticleJsonLd(canonical: string) {
+  const personId = `${canonical}#person`;
+  const wikipedia = smithWikidata.wikipedia?.url ?? 'https://en.wikipedia.org/wiki/William_Smith_(lexicographer)';
+  const dnb = 'https://en.wikisource.org/wiki/Dictionary_of_National_Biography,_1885-1900/Smith,_William_(1813-1893)';
+  const eb1911 = 'https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Smith,_Sir_William';
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${canonical}#article`,
+    url: canonical,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    headline: smithPost.headline,
+    description: smithPost.description,
+    image: [
+      {
+        '@type': 'ImageObject',
+        url: absoluteUrl(smithPost.ogImage),
+        width: smithAssets.og.width,
+        height: smithAssets.og.height,
+        caption: smithPost.ogImageAlt,
+      },
+      {
+        '@type': 'ImageObject',
+        url: absoluteUrl(smithAssets.hero.src),
+        width: smithAssets.hero.width,
+        height: smithAssets.hero.height,
+        caption: smithPost.heroImageCaption,
+      },
+      {
+        '@type': 'ImageObject',
+        url: absoluteUrl(smithAssets.portrait.src),
+        width: smithAssets.portrait.width,
+        height: smithAssets.portrait.height,
+        caption: smithAssets.portrait.alt,
+      },
+    ],
+    datePublished: smithPost.datePublished,
+    dateModified: smithPost.dateModified,
+    inLanguage: 'en-US',
+    wordCount: smithPost.wordCount,
+    timeRequired: `PT${smithPost.readingMinutes}M`,
+    articleSection: smithPost.category,
+    genre: 'History of classical scholarship',
+    keywords: smithPost.keywords.join(', '),
+    author: {
+      '@type': 'Organization',
+      name: smithPost.author.name,
+      url: absoluteUrl(smithPost.author.url),
+    },
+    publisher: organizationRef(),
+    isAccessibleForFree: true,
+    isPartOf: {
+      '@type': 'Blog',
+      '@id': `${BLOG_URL}#blog`,
+      name: BLOG_NAME,
+      url: BLOG_URL,
+    },
+    about: [
+      { '@type': 'Person', '@id': personId, name: 'William Smith' },
+      {
+        '@type': 'Thing',
+        name: 'Dictionary of Greek and Roman Geography',
+        sameAs: 'https://www.wikidata.org/wiki/Q742042',
+      },
+      {
+        '@type': 'Thing',
+        name: 'Dictionary of Greek and Roman Antiquities',
+        sameAs: 'https://www.wikidata.org/wiki/Q783118',
+      },
+    ],
+    mentions: [
+      {
+        '@type': 'Thing',
+        name: 'Dictionary of Greek and Roman Biography and Mythology',
+        sameAs: 'https://www.wikidata.org/wiki/Q1210336',
+      },
+      {
+        '@type': 'Thing',
+        name: 'A Dictionary of Christian Biography, Literature, Sects and Doctrines',
+        sameAs: 'https://www.wikidata.org/wiki/Q116165803',
+      },
+      {
+        '@type': 'Thing',
+        name: 'Smith’s Bible Dictionary',
+        sameAs: 'https://www.wikidata.org/wiki/Q7544840',
+      },
+    ],
+    citation: [wikipedia, 'https://www.wikidata.org/wiki/Q559411', dnb, eb1911],
+    isBasedOn: [wikipedia, 'https://www.wikidata.org/wiki/Q559411'],
+  };
+}
+
+/** Standalone Person JSON-LD for William Smith, built from the cached Wikidata facts. */
+export function smithPersonJsonLd(canonical: string) {
+  const person = smithWikidata.person;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${canonical}#person`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    name: person.name,
+    givenName: 'William',
+    familyName: 'Smith',
+    alternateName: uniqueAlternateNames(person.aliases),
+    description:
+      'English lexicographer and classical editor (1813–1893), creator of the Dictionary of Greek and Roman Antiquities, Biography and Mythology, and Geography.',
+    image: {
+      '@type': 'ImageObject',
+      url: absoluteUrl(smithAssets.portrait.src),
+      width: smithAssets.portrait.width,
+      height: smithAssets.portrait.height,
+      caption: 'Sir George Reid’s portrait of William Smith (public domain)',
+    },
+    birthDate: person.birth?.iso ?? '1813-05-20',
+    deathDate: person.death?.iso ?? '1893-10-07',
+    birthPlace: {
+      '@type': 'Place',
+      name: 'Enfield',
+      containedInPlace: { '@type': 'Place', name: 'Middlesex, England' },
+    },
+    deathPlace: {
+      '@type': 'Place',
+      name: person.deathPlace?.name ?? 'London',
+      containedInPlace: { '@type': 'Place', name: 'England' },
+    },
+    nationality: 'English',
+    jobTitle: ['Lexicographer', 'Classical scholar', 'Editor', 'Translator', 'Writer'],
+    knowsAbout: [
+      'Classical antiquity',
+      'Ancient geography',
+      'Greek and Latin literature',
+      'Lexicography',
+      'Biblical studies',
+      'Classical education',
+    ],
+    knowsLanguage: ['English', 'Latin', 'Ancient Greek'],
+    alumniOf: [
+      {
+        '@type': 'CollegeOrUniversity',
+        name: 'University College London',
+        sameAs: 'https://www.wikidata.org/wiki/Q193196',
+      },
+    ],
+    award: ['Knight Bachelor (1892)'],
+    sameAs: smithWikidata.sameAs,
+  };
+}
+
+function uniqueAlternateNames(aliases: string[]) {
+  return aliases.filter((alias) => alias !== 'William Smith');
 }
 
 /** FAQPage JSON-LD. The same questions and answers are rendered visibly on the page. */

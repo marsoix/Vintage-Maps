@@ -27,6 +27,8 @@ export interface EuropeanaRecord {
   fullImage: string;
   sourceUrl: string;
   europeanaUrl: string;
+  /** Volume number parsed from British Library map plates, when present. */
+  volume?: number | null;
 }
 
 /** Editorially curated highlight with a short title and caption. */
@@ -45,7 +47,11 @@ export interface EuropeanaData {
     edmAgent: string;
     query: string;
     totalResults: number;
+    entityResults?: number;
+    entityFetched?: number;
+    titleSearchTotals?: Record<string, number>;
     fetched: number;
+    highlights?: number;
     generatedAt: string;
     note: string;
     rightsNote: string;
@@ -89,6 +95,8 @@ export interface WikidataPerson {
   death: WikidataDate | null;
   birthPlace: WikidataEntityRef | null;
   deathPlace: WikidataEntityRef | null;
+  birthPlaces?: WikidataEntityRef[];
+  deathPlaces?: WikidataEntityRef[];
   citizenship: WikidataEntityRef[];
   occupations: WikidataEntityRef[];
   fields: WikidataEntityRef[];
@@ -99,6 +107,7 @@ export interface WikidataPerson {
   children: WikidataEntityRef[];
   languages: WikidataEntityRef[];
   workLocations: WikidataEntityRef[];
+  awards?: WikidataEntityRef[];
   commonsImages: CommonsImage[];
 }
 
@@ -122,6 +131,11 @@ export interface WikidataData {
   } | null;
   sameAs: string[];
   sitelinks: Record<string, { title: string; url: string }>;
+  historicalContext?: {
+    period: string;
+    summary: string;
+    relatedEvents: string[];
+  };
 }
 
 export interface BibliographyEntry {
