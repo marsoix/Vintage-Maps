@@ -1,0 +1,937 @@
+{
+  "meta": {
+    "source": "Europeana Search API",
+    "entity": "166873-ptolemy",
+    "edmAgent": "http://data.europeana.eu/agent/166873",
+    "query": "edm_agent:\"http://data.europeana.eu/agent/166873\"",
+    "totalResults": 487,
+    "entityResults": 487,
+    "entityFetched": 487,
+    "fetched": 22,
+    "highlights": 18,
+    "generatedAt": "2026-12-23T20:44:50.244Z",
+    "note": "Cached at development time from the Claudius Ptolemy agent entity. Of 487 records, 22 maps and editions were retained and 18 are highlighted. The article and gallery render from this static file; visitors never query the Europeana API.",
+    "rightsNote": "Rights labels and source links are reproduced from Europeana metadata. Check each item page before reusing an image."
+  },
+  "stats": {
+    "byType": [
+      {
+        "name": "IMAGE",
+        "count": 13
+      },
+      {
+        "name": "TEXT",
+        "count": 9
+      }
+    ],
+    "byInstitution": [
+      {
+        "name": "Herzog August Library",
+        "count": 13
+      },
+      {
+        "name": "Baden State Library",
+        "count": 3
+      },
+      {
+        "name": "Bavarian State Library",
+        "count": 3
+      },
+      {
+        "name": "Virtual Library of Bibliographical Heritage",
+        "count": 2
+      },
+      {
+        "name": "Austrian National Library",
+        "count": 1
+      }
+    ],
+    "byCountry": [
+      {
+        "name": "Germany",
+        "count": 19
+      },
+      {
+        "name": "Spain",
+        "count": 2
+      },
+      {
+        "name": "Austria",
+        "count": 1
+      }
+    ],
+    "byRights": [
+      {
+        "name": "CC BY-SA",
+        "count": 16
+      },
+      {
+        "name": "NoC-NC (no known copyright, non-commercial)",
+        "count": 4
+      },
+      {
+        "name": "CC BY",
+        "count": 2
+      }
+    ]
+  },
+  "groups": [
+    "Maps from the Geography",
+    "The Geography in print",
+    "Astronomy, astrology and instruments"
+  ],
+  "highlights": [
+    {
+      "id": "/168/item_3LGOQ3BBMFBEX7XA6P2WMREP3W7JRC5G",
+      "title": "Gallia Novella.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00006%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00006/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00006",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_3LGOQ3BBMFBEX7XA6P2WMREP3W7JRC5G",
+      "group": "Maps from the Geography",
+      "kind": "Map",
+      "displayTitle": "Gallia Novella",
+      "dateLabel": "1482",
+      "caption": "Ptolemy’s map of Gaul — roughly modern France, Belgium and the lands toward the Rhine — from the 1482 Rome edition. Its copperplate engraving and trapezoidal frame are characteristic of the first printed atlases to illustrate the Geography with maps."
+    },
+    {
+      "id": "/168/item_CFN7KAOZCMNFWRNORS2JSNCFDBGDDKG3",
+      "title": "Hispania Novella.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00005%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00005/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00005",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_CFN7KAOZCMNFWRNORS2JSNCFDBGDDKG3",
+      "group": "Maps from the Geography",
+      "kind": "Map",
+      "displayTitle": "Hispania Novella",
+      "dateLabel": "1482",
+      "caption": "The Iberian Peninsula as Ptolemy described it, engraved for the same 1482 edition. The coastline and great rivers are recognizable, but the outline and interior distances preserve second-century coordinates rather than modern surveys."
+    },
+    {
+      "id": "/168/item_4VRLZRXEEAP7YLR4LUPKUOMO6WJJF6H2",
+      "title": "Tabula Quinta de Asia.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00025%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00025/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00025",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_4VRLZRXEEAP7YLR4LUPKUOMO6WJJF6H2",
+      "group": "Maps from the Geography",
+      "kind": "Map",
+      "displayTitle": "Tabula Quinta de Asia",
+      "dateLabel": "1482",
+      "caption": "The fifth map of Asia, covering the Caucasus, Armenia and the lands between the Black and Caspian Seas. The mixed Latin and Italian title reflects the composite manuscript and translation traditions behind the earliest printed Ptolemies."
+    },
+    {
+      "id": "/168/item_DNVP7TKABXDSXACRRY46QTNOSYGHFESU",
+      "title": "Tabula Quarta di Libya.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00019%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00019/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00019",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_DNVP7TKABXDSXACRRY46QTNOSYGHFESU",
+      "group": "Maps from the Geography",
+      "kind": "Map",
+      "displayTitle": "Tabula Quarta di Libya",
+      "dateLabel": "1482",
+      "caption": "The fourth map of “Libya” — Ptolemy’s name for North Africa west of Egypt. Mountain chains, rivers and interior peoples are plotted from travelers’ reports and earlier geographers, giving the map its dense, speculative interior."
+    },
+    {
+      "id": "/168/item_KMURUWQLI67ZUKU5Y34ZYMIYKFFHUDLV",
+      "title": "Tabula Decima de Europa.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00015%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00015/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00015",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_KMURUWQLI67ZUKU5Y34ZYMIYKFFHUDLV",
+      "group": "Maps from the Geography",
+      "kind": "Map",
+      "displayTitle": "Tabula Decima de Europa",
+      "dateLabel": "1482",
+      "caption": "The tenth of Ptolemy’s European maps, showing the Danube lands, the Balkans and the surrounding seas. Numbered regional maps like this let a reader move between the coordinate tables in Books II–VII and a picture of the known world."
+    },
+    {
+      "id": "/168/item_KTVJMY6DEV5SSB73SOMTAZODNPBKXRP2",
+      "title": "Tabula Sexta de Asia.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00026%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00026/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00026",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_KTVJMY6DEV5SSB73SOMTAZODNPBKXRP2",
+      "group": "Maps from the Geography",
+      "kind": "Map",
+      "displayTitle": "Tabula Sexta de Asia",
+      "dateLabel": "1482",
+      "caption": "The sixth map of Asia, taking in the Arabian Peninsula, the Persian Gulf and the approaches to the Indian Ocean. Ptolemy’s Geography famously closes that ocean with a southern land bridge, a conjecture that shaped European world maps for centuries."
+    },
+    {
+      "id": "/168/item_QQNKQTBJ5U75Y72CK4UEGC66ICYJTP6O",
+      "title": "Tabula Septima de Europa.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00012%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00012/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00012",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_QQNKQTBJ5U75Y72CK4UEGC66ICYJTP6O",
+      "group": "Maps from the Geography",
+      "kind": "Map",
+      "displayTitle": "Tabula Septima de Europa",
+      "dateLabel": "1482",
+      "caption": "The seventh map of Europe, engraved as a double-page spread with a graduated frame and closely packed coastal names. Like its companions, it translates Ptolemy’s lists of latitudes and longitudes into a connected visual atlas."
+    },
+    {
+      "id": "/168/item_ZRPOPG2CGLUA6OT333BMUGRCBINIPPA5",
+      "title": "Tabula Nona d'Europa.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00014%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00014/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00014",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_ZRPOPG2CGLUA6OT333BMUGRCBINIPPA5",
+      "group": "Maps from the Geography",
+      "kind": "Map",
+      "displayTitle": "Tabula Nona d’Europa",
+      "dateLabel": "1482",
+      "caption": "The ninth map of Europe from the 1482 edition, centred on the eastern Mediterranean and the lands beyond the Aegean. The graticule, mountain ranges and river systems follow the conventions that Renaissance mapmakers learned from Ptolemy."
+    },
+    {
+      "id": "/168/item_YGF3JGUUG25Q4PZJYCQFLIBZTBZLOGSJ",
+      "title": "Tabula di Libya Seconda.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00017%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00017/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00017",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_YGF3JGUUG25Q4PZJYCQFLIBZTBZLOGSJ",
+      "group": "Maps from the Geography",
+      "kind": "Map",
+      "displayTitle": "Tabula di Libya Seconda",
+      "dateLabel": "1482",
+      "caption": "The second map of Libya, showing the North African coast and its desert interior. The sheet is an early witness to the Ptolemaic picture of Africa that Portuguese and later Atlantic navigators would gradually revise."
+    },
+    {
+      "id": "/168/item_27Y6NRCFSZUFKKRPW47AFI7QQLL7HKT5",
+      "title": "Tabula Tertia d'Asia.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00022%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00022/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00022",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_27Y6NRCFSZUFKKRPW47AFI7QQLL7HKT5",
+      "group": "Maps from the Geography",
+      "kind": "Map",
+      "displayTitle": "Tabula Tertia d’Asia",
+      "dateLabel": "1482",
+      "caption": "The third map of Asia, covering Asia Minor and the eastern Aegean. The engraving shows how Ptolemy’s regional tables turned a mass of place names and coordinates into a continuous map that could be read alongside the text."
+    },
+    {
+      "id": "/168/item_CFOFSBM2P4PU4P6TOUNYAW3ZGUWEG2LV",
+      "title": "Quella Italia.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00011%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00011/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00011",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_CFOFSBM2P4PU4P6TOUNYAW3ZGUWEG2LV",
+      "group": "Maps from the Geography",
+      "kind": "Map",
+      "displayTitle": "Quella Italia",
+      "dateLabel": "1482",
+      "caption": "Italy in the Ptolemaic tradition: the peninsula, Sicily, Sardinia and Corsica, with the Adriatic and Tyrrhenian coasts crowded with ancient names. The Herzog August Library’s copy belongs to its Wagner collection of cartographic prints."
+    },
+    {
+      "id": "/168/item_NHNAR2XAXCEPCT7OZZV3RVAH5BWXCDGA",
+      "title": "GRAECIA.",
+      "description": "",
+      "year": 1597,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fslg-wagner-a-3%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/slg-wagner-a-3/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=slg-wagner-a-3",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_NHNAR2XAXCEPCT7OZZV3RVAH5BWXCDGA",
+      "group": "Maps from the Geography",
+      "kind": "Map",
+      "displayTitle": "Graecia",
+      "dateLabel": "1597",
+      "caption": "Ptolemy’s Greece and the Aegean, a 1597 copper engraving from the Herzog August Library’s Wagner collection. By the end of the sixteenth century, mapmakers were pairing Ptolemy’s ancient coordinates with newer surveys and place names."
+    },
+    {
+      "id": "/672/item_CMHQG24OA4FT55ORCPT5TNRVUFXZ4BRV",
+      "title": "Cosmographia",
+      "description": "statement of responsibility: Übers.: Jakob Engelin. Hrsg.: Nicolaus",
+      "year": 1482,
+      "type": "TEXT",
+      "institution": "Baden State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Baden State Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.blb-karlsruhe.de%2Fblbihd%2Fdownload%2Fwebcache%2F1000%2F5834858&type=TEXT",
+      "fullImage": "https://digital.blb-karlsruhe.de/blbihd/download/webcache/1000/5834858",
+      "sourceUrl": "https://nbn-resolving.de/urn:nbn:de:bsz:31-125884/fragment/page=5834858",
+      "europeanaUrl": "https://www.europeana.eu/item/672/item_CMHQG24OA4FT55ORCPT5TNRVUFXZ4BRV",
+      "group": "The Geography in print",
+      "kind": "Treatise",
+      "displayTitle": "Cosmographia, Ulm 1482",
+      "dateLabel": "1482",
+      "caption": "Decorated binding of the 1482 Ulm Cosmographia, translated by Jacobus Angelus and edited by Nicolaus Germanus. Printed north of the Alps only a few years after the first Roman edition, it carried Ptolemy’s Geography into the world of woodcut maps and humanist scholarship."
+    },
+    {
+      "id": "/672/item_XEZCHGMQHTBQHEDCD5I2J3J5GP5Z4O2W",
+      "title": "GeographiaGeographiae opus novissima traductione",
+      "description": "statement of responsibility: [ed. J. Essler",
+      "year": 1513,
+      "type": "TEXT",
+      "institution": "Baden State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Baden State Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.blb-karlsruhe.de%2Fblbihd%2Fdownload%2Fwebcache%2F1000%2F5355212&type=TEXT",
+      "fullImage": "https://digital.blb-karlsruhe.de/blbihd/download/webcache/1000/5355212",
+      "sourceUrl": "https://nbn-resolving.de/urn:nbn:de:bsz:31-118326/fragment/page=5355212",
+      "europeanaUrl": "https://www.europeana.eu/item/672/item_XEZCHGMQHTBQHEDCD5I2J3J5GP5Z4O2W",
+      "group": "The Geography in print",
+      "kind": "Treatise",
+      "displayTitle": "Geographia, Strasbourg 1513",
+      "dateLabel": "1513",
+      "caption": "Title page of the 1513 Strasbourg edition of the Geography, printed by Johannes Schott. Early sixteenth-century editors collated Greek manuscripts, revised the Latin text and added indexes, turning Ptolemy into a working handbook for Renaissance cosmographers."
+    },
+    {
+      "id": "/1488/item_NJOVDRPAW43QNG2YY6SEKRAJNSJJQ54E",
+      "title": "Almagest",
+      "description": "Vorlageform des Erscheinungsvermerks: Felicibus Astris eat in luce[m]: Ductu Petri Liechtenstein Colonie[n]sis Germani. Anno Virginei Partus. 1515. Die. 10. Ja. Uenetijs ex officina eiusdem litteraria. - Kolophon: ... Jngenio labore [et] sumptibus Petri Liechtenstein Colonie[nsis]. Anno Uirginei Partus. 1515. Die 10. Janua. Uenetijs.",
+      "year": 1515,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10933868_00003%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10933868_00003/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10933868-8",
+      "europeanaUrl": "https://www.europeana.eu/item/1488/item_NJOVDRPAW43QNG2YY6SEKRAJNSJJQ54E",
+      "group": "Astronomy, astrology and instruments",
+      "kind": "Treatise",
+      "displayTitle": "Almagestum, Venice 1515",
+      "dateLabel": "1515",
+      "caption": "Title page of the 1515 Latin Almagest printed in Venice by Peter Liechtenstein. The thirteen books of the Syntaxis Mathematica presented astronomy as a geometrical system capable of predicting planetary positions — the foundation of the subject for more than a millennium."
+    },
+    {
+      "id": "/109/https___hispana_mcu_es_lod_oai_bvpb_mcu_es_406301_ent0",
+      "title": "Quadripartitum opus.",
+      "description": "Copia digital. Madrid : Ministerio de Cultura. Subdirección General de Coordinación Bibliotecaria, 2009",
+      "year": 1484,
+      "type": "TEXT",
+      "institution": "Virtual Library of Bibliographical Heritage",
+      "aggregator": "Hispana",
+      "country": "Spain",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "label": "CC BY"
+      },
+      "credit": "Virtual Library of Bibliographical Heritage · CC BY",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fbvpb.mcu.es%2Fi18n%2Fcatalogo_imagenes%2Fimagen_id.do%3FidImagen%3D101986527&type=TEXT",
+      "fullImage": "https://bvpb.mcu.es/i18n/catalogo_imagenes/imagen_id.do?idImagen=108183419",
+      "sourceUrl": "https://bvpb.mcu.es/es/consulta/registro.do?id=406301",
+      "europeanaUrl": "https://www.europeana.eu/item/109/https___hispana_mcu_es_lod_oai_bvpb_mcu_es_406301_ent0",
+      "group": "Astronomy, astrology and instruments",
+      "kind": "Treatise",
+      "displayTitle": "Quadripartitum opus, 1484",
+      "dateLabel": "1484",
+      "caption": "Opening page of the 1484 Venice edition of the Tetrabiblos, known in Latin as the Quadripartitum, printed by Erhard Ratdolt. In four books Ptolemy tried to give astrology a reasoned, natural-philosophical basis, separating its conjectures from the certainties of astronomy."
+    },
+    {
+      "id": "/1488/item_PSAB6AMV63LY7NPLS2YPBJE7JPERGZQV",
+      "title": "Tetrabiblos syntaxis",
+      "description": "Enth. außerdem: Fructus librorum suorum, sive centum dicta. - Text griech. und lat.",
+      "year": 1553,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10170670_00003%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10170670_00003/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10170670-6",
+      "europeanaUrl": "https://www.europeana.eu/item/1488/item_PSAB6AMV63LY7NPLS2YPBJE7JPERGZQV",
+      "group": "Astronomy, astrology and instruments",
+      "kind": "Treatise",
+      "displayTitle": "Tetrabiblos, 1553",
+      "dateLabel": "1553",
+      "caption": "Title page of a 1553 Greek-and-Latin edition of the Tetrabiblos. Its four books on the influence of the stars were studied by physicians, princes and astronomers alike, and the work remained a standard authority on astrology into the early modern period."
+    },
+    {
+      "id": "/109/https___hispana_mcu_es_lod_oai_bvpb_mcu_es_488587_ent0",
+      "title": "Title: Liber of Analemmate.",
+      "description": "Las ilustraciones son grabados xilografiados",
+      "year": 1562,
+      "type": "TEXT",
+      "institution": "Virtual Library of Bibliographical Heritage",
+      "aggregator": "Hispana",
+      "country": "Spain",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "label": "CC BY"
+      },
+      "credit": "Virtual Library of Bibliographical Heritage · CC BY",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fbvpb.mcu.es%2Fi18n%2Fcatalogo_imagenes%2Fimagen_id.do%3FidImagen%3D5045904&type=TEXT",
+      "fullImage": "https://bvpb.mcu.es/i18n/catalogo_imagenes/imagen_id.do?idImagen=11242792",
+      "sourceUrl": "https://bvpb.mcu.es/es/consulta/registro.do?id=488587",
+      "europeanaUrl": "https://www.europeana.eu/item/109/https___hispana_mcu_es_lod_oai_bvpb_mcu_es_488587_ent0",
+      "group": "Astronomy, astrology and instruments",
+      "kind": "Treatise",
+      "displayTitle": "Liber de Analemmate, 1562",
+      "dateLabel": "1562",
+      "caption": "Title page of Federico Commandino’s 1562 restoration of the Analemma, printed in Rome by Paulus Manutius. The treatise explained how to project circles of the celestial sphere onto a plane, the geometry behind sundials and an astronomical instrument known simply as the analemma."
+    }
+  ],
+  "all": [
+    {
+      "id": "/168/item_3LGOQ3BBMFBEX7XA6P2WMREP3W7JRC5G",
+      "title": "Gallia Novella.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00006%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00006/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00006",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_3LGOQ3BBMFBEX7XA6P2WMREP3W7JRC5G"
+    },
+    {
+      "id": "/168/item_CFN7KAOZCMNFWRNORS2JSNCFDBGDDKG3",
+      "title": "Hispania Novella.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00005%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00005/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00005",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_CFN7KAOZCMNFWRNORS2JSNCFDBGDDKG3"
+    },
+    {
+      "id": "/168/item_4VRLZRXEEAP7YLR4LUPKUOMO6WJJF6H2",
+      "title": "Tabula Quinta de Asia.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00025%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00025/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00025",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_4VRLZRXEEAP7YLR4LUPKUOMO6WJJF6H2"
+    },
+    {
+      "id": "/168/item_DNVP7TKABXDSXACRRY46QTNOSYGHFESU",
+      "title": "Tabula Quarta di Libya.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00019%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00019/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00019",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_DNVP7TKABXDSXACRRY46QTNOSYGHFESU"
+    },
+    {
+      "id": "/168/item_KMURUWQLI67ZUKU5Y34ZYMIYKFFHUDLV",
+      "title": "Tabula Decima de Europa.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00015%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00015/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00015",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_KMURUWQLI67ZUKU5Y34ZYMIYKFFHUDLV"
+    },
+    {
+      "id": "/168/item_KTVJMY6DEV5SSB73SOMTAZODNPBKXRP2",
+      "title": "Tabula Sexta de Asia.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00026%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00026/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00026",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_KTVJMY6DEV5SSB73SOMTAZODNPBKXRP2"
+    },
+    {
+      "id": "/168/item_QQNKQTBJ5U75Y72CK4UEGC66ICYJTP6O",
+      "title": "Tabula Septima de Europa.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00012%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00012/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00012",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_QQNKQTBJ5U75Y72CK4UEGC66ICYJTP6O"
+    },
+    {
+      "id": "/168/item_ZRPOPG2CGLUA6OT333BMUGRCBINIPPA5",
+      "title": "Tabula Nona d'Europa.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00014%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00014/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00014",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_ZRPOPG2CGLUA6OT333BMUGRCBINIPPA5"
+    },
+    {
+      "id": "/168/item_YGF3JGUUG25Q4PZJYCQFLIBZTBZLOGSJ",
+      "title": "Tabula di Libya Seconda.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00017%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00017/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00017",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_YGF3JGUUG25Q4PZJYCQFLIBZTBZLOGSJ"
+    },
+    {
+      "id": "/168/item_27Y6NRCFSZUFKKRPW47AFI7QQLL7HKT5",
+      "title": "Tabula Tertia d'Asia.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00022%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00022/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00022",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_27Y6NRCFSZUFKKRPW47AFI7QQLL7HKT5"
+    },
+    {
+      "id": "/168/item_CFOFSBM2P4PU4P6TOUNYAW3ZGUWEG2LV",
+      "title": "Quella Italia.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00011%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00011/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00011",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_CFOFSBM2P4PU4P6TOUNYAW3ZGUWEG2LV"
+    },
+    {
+      "id": "/168/item_NHNAR2XAXCEPCT7OZZV3RVAH5BWXCDGA",
+      "title": "GRAECIA.",
+      "description": "",
+      "year": 1597,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fslg-wagner-a-3%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/slg-wagner-a-3/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=slg-wagner-a-3",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_NHNAR2XAXCEPCT7OZZV3RVAH5BWXCDGA"
+    },
+    {
+      "id": "/168/item_HGEHOWCINQ3I2SEPW2CBFTZZKZXTGROJ",
+      "title": "Tabula Octava de Europa.",
+      "description": "",
+      "year": 1482,
+      "type": "IMAGE",
+      "institution": "Herzog August Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Herzog August Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdiglib.hab.de%2Fvaria%2Fgrafik%2Fca-2f-3-00013%2Fmax%2F000001.jpg&type=IMAGE",
+      "fullImage": "https://diglib.hab.de/varia/grafik/ca-2f-3-00013/max/000001.jpg",
+      "sourceUrl": "https://diglib.hab.de?grafik=ca-2f-3-00013",
+      "europeanaUrl": "https://www.europeana.eu/item/168/item_HGEHOWCINQ3I2SEPW2CBFTZZKZXTGROJ"
+    },
+    {
+      "id": "/672/item_CMHQG24OA4FT55ORCPT5TNRVUFXZ4BRV",
+      "title": "Cosmographia",
+      "description": "statement of responsibility: Übers.: Jakob Engelin. Hrsg.: Nicolaus",
+      "year": 1482,
+      "type": "TEXT",
+      "institution": "Baden State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Baden State Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.blb-karlsruhe.de%2Fblbihd%2Fdownload%2Fwebcache%2F1000%2F5834858&type=TEXT",
+      "fullImage": "https://digital.blb-karlsruhe.de/blbihd/download/webcache/1000/5834858",
+      "sourceUrl": "https://nbn-resolving.de/urn:nbn:de:bsz:31-125884/fragment/page=5834858",
+      "europeanaUrl": "https://www.europeana.eu/item/672/item_CMHQG24OA4FT55ORCPT5TNRVUFXZ4BRV"
+    },
+    {
+      "id": "/672/item_XEZCHGMQHTBQHEDCD5I2J3J5GP5Z4O2W",
+      "title": "GeographiaGeographiae opus novissima traductione",
+      "description": "statement of responsibility: [ed. J. Essler",
+      "year": 1513,
+      "type": "TEXT",
+      "institution": "Baden State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Baden State Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.blb-karlsruhe.de%2Fblbihd%2Fdownload%2Fwebcache%2F1000%2F5355212&type=TEXT",
+      "fullImage": "https://digital.blb-karlsruhe.de/blbihd/download/webcache/1000/5355212",
+      "sourceUrl": "https://nbn-resolving.de/urn:nbn:de:bsz:31-118326/fragment/page=5355212",
+      "europeanaUrl": "https://www.europeana.eu/item/672/item_XEZCHGMQHTBQHEDCD5I2J3J5GP5Z4O2W"
+    },
+    {
+      "id": "/672/item_LUZK7TE6OFP5GTGNKQ6OHIJMQ2BXVTKM",
+      "title": "Geographia] Cosmographia [lat.",
+      "description": "statement of responsibility: Übers. v. Jacobus Angelus de Scarperia. Mit Widmungsvorrede an Papst Paulus II. und hrsg. v. Nicolaus Germanus",
+      "year": 1482,
+      "type": "TEXT",
+      "institution": "Baden State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "CC BY-SA"
+      },
+      "credit": "Baden State Library · CC BY-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.blb-karlsruhe.de%2Fblbihd%2Fdownload%2Fwebcache%2F1000%2F5916599&type=TEXT",
+      "fullImage": "https://digital.blb-karlsruhe.de/blbihd/download/webcache/1000/5916599",
+      "sourceUrl": "https://nbn-resolving.de/urn:nbn:de:bsz:31-128491/fragment/page=5916599",
+      "europeanaUrl": "https://www.europeana.eu/item/672/item_LUZK7TE6OFP5GTGNKQ6OHIJMQ2BXVTKM"
+    },
+    {
+      "id": "/109/https___hispana_mcu_es_lod_oai_bvpb_mcu_es_406301_ent0",
+      "title": "Quadripartitum opus.",
+      "description": "Copia digital. Madrid : Ministerio de Cultura. Subdirección General de Coordinación Bibliotecaria, 2009",
+      "year": 1484,
+      "type": "TEXT",
+      "institution": "Virtual Library of Bibliographical Heritage",
+      "aggregator": "Hispana",
+      "country": "Spain",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "label": "CC BY"
+      },
+      "credit": "Virtual Library of Bibliographical Heritage · CC BY",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fbvpb.mcu.es%2Fi18n%2Fcatalogo_imagenes%2Fimagen_id.do%3FidImagen%3D101986527&type=TEXT",
+      "fullImage": "https://bvpb.mcu.es/i18n/catalogo_imagenes/imagen_id.do?idImagen=108183419",
+      "sourceUrl": "https://bvpb.mcu.es/es/consulta/registro.do?id=406301",
+      "europeanaUrl": "https://www.europeana.eu/item/109/https___hispana_mcu_es_lod_oai_bvpb_mcu_es_406301_ent0"
+    },
+    {
+      "id": "/109/https___hispana_mcu_es_lod_oai_bvpb_mcu_es_488587_ent0",
+      "title": "Title: Liber of Analemmate.",
+      "description": "Las ilustraciones son grabados xilografiados",
+      "year": 1562,
+      "type": "TEXT",
+      "institution": "Virtual Library of Bibliographical Heritage",
+      "aggregator": "Hispana",
+      "country": "Spain",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "label": "CC BY"
+      },
+      "credit": "Virtual Library of Bibliographical Heritage · CC BY",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fbvpb.mcu.es%2Fi18n%2Fcatalogo_imagenes%2Fimagen_id.do%3FidImagen%3D5045904&type=TEXT",
+      "fullImage": "https://bvpb.mcu.es/i18n/catalogo_imagenes/imagen_id.do?idImagen=11242792",
+      "sourceUrl": "https://bvpb.mcu.es/es/consulta/registro.do?id=488587",
+      "europeanaUrl": "https://www.europeana.eu/item/109/https___hispana_mcu_es_lod_oai_bvpb_mcu_es_488587_ent0"
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_85288ab9_7545_4187_afb9_b9c4843c14e4_cho",
+      "title": "Claudii Ptolemaei Liber De Analemmate. A Federico Commandino Urbinate instauratus, & commentariis illustratus ; Eiusdem Federici Commandini liber de Horologiorum descriptione",
+      "description": "Bibliogr. Nachweis: Renouard, 187, 13 ; SBB, Anker und Delphin, Nr. 1002 u. 1003 ; Barberi, Paolo Manuzio e la stamperia del Popolo Romano, S. 118f. ; The Aldine Press (2001), Nr. 681",
+      "year": 1562,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ221952701&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ221952701",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ221952701",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_85288ab9_7545_4187_afb9_b9c4843c14e4_cho"
+    },
+    {
+      "id": "/1488/item_NJOVDRPAW43QNG2YY6SEKRAJNSJJQ54E",
+      "title": "Almagest",
+      "description": "Vorlageform des Erscheinungsvermerks: Felicibus Astris eat in luce[m]: Ductu Petri Liechtenstein Colonie[n]sis Germani. Anno Virginei Partus. 1515. Die. 10. Ja. Uenetijs ex officina eiusdem litteraria. - Kolophon: ... Jngenio labore [et] sumptibus Petri Liechtenstein Colonie[nsis]. Anno Uirginei Partus. 1515. Die 10. Janua. Uenetijs.",
+      "year": 1515,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10933868_00003%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10933868_00003/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10933868-8",
+      "europeanaUrl": "https://www.europeana.eu/item/1488/item_NJOVDRPAW43QNG2YY6SEKRAJNSJJQ54E"
+    },
+    {
+      "id": "/1488/item_PSAB6AMV63LY7NPLS2YPBJE7JPERGZQV",
+      "title": "Tetrabiblos syntaxis",
+      "description": "Enth. außerdem: Fructus librorum suorum, sive centum dicta. - Text griech. und lat.",
+      "year": 1553,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10170670_00003%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10170670_00003/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10170670-6",
+      "europeanaUrl": "https://www.europeana.eu/item/1488/item_PSAB6AMV63LY7NPLS2YPBJE7JPERGZQV"
+    },
+    {
+      "id": "/1488/item_H6NTL2R2IUBDATDGEKDQHFWEQXRFR3KG",
+      "title": "Liber de analemmate",
+      "description": "Qui nunc primum eius opera e tenebris in lucem prodit",
+      "year": 1562,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10150969_00005%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10150969_00005/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10150969-6",
+      "europeanaUrl": "https://www.europeana.eu/item/1488/item_H6NTL2R2IUBDATDGEKDQHFWEQXRFR3KG"
+    }
+  ]
+}

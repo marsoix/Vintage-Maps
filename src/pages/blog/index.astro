@@ -6,8 +6,9 @@ import { SITE } from '../../config/site';
 import { getArchiveStats } from '../../lib/maps';
 import { getCollectionBySlug } from '../../lib/collections';
 import { breadcrumbJsonLd } from '../../lib/seo';
-import { blogTopics, mercatorAssets, mercatorPost } from '../../lib/blog';
+import { blogTopics, mercatorAssets, mercatorEuropeana, mercatorPost } from '../../lib/blog';
 import { smithAssets, smithEuropeana, smithPost } from '../../lib/blog-william-smith';
+import { ptolemyAssets, ptolemyEuropeana, ptolemyPost } from '../../lib/blog-claudius-ptolemy';
 import { blogIndexJsonLd } from '../../lib/blog-seo';
 
 const canonical = new URL('/blog/', SITE.url).toString();
@@ -17,7 +18,7 @@ const crumbs = [
 ];
 
 // Newest first. The featured card shows the latest essay; the grid below lists all of them.
-const posts = [smithPost, mercatorPost];
+const posts = [ptolemyPost, smithPost, mercatorPost];
 const jsonLd = [blogIndexJsonLd(posts, canonical), breadcrumbJsonLd(crumbs)];
 
 const archiveStats = getArchiveStats();
@@ -30,10 +31,50 @@ const formatDate = (iso: string) =>
     timeZone: 'UTC',
   });
 
+const essayDetails: Record<
+  string,
+  { years: string; role: string; titleLead: string; titleRest: string; galleryCount: number }
+> = {
+  'claudius-ptolemy': {
+    years: 'c. 100–170',
+    role: 'Greco-Roman astronomer and geographer',
+    titleLead: 'Claudius',
+    titleRest: ': The Astronomer-Geographer Who Mapped the Known World',
+    galleryCount: ptolemyEuropeana.highlights.length,
+  },
+  'william-smith': {
+    years: '1813–1893',
+    role: 'English lexicographer',
+    titleLead: 'William',
+    titleRest: ': The Lexicographer Who Put the Ancient World in Order',
+    galleryCount: smithEuropeana.highlights.length,
+  },
+  'gerardus-mercator': {
+    years: '1512–1594',
+    role: 'Flemish cartographer',
+    titleLead: 'Gerardus',
+    titleRest: ': The Mapmaker Who Gave the Sea Its Map',
+    galleryCount: mercatorEuropeana.highlights.length,
+  },
+};
+
 const essayCards = posts.map((item) => ({
   ...item,
+  ...essayDetails[item.slug],
+  titleAccent: item.slug === 'claudius-ptolemy' ? 'Ptolemy' : item.slug === 'william-smith' ? 'Smith' : 'Mercator',
   href: `/blog/${item.slug}/`,
-  image: item.slug === smithPost.slug ? smithAssets.hero : mercatorAssets.worldMap,
+  image:
+    item.slug === 'claudius-ptolemy'
+      ? ptolemyAssets.hero
+      : item.slug === 'william-smith'
+        ? smithAssets.hero
+        : mercatorAssets.worldMap,
+  portrait:
+    item.slug === 'claudius-ptolemy'
+      ? ptolemyAssets.portrait
+      : item.slug === 'william-smith'
+        ? smithAssets.portrait
+        : mercatorAssets.portrait,
 }));
 const featured = essayCards[0];
 const featuredPublishedLabel = formatDate(featured.datePublished);
@@ -83,7 +124,7 @@ const metaRows = [
 
 <BaseLayout
   title="Blog"
-  description="In-depth guides to cartographers, classical dictionaries and map projections, from Gerardus Mercator’s 1569 world map to William Smith’s ancient geography."
+  description="Long-form guides to cartographers, astronomers and classical dictionaries — from Ptolemy and Mercator to William Smith’s ancient geography."
   canonical={canonical}
   jsonLd={jsonLd}
 >
@@ -139,7 +180,7 @@ const metaRows = [
           <p class="eyebrow">Featured essay · {featured.category}</p>
           <h3 class="mt-3 font-display text-[clamp(2rem,3.8vw,3.3rem)] font-medium leading-[1.03] tracking-[-0.03em]">
             <a href={featured.href} class="transition-colors hover:text-accent">
-              William <span class="italic text-accent">Smith</span>: The Lexicographer Who Put the Ancient World in Order
+              {featured.titleLead} <span class="italic text-accent">{featured.titleAccent}</span>{featured.titleRest}
             </a>
           </h3>
           <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{featured.dek}</p>
@@ -162,17 +203,21 @@ const metaRows = [
         <div class="flex flex-col">
           <div class="flex items-center gap-4">
             <img
-              src={smithAssets.portrait.src}
-              alt={smithAssets.portrait.alt}
-              width={smithAssets.portrait.width}
-              height={smithAssets.portrait.height}
+              src={featured.portrait.src}
+              alt={featured.portrait.alt}
+              width={featured.portrait.width}
+              height={featured.portrait.height}
               loading="lazy"
               decoding="async"
               class="h-auto w-16 border border-line bg-paper-deep"
             />
             <div>
-              <p class="font-display text-lg font-medium leading-tight tracking-tight">William Smith</p>
-              <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">1813–1893 · English lexicographer</p>
+              <p class="font-display text-lg font-medium leading-tight tracking-tight">
+                {featured.titleLead} {featured.titleAccent}
+              </p>
+              <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                {featured.years} · {featured.role}
+              </p>
             </div>
           </div>
 
@@ -188,7 +233,7 @@ const metaRows = [
           </dl>
 
           <p class="mt-4 text-[13px] leading-relaxed text-muted">
-            Includes a three-sentence summary, a key-facts table, a {smithEuropeana.highlights.length}-item gallery from
+            Includes a three-sentence summary, a key-facts table, a {featured.galleryCount}-item gallery from
             Europeana and a reading list drawn from Open Library.
           </p>
         </div>
@@ -214,7 +259,7 @@ const metaRows = [
       </p>
     </div>
 
-    <div class="mt-7 grid gap-6 sm:grid-cols-2">
+    <div class="mt-7 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
       {
         essayCards.map((item) => (
           <article class="paper-note group flex flex-col overflow-hidden">

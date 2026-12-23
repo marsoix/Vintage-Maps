@@ -8,7 +8,8 @@ All canonical URLs below use the production origin https://vintagemaps.online wi
 
 - [Home — map gallery](https://vintagemaps.online/): Search and filter every map by category, era, country, institution and license.
 - [Collections](https://vintagemaps.online/collections/): Index of all thematic and period collections.
-- [Blog](https://vintagemaps.online/blog/): Long-form guides to cartographers, classical dictionaries, atlases and map projections.
+- [Blog](https://vintagemaps.online/blog/): Long-form guides to cartographers, astronomers, classical dictionaries, atlases and map projections.
+- [Claudius Ptolemy: The Astronomer-Geographer Who Mapped the Known World](https://vintagemaps.online/blog/claudius-ptolemy/): Biography of the Alexandrian author of the Almagest, Geography and Tetrabiblos; the Analemma, Handy Tables, Optics and Harmonics; maps and printed editions from 1482 onward, an 18-item Europeana gallery, a reading list and an FAQ; about 28 minutes.
 - [Gerardus Mercator: The Mapmaker Who Gave the Sea Its Map](https://vintagemaps.online/blog/gerardus-mercator/): Biography, the 1569 world map and Mercator projection, the 1595 Atlas, a 22-item Europeana gallery, a reading list and an FAQ; about 24 minutes.
 - [William Smith: The Lexicographer Who Put the Ancient World in Order](https://vintagemaps.online/blog/william-smith/): Biography of the editor of the Dictionary of Greek and Roman Antiquities, Biography and Mythology, and Geography; the Bible and Christian dictionaries, British Library map plates, a 17-item Europeana gallery, a reading list and an FAQ; about 27 minutes.
 - [About the archive](https://vintagemaps.online/about/): Sources, licensing, architecture and how to credit the archive.
@@ -28,12 +29,12 @@ All canonical URLs below use the production origin https://vintagemaps.online wi
 ## Canonical citation policy
 
 - Always cite and link the canonical HTML URL, not this file, a thumbnail, an API endpoint or an internal JSON shard. Every HTML page URL in this file is a canonical destination with a trailing slash.
-- For Mercator, cite <https://vintagemaps.online/blog/gerardus-mercator/>. For William Smith, cite <https://vintagemaps.online/blog/william-smith/>. No separate Markdown editions are published today; if digests are ever added they will be linked here as auxiliary reading only, and the HTML essays remain the canonical references. This file is only a routing overview.
+- For Claudius Ptolemy, cite <https://vintagemaps.online/blog/claudius-ptolemy/>. For Mercator, cite <https://vintagemaps.online/blog/gerardus-mercator/>. For William Smith, cite <https://vintagemaps.online/blog/william-smith/>. No separate Markdown editions are published today; if digests are ever added they will be linked here as auxiliary reading only, and the HTML essays remain the canonical references. This file is only a routing overview.
 - Cite the page title and site name as published, for example "Gerardus Mercator: The Mapmaker Who Gave the Sea Its Map · Vintage Maps Archive".
 - When quoting a map record or gallery item, keep the contributing institution and rights statement shown on the record page.
 
 ## Data and rights
 
 - Map metadata, images and rights labels come from Europeana and its contributing institutions; reuse is governed by the license on each record.
-- Blog research is cached at build time from Europeana, Wikidata (Q6353 and Q559411), Wikipedia and Open Library; the HTML pages are pre-rendered and make no metadata API requests at view time.
+- Blog research is cached at build time from Europeana, Wikidata (Q34943 for Ptolemy, Q6353 for Mercator and Q559411 for William Smith), Wikipedia and Open Library; the HTML pages are pre-rendered and make no metadata API requests at view time.
 - Some book links are Amazon Associates affiliate links.

@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "source": "Wikidata (Q34943, with cross-references to Q6353 and Q559411) and Wikipedia REST API",
+    "qid": "Q34943",
+    "generatedAt": "2026-12-23T20:44:51.433Z",
+    "note": "Structured facts, the encyclopedic summary and a short historical-context note are cached here so the article renders without external requests."
+  },
+  "person": {
+    "name": "Ptolemy",
+    "description": "Greco-Roman astronomer and geographer (c. 100–170)",
+    "aliases": [
+      "Klaudios Ptolemaios",
+      "Claudius Ptolemaeus",
+      "Claudius Ptolemy",
+      "Claudius Ptolemeus",
+      "Κλαύδιος Πτολεμαῖος"
+    ],
+    "birth": {
+      "iso": "0100",
+      "display": "c. 100",
+      "calendar": "Julian",
+      "precision": 9
+    },
+    "death": {
+      "iso": "0170",
+      "display": "c. 170",
+      "calendar": "Julian",
+      "precision": 9
+    },
+    "birthPlace": {
+      "name": "Ptolemais Hermiou",
+      "wikidata": "Q1302772",
+      "description": "ancient city in Egypt"
+    },
+    "deathPlace": {
+      "name": "Alexandria",
+      "wikidata": "Q87",
+      "description": "port city on the Mediterranean coast of Egypt"
+    },
+    "birthPlaces": [
+      {
+        "name": "Ptolemais Hermiou",
+        "wikidata": "Q1302772",
+        "description": "ancient city in Egypt"
+      }
+    ],
+    "deathPlaces": [
+      {
+        "name": "Alexandria",
+        "wikidata": "Q87",
+        "description": "port city on the Mediterranean coast of Egypt"
+      },
+      {
+        "name": "Canopus",
+        "wikidata": "Q1145180",
+        "description": "ancient Egyptian town"
+      }
+    ],
+    "citizenship": [
+      {
+        "name": "Ancient Rome",
+        "wikidata": "Q1747689",
+        "description": "country that began growing on the Italian Peninsula from the 8th century BC"
+      }
+    ],
+    "occupations": [
+      {
+        "name": "mathematician",
+        "wikidata": "Q170790",
+        "description": "person with an extensive knowledge of mathematics"
+      },
+      {
+        "name": "geographer",
+        "wikidata": "Q901402",
+        "description": "scholar whose area of study is geography"
+      },
+      {
+        "name": "astronomer",
+        "wikidata": "Q11063",
+        "description": "scientist who studies celestial bodies"
+      },
+      {
+        "name": "astrologer",
+        "wikidata": "Q155647",
+        "description": "person who practices astrology"
+      },
+      {
+        "name": "music theorist",
+        "wikidata": "Q16031530",
+        "description": "person who studies music theory"
+      },
+      {
+        "name": "philosopher",
+        "wikidata": "Q4964182",
+        "description": "person with an extensive knowledge of philosophy"
+      },
+      {
+        "name": "musicologist",
+        "wikidata": "Q14915627",
+        "description": "person who studies music as a branch of knowledge or field of research as distinct from composition or performance"
+      },
+      {
+        "name": "epigrammatist",
+        "wikidata": "Q26237228",
+        "description": "occupation of someone who makes epigrams"
+      },
+      {
+        "name": "writer",
+        "wikidata": "Q36180",
+        "description": "person who uses written words to communicate ideas and to produce literary works"
+      },
+      {
+        "name": "naturalist",
+        "wikidata": "Q18805",
+        "description": "person who studies and knows a lot about plants, animals and natural history (esp in the field)"
+      }
+    ],
+    "fields": [
+      {
+        "name": "astronomy",
+        "wikidata": "Q333",
+        "description": "natural science studying celestial objects and phenomena in the cosmos"
+      },
+      {
+        "name": "astrology",
+        "wikidata": "Q34362",
+        "description": "ensemble of traditions, beliefs and divinations that interpret the positions of the planets and other celestial bodies; along with their correlation with terrestrial events"
+      },
+      {
+        "name": "mathematics",
+        "wikidata": "Q395",
+        "description": "field of study"
+      },
+      {
+        "name": "mechanics",
+        "wikidata": "Q41217",
+        "description": "science concerned with physical bodies subjected to forces or displacements"
+      },
+      {
+        "name": "optics",
+        "wikidata": "Q14620",
+        "description": "branch of physics concerning light"
+      },
+      {
+        "name": "geography",
+        "wikidata": "Q1071",
+        "description": "science that studies the terrestrial surface, the societies that inhabit it and the territories, landscapes, places or regions that form it when interacting with each other"
+      },
+      {
+        "name": "music theorist",
+        "wikidata": "Q16031530",
+        "description": "person who studies music theory"
+      },
+      {
+        "name": "music theory",
+        "wikidata": "Q193544",
+        "description": "study of the theoretical aspects of music and its notation"
+      }
+    ],
+    "notableWorks": [
+      {
+        "name": "Geography",
+        "wikidata": "Q1194350",
+        "description": "treatise on cartography by Claudius Ptolemaeus"
+      },
+      {
+        "name": "Almagest",
+        "wikidata": "Q155952",
+        "description": "astronomical treatise by Claudius Ptolemy"
+      },
+      {
+        "name": "Tetrabiblos",
+        "wikidata": "Q1879027",
+        "description": "essay by Ptolemy"
+      },
+      {
+        "name": "Handy Tables",
+        "wikidata": "Q42190733",
+        "description": "collection of astronomical tables"
+      },
+      {
+        "name": "Optics",
+        "wikidata": "Q48995887",
+        "description": "Work on geometrical optics by Claudius Ptolemy"
+      },
+      {
+        "name": "Canon of Kings",
+        "wikidata": "Q1723863",
+        "description": "dated list of kings used by ancient astronomers to date astronomical phenomena; preserved by the astronomer Ptolemy"
+      }
+    ],
+    "educatedAt": [],
+    "employers": [
+      {
+        "name": "Library of Alexandria",
+        "wikidata": "Q435",
+        "description": "one of the largest libraries in the ancient world, located in Alexandria, Egypt"
+      }
+    ],
+    "spouses": [],
+    "children": [],
+    "languages": [
+      {
+        "name": "Ancient Greek",
+        "wikidata": "Q35497",
+        "description": "forms of Greek used from around the 9th century BCE to the 6th century CE"
+      }
+    ],
+    "workLocations": [
+      {
+        "name": "Alexandria",
+        "wikidata": "Q87",
+        "description": "port city on the Mediterranean coast of Egypt"
+      }
+    ],
+    "awards": [],
+    "commonsImages": [
+      {
+        "file": "PSM V78 D326 Ptolemy.png",
+        "page": "https://commons.wikimedia.org/wiki/File:PSM_V78_D326_Ptolemy.png",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/PSM_V78_D326_Ptolemy.png",
+        "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/PSM_V78_D326_Ptolemy.png?width=960"
+      },
+      {
+        "file": "Claudio Ptolomeo.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Claudio_Ptolomeo.png",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Claudio_Ptolomeo.png",
+        "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Claudio_Ptolomeo.png?width=960"
+      }
+    ]
+  },
+  "wikipedia": {
+    "title": "Ptolemy",
+    "description": "Greco-Roman astronomer and geographer (c. 100–170)",
+    "extract": "Claudius Ptolemy, better known mononymously as Ptolemy, was a Greco-Roman who wrote about a dozen scientific treatises, three of which were important to later Byzantine, Islamic, and Western European science. The first was his astronomical treatise now known as the Almagest, originally entitled Mathēmatikḗ Syntaxis. The second is the Geography, which is a thorough discussion on maps and the geographic knowledge of the Greco-Roman world. The third is the astrological treatise in which he attempted to adapt horoscopic astrology to the Aristotelian natural philosophy of his day. This is sometimes known as the Apotelesmatika but more commonly known as the Tetrábiblos.",
+    "url": "https://en.wikipedia.org/wiki/Ptolemy",
+    "thumbnail": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Ptolemy_1476_with_armillary_sphere_model.jpg/330px-Ptolemy_1476_with_armillary_sphere_model.jpg",
+      "width": 330,
+      "height": 485
+    },
+    "originalImage": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Ptolemy_1476_with_armillary_sphere_model.jpg",
+      "width": 1020,
+      "height": 1500
+    },
+    "revision": "1392495571",
+    "timestamp": "2026-12-20T07:22:32Z"
+  },
+  "crossReferences": [
+    {
+      "name": "Gerardus Mercator",
+      "wikidata": "Q6353",
+      "description": "Flemish geographer, cosmographer and cartographer (1512–1594)",
+      "url": "https://www.wikidata.org/wiki/Q6353",
+      "relation": "Mercator re-engraved Ptolemy’s maps for his 1578 edition of the Geography and measured the older cartography against sixteenth-century discoveries."
+    },
+    {
+      "name": "William Smith",
+      "wikidata": "Q559411",
+      "description": "English lexicographer (1813–1893)",
+      "url": "https://www.wikidata.org/wiki/Q559411",
+      "relation": "Smith’s Dictionary of Greek and Roman Geography (1854–57) relied on Ptolemaic place names and coordinates in its gazetteer of the ancient world."
+    }
+  ],
+  "historicalContext": {
+    "period": "Roman Egypt and the Antonine age, c. 100–170 CE",
+    "summary": "Ptolemy worked in Alexandria when Egypt was a province of the Roman Empire and Greek remained the language of scholarship. His synthesis of Greek astronomy, geography and mathematics was produced in a world of Roman roads, Indian Ocean trade and a growing corpus of astronomical observations, and it was later carried into the Islamic world and Latin Europe through translation and print.",
+    "relatedEvents": [
+      "Alexandria as a center of Greek learning under Roman rule",
+      "Accumulation of Babylonian and Hellenistic astronomical observations",
+      "Roman commerce and travel across the Mediterranean, Red Sea and Indian Ocean",
+      "Translation of Greek science into Arabic in the Abbasid period",
+      "Recovery of the Geography in Renaissance Florence and its printing with maps"
+    ]
+  },
+  "sameAs": [
+    "https://www.wikidata.org/wiki/Q34943",
+    "https://en.wikipedia.org/wiki/Ptolemy",
+    "https://commons.wikimedia.org/wiki/Category:Ptolemy",
+    "https://openlibrary.org/authors/OL45265A/Ptolemy"
+  ],
+  "sitelinks": {
+    "commonswiki": {
+      "title": "Κλαύδιος Πτολεμαῖος"
+    },
+    "dewiki": {
+      "title": "Claudius Ptolemäus"
+    },
+    "enwiki": {
+      "title": "Ptolemy"
+    },
+    "enwikisource": {
+      "title": "Author:Ptolemy"
+    },
+    "eswiki": {
+      "title": "Claudio Ptolomeo"
+    },
+    "frwiki": {
+      "title": "Claude Ptolémée"
+    }
+  }
+}

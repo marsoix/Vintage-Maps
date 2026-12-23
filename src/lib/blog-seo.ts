@@ -8,6 +8,7 @@ import {
   mercatorWikidata,
 } from './blog';
 import { smithAssets, smithPost, smithWikidata } from './blog-william-smith';
+import { ptolemyAssets, ptolemyPost, ptolemyWikidata } from './blog-claudius-ptolemy';
 import { absoluteUrl } from './seo';
 
 const BLOG_NAME = `${SITE.name} Blog`;
@@ -367,6 +368,174 @@ export function smithPersonJsonLd(canonical: string) {
     ],
     award: ['Knight Bachelor (1892)'],
     sameAs: smithWikidata.sameAs,
+  };
+}
+
+/** Article JSON-LD for the Claudius Ptolemy post (about the Person defined by ptolemyPersonJsonLd). */
+export function ptolemyArticleJsonLd(canonical: string) {
+  const personId = `${canonical}#person`;
+  const wikipedia = ptolemyWikidata.wikipedia?.url ?? 'https://en.wikipedia.org/wiki/Ptolemy';
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${canonical}#article`,
+    url: canonical,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    headline: ptolemyPost.headline,
+    description: ptolemyPost.description,
+    image: [
+      {
+        '@type': 'ImageObject',
+        url: absoluteUrl(ptolemyPost.ogImage),
+        width: ptolemyAssets.og.width,
+        height: ptolemyAssets.og.height,
+        caption: ptolemyPost.ogImageAlt,
+      },
+      {
+        '@type': 'ImageObject',
+        url: absoluteUrl(ptolemyAssets.hero.src),
+        width: ptolemyAssets.hero.width,
+        height: ptolemyAssets.hero.height,
+        caption: ptolemyPost.heroImageCaption,
+      },
+      {
+        '@type': 'ImageObject',
+        url: absoluteUrl(ptolemyAssets.portrait.src),
+        width: ptolemyAssets.portrait.width,
+        height: ptolemyAssets.portrait.height,
+        caption: ptolemyAssets.portrait.alt,
+      },
+    ],
+    datePublished: ptolemyPost.datePublished,
+    dateModified: ptolemyPost.dateModified,
+    inLanguage: 'en-US',
+    wordCount: ptolemyPost.wordCount,
+    timeRequired: `PT${ptolemyPost.readingMinutes}M`,
+    articleSection: ptolemyPost.category,
+    genre: 'History of science and cartography',
+    keywords: ptolemyPost.keywords.join(', '),
+    author: {
+      '@type': 'Organization',
+      name: ptolemyPost.author.name,
+      url: absoluteUrl(ptolemyPost.author.url),
+    },
+    publisher: organizationRef(),
+    isAccessibleForFree: true,
+    isPartOf: {
+      '@type': 'Blog',
+      '@id': `${BLOG_URL}#blog`,
+      name: BLOG_NAME,
+      url: BLOG_URL,
+    },
+    about: [
+      { '@type': 'Person', '@id': personId, name: 'Claudius Ptolemy' },
+      {
+        '@type': 'Thing',
+        name: 'Ptolemy’s Geography',
+        sameAs: 'https://www.wikidata.org/wiki/Q1194350',
+      },
+      {
+        '@type': 'Thing',
+        name: 'Almagest',
+        sameAs: 'https://www.wikidata.org/wiki/Q155952',
+      },
+      {
+        '@type': 'Thing',
+        name: 'Tetrabiblos',
+        sameAs: 'https://www.wikidata.org/wiki/Q1879027',
+      },
+    ],
+    mentions: [
+      {
+        '@type': 'Thing',
+        name: 'Ptolemy’s world map',
+        sameAs: 'https://www.wikidata.org/wiki/Q1241342',
+      },
+      {
+        '@type': 'Thing',
+        name: 'Handy Tables',
+        sameAs: 'https://www.wikidata.org/wiki/Q42190733',
+      },
+      {
+        '@type': 'Thing',
+        name: 'Optics (Ptolemy)',
+        sameAs: 'https://www.wikidata.org/wiki/Q48995887',
+      },
+      {
+        '@type': 'Thing',
+        name: 'Canon of Kings',
+        sameAs: 'https://www.wikidata.org/wiki/Q1723863',
+      },
+      {
+        '@type': 'Person',
+        name: 'Gerardus Mercator',
+        sameAs: 'https://www.wikidata.org/wiki/Q6353',
+      },
+      {
+        '@type': 'Person',
+        name: 'William Smith',
+        sameAs: 'https://www.wikidata.org/wiki/Q559411',
+      },
+    ],
+    citation: [wikipedia, 'https://www.wikidata.org/wiki/Q34943'],
+    isBasedOn: [wikipedia, 'https://www.wikidata.org/wiki/Q34943'],
+  };
+}
+
+/** Standalone Person JSON-LD for Claudius Ptolemy, built from the cached Wikidata facts. */
+export function ptolemyPersonJsonLd(canonical: string) {
+  const person = ptolemyWikidata.person;
+  const alternateNames = ['Ptolemy', ...person.aliases].filter(
+    (alias, index, all) => all.indexOf(alias) === index,
+  );
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${canonical}#person`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    name: 'Claudius Ptolemy',
+    givenName: 'Claudius',
+    familyName: 'Ptolemy',
+    alternateName: alternateNames,
+    description:
+      'Greco-Roman astronomer, geographer and mathematician (c. 100–c. 170 CE), author of the Almagest, the Geography and the Tetrabiblos.',
+    image: {
+      '@type': 'ImageObject',
+      url: absoluteUrl(ptolemyAssets.portrait.src),
+      width: ptolemyAssets.portrait.width,
+      height: ptolemyAssets.portrait.height,
+      caption: 'Theodor de Bry’s 1596 portrait of Claudius Ptolemy (public domain)',
+    },
+    birthDate: person.birth?.iso ?? '0100',
+    deathDate: person.death?.iso ?? '0170',
+    birthPlace: {
+      '@type': 'Place',
+      name: person.birthPlace?.name ?? 'Ptolemais Hermiou',
+      containedInPlace: { '@type': 'Place', name: 'Roman Egypt' },
+    },
+    deathPlace: {
+      '@type': 'Place',
+      name: person.deathPlace?.name ?? 'Alexandria',
+      containedInPlace: { '@type': 'Place', name: 'Roman Egypt' },
+    },
+    nationality: 'Greco-Roman',
+    jobTitle: ['Astronomer', 'Geographer', 'Mathematician', 'Astrologer', 'Music theorist'],
+    knowsAbout: [
+      'Astronomy',
+      'Geography',
+      'Cartography',
+      'Mathematics',
+      'Astrology',
+      'Optics',
+      'Music theory',
+      'Ptolemaic system',
+      'Ptolemy’s Geography',
+      'Almagest',
+    ],
+    knowsLanguage: ['Ancient Greek'],
+    sameAs: ptolemyWikidata.sameAs,
   };
 }
 

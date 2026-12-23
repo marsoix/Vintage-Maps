@@ -1,0 +1,1371 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MapTile from '../../components/MapTile.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ArticleToc from '../../components/blog/ArticleToc.astro';
+import EuropeanaGallery from '../../components/blog/EuropeanaGallery.astro';
+import { SITE } from '../../config/site';
+import { getMapById } from '../../lib/maps';
+import { getCollectionBySlug } from '../../lib/collections';
+import { breadcrumbJsonLd } from '../../lib/seo';
+import {
+  ptolemyAssets,
+  ptolemyBibliography,
+  ptolemyEuropeana,
+  ptolemyFaq,
+  ptolemyPost as post,
+  ptolemySources,
+  ptolemyTimeline,
+  ptolemyToc,
+} from '../../lib/blog-claudius-ptolemy';
+import { faqJsonLd, ptolemyArticleJsonLd, ptolemyPersonJsonLd } from '../../lib/blog-seo';
+import { amazonSearchUrl } from '../../lib/amazon';
+
+const canonical = new URL(`/blog/${post.slug}/`, SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: 'Claudius Ptolemy', href: `/blog/${post.slug}/` },
+];
+const jsonLd = [
+  ptolemyArticleJsonLd(canonical),
+  ptolemyPersonJsonLd(canonical),
+  faqJsonLd(ptolemyFaq, canonical),
+  breadcrumbJsonLd(crumbs),
+];
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+const publishedLabel = formatDate(post.datePublished);
+const modifiedLabel = formatDate(post.dateModified);
+
+const hero = ptolemyAssets.hero;
+const portrait = ptolemyAssets.portrait;
+
+const highlights = ptolemyEuropeana.highlights;
+const findHighlight = (prefix: string) => highlights.find((item) => item.displayTitle.startsWith(prefix));
+const gallia = findHighlight('Gallia Novella');
+const quadripartitum = findHighlight('Quadripartitum opus');
+const geographia1513 = findHighlight('Geographia, Strasbourg 1513');
+
+const featuredMaps = post.featuredMapIds
+  .map((id) => getMapById(id))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+const collectionPitches: Record<string, string> = {
+  'ancient-geography': 'Reconstructions of the ancient world, from Ptolemaic and Roman geography to nineteenth-century school atlases.',
+  'world-maps': 'Five centuries of world maps and planispheres, from Ptolemaic reconstructions to charts drawn on Mercator’s projection.',
+  atlases: 'Bound atlases and atlas plates, including the printed editions that carried Ptolemy’s maps into the Renaissance classroom.',
+  '16th-century': 'Discovery-era coastlines, new continents and the first printed atlases, made in the century when Ptolemy returned to print.',
+  'celestial-maps': 'Star charts, lunar maps and cosmographical diagrams — the visual heirs of Ptolemy’s star catalogue and spherical astronomy.',
+};
+const relatedCollections = post.relatedCollectionSlugs
+  .map((slug) => ({ slug, collection: getCollectionBySlug(slug), pitch: collectionPitches[slug] ?? '' }))
+  .filter((entry): entry is { slug: string; collection: NonNullable<typeof entry.collection>; pitch: string } =>
+    Boolean(entry.collection),
+  );
+
+const topTopicLinks = [
+  { label: 'Ancient geography', href: '/collections/ancient-geography/' },
+  { label: 'World maps', href: '/collections/world-maps/' },
+  { label: 'Atlases', href: '/collections/atlases/' },
+  { label: '16th century', href: '/collections/16th-century/' },
+];
+
+const recommendedBooks = ptolemyBibliography.recommended.map((book) => ({
+  ...book,
+  amazonUrl: amazonSearchUrl(`${book.title} ${book.authors[0] ?? ''}`.trim()),
+}));
+const historicalWorks = ptolemyBibliography.historical;
+---
+
+<BaseLayout
+  title={post.seoTitle}
+  description={post.description}
+  image={post.ogImage}
+  imageAlt={post.ogImageAlt}
+  type="article"
+  canonical={canonical}
+  publishedTime={post.datePublished}
+  modifiedTime={post.dateModified}
+  articleSection={post.category}
+  tags={post.tags}
+  jsonLd={jsonLd}
+>
+  <!-- ============================== HERO ============================== -->
+  <header class="border-b border-line">
+    <div class="mx-auto max-w-[1440px] px-5 py-9 sm:px-8 sm:py-12">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div class="max-w-4xl">
+          <p class="eyebrow">Blog · {post.category}</p>
+          <h1 class="display-title mt-4 text-[clamp(2.5rem,5.6vw,4.9rem)]">
+            Claudius <span class="italic text-accent">Ptolemy</span>: The Astronomer-Geographer Who Mapped the Known World
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{post.dek}</p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          By <span class="text-ink">{post.author.name}</span>
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Published <time datetime={post.datePublished} class="text-ink">{publishedLabel}</time>
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          <span class="text-ink">{post.readingMinutes} min</span> read
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Updated <time datetime={post.dateModified}>{modifiedLabel}</time>
+        </p>
+      </div>
+
+      <div class="mt-5 flex flex-wrap gap-2">
+        {topTopicLinks.map((topic) => <a href={topic.href} class="chip">{topic.label}</a>)}
+      </div>
+    </div>
+  </header>
+
+  <div>
+    <!-- ============================== HERO FIGURE ============================== -->
+    <div class="mx-auto max-w-[1440px] px-5 pt-8 sm:px-8 sm:pt-10">
+      <figure class="paper-note p-3 sm:p-5">
+        <img
+          src={hero.src}
+          alt={hero.alt}
+          width={hero.width}
+          height={hero.height}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          class="h-auto w-full"
+        />
+        <figcaption class="mt-4 flex flex-col gap-1 border-t border-line px-1 pt-3 text-[13px] leading-relaxed text-muted sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          <span class="max-w-4xl">
+            <span class="text-ink">Ptolemy’s world map</span> from the 1482 Ulm edition of the <em>Cosmographia</em>,
+            printed by Lienhart Holle and edited by Nicolaus Germanus. The map translates the coordinates of the
+            <em>Geography</em> into a curved grid encompassing Europe, Africa and Asia, with the Indian Ocean enclosed by a
+            southern land bridge.
+          </span>
+          <a
+            href={hero.source}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent"
+          >
+            {hero.credit} ↗
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- ============================== TL;DR + KEY FACTS ============================== -->
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8">
+      <div class="mx-auto mt-10 grid max-w-5xl gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <section aria-labelledby="tldr-heading" class="paper-note p-5 sm:p-7">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="tldr-heading" class="eyebrow">TL;DR · Summary</h2>
+            <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">3 sentences</span>
+          </div>
+          <p class="mt-3 font-display text-xl leading-relaxed tracking-tight text-ink sm:text-[1.32rem] sm:leading-[1.55]">
+            Claudius Ptolemy (c. 100–c. 170 CE) was a Greek-speaking astronomer and geographer in Roman Alexandria whose
+            treatises defined how educated Europeans pictured the heavens and the earth for more than a thousand years.
+            His <em>Almagest</em> built a geometrical model of the cosmos that could predict the planets, while his
+            <em>Geography</em> listed some 8,000 places by latitude and longitude and explained how to project the known
+            world onto a map. The <em>Geography</em> vanished from Latin Europe until the fifteenth century, then returned
+            to ignite Renaissance cartography — and although its geocentric astronomy and many of its coordinates were
+            later overturned, the coordinate grid, the atlas and the ambition to map the whole known world still bear
+            Ptolemy’s mark.
+          </p>
+        </section>
+
+        <section aria-labelledby="key-facts-heading" class="paper-note p-5 sm:p-7">
+          <h2 id="key-facts-heading" class="eyebrow">Key facts</h2>
+          <table class="mt-3 w-full border-collapse text-left text-sm leading-snug">
+            <caption class="sr-only">Key facts about Claudius Ptolemy (c. 100–c. 170 CE)</caption>
+            <tbody class="divide-y divide-line">
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Born
+                </th>
+                <td class="py-2.5">c. 100 CE · Ptolemais Hermiou, Roman Egypt (traditional)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Died
+                </th>
+                <td class="py-2.5">c. 170 CE · Alexandria, Roman Egypt (traditional)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Name
+                </th>
+                <td class="py-2.5">
+                  Claudius Ptolemaeus (Greek <em>Klaudios Ptolemaios</em>); “Ptolemy” to later readers
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Nationality
+                </th>
+                <td class="py-2.5">Greco-Roman; Greek-speaking subject of the Roman Empire</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Home city
+                </th>
+                <td class="py-2.5">Alexandria, Egypt — the intellectual capital of the Greek-speaking eastern Mediterranean</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Occupations
+                </th>
+                <td class="py-2.5">Astronomer, geographer, mathematician, astrologer, music theorist</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Major works
+                </th>
+                <td class="py-2.5">
+                  <em>Almagest</em> (c. 150) · <em>Geography</em> (c. 150) · <em>Tetrabiblos</em>, or <em>Quadripartitum</em>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Shorter works
+                </th>
+                <td class="py-2.5">
+                  <em>Analemma</em> · <em>Handy Tables</em> · <em>Planetary Hypotheses</em> · <em>Optics</em> ·
+                  <em>Harmonics</em> · <em>Canon of Kings</em>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Astronomy
+                </th>
+                <td class="py-2.5">
+                  Geocentric system with epicycles, eccentrics and the equant; catalogue of 1,022 stars
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Geography
+                </th>
+                <td class="py-2.5">8 books · roughly 8,000 places by latitude and longitude · three map projections</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Transmission
+                </th>
+                <td class="py-2.5">
+                  Arabic translations from the 9th century; Latin <em>Almagest</em> c. 1175; Latin <em>Geography</em>
+                  1406–09
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Legacy
+                </th>
+                <td class="py-2.5">
+                  Dominant astronomy for more than a millennium; inspired Renaissance atlases, Mercator and modern
+                  coordinate mapping
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- ============================== BODY + ASIDE ============================== -->
+      <div class="mx-auto mt-14 grid max-w-5xl gap-12 pb-16 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
+        <article class="article-body min-w-0">
+          <details class="paper-note mb-10 p-5 lg:hidden">
+            <summary class="eyebrow cursor-pointer select-none">In this guide · {ptolemyToc.length} sections</summary>
+            <ol class="not-prose mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
+              {
+                ptolemyToc.map((item, index) => (
+                  <li>
+                    <a href={`#${item.id}`} class="flex gap-2 text-muted transition-colors hover:text-accent">
+                      <span class="pt-0.5 font-mono text-[10px] tabular-nums text-ochre" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+          </details>
+
+          <p class="text-[1.15rem] leading-[1.75] text-ink sm:text-[1.22rem]">
+            If <a href="/blog/gerardus-mercator/">Gerardus Mercator</a> gave the early modern world a new way to draw the
+            globe, and <a href="/blog/william-smith/">William Smith</a> gave the nineteenth century a new way to look it
+            up, Claudius Ptolemy gave both of them the coordinates to begin with. Working in Alexandria in the second
+            century CE, Ptolemy gathered the astronomical and geographical knowledge of the Greek world into two enormous
+            books — the <em>Almagest</em> and the <em>Geography</em> — that taught later scholars how to calculate the
+            heavens and how to flatten the earth onto a page.
+          </p>
+          <p>
+            Ptolemy is easy to misremember. He was not the first Greek to map the world, and he was not the first to
+            model the planets with circles. His achievement was synthesis. He took observations made over centuries, the
+            reports of travelers and sailors, the geometry of earlier mathematicians and the critical notes of his
+            predecessors, and turned them into systems whose rules were explicit enough to be checked, taught and
+            improved. That is why his books outlived the Roman Empire, traveled through Arabic and Latin translations,
+            and were still being printed, corrected and argued over when Columbus sailed and Mercator engraved his maps.
+          </p>
+          <p>
+            This guide follows Ptolemy from Roman Alexandria through each of his major works, then traces what happened
+            to them: how the <em>Almagest</em> became the foundation of astronomy for more than a thousand years; how the
+            <em>Geography</em> disappeared from Latin Europe and returned to transform Renaissance mapmaking; and why
+            Ptolemy remains a central figure not only for the history of cartography but for the way modern science
+            thinks about models, data and error.
+          </p>
+
+          <!-- 1 -->
+          <section>
+            <h2 id="who-was-claudius-ptolemy">Who was Claudius Ptolemy?</h2>
+            <p>
+              Claudius Ptolemy — <em>Klaudios Ptolemaios</em> in Greek, <em>Claudius Ptolemaeus</em> in Latin — was a
+              Greek-speaking astronomer, geographer and mathematician who lived in Alexandria, Egypt, during the second
+              century CE. His astronomical observations run from 127 CE into the early 140s, and later writers place his
+              mature work under the emperors Hadrian and Antoninus Pius. By convention his life is dated from about 100
+              to about 170 CE, though neither date is recorded in a contemporary source.
+            </p>
+            <p>
+              The name <em>Claudius</em> indicates Roman citizenship, probably acquired by an ancestor or granted to his
+              family; <em>Ptolemy</em> is a Greek name. He belonged to the Greek-speaking elite of Roman Egypt, not to
+              the Ptolemaic royal dynasty that had ruled the country until 30 BCE. Later Byzantine writers say he was
+              born in Ptolemais Hermiou, a Greek city in the Thebaid of Upper Egypt, and that he worked in Alexandria.
+              That is almost the whole of his biography. We do not know his parents, his teachers, his patrons or his
+              appearance, and no contemporary portrait survives. The bearded astronomer in a broad hat who looks out from
+              Renaissance frontispieces is a sixteenth-century invention.
+            </p>
+
+            <figure class="paper-note p-3 sm:float-right sm:mb-6 sm:ml-8 sm:w-60">
+              <img
+                src={portrait.src}
+                alt={portrait.alt}
+                width={portrait.width}
+                height={portrait.height}
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full"
+              />
+              <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                Theodor de Bry’s engraved portrait of Ptolemy, published in a 1596 book frontispiece — an imagined likeness
+                made more than fourteen centuries after his death.
+                <a
+                  href={portrait.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                >
+                  Public domain · Wikimedia Commons ↗
+                </a>
+              </figcaption>
+            </figure>
+
+            <p>
+              The absence of biography is itself revealing. Ptolemy was not a courtier, general or public magistrate. He
+              was a scholar whose authority came entirely from what he wrote, and his books give us a stronger sense of
+              his mind than most ancient biographies give of their subjects. They show a cautious systematizer who
+              respected observation, distrusted unexamined authority, borrowed freely from predecessors and returned
+              again and again to the same problem: how to make a complicated, irregular world intelligible through
+              mathematics.
+            </p>
+
+            <h3 id="what-ptolemy-is-known-for">What Ptolemy is known for</h3>
+            <ul>
+              <li>
+                <strong>The <em>Almagest</em>.</strong> Completed around 150 CE, the thirteen-book
+                <em>Mathēmatikē Syntaxis</em> — later known by its Arabic name as the <em>Almagest</em> — was the central
+                textbook of mathematical astronomy in Greek, Arabic and Latin for more than a millennium. It contains
+                the Ptolemaic system, a catalogue of 1,022 stars and detailed planetary models.
+              </li>
+              <li>
+                <strong>The <em>Geography</em>.</strong> Also completed around 150 CE, the eight books of the
+                <em>Geography</em> organize roughly 8,000 places by latitude and longitude, explain how to project the
+                known world onto a plane and describe a scheme of regional maps. Its translation into Latin in the early
+                fifteenth century helped inspire the age of exploration.
+              </li>
+              <li>
+                <strong>The <em>Tetrabiblos</em>.</strong> Known in Latin as the <em>Quadripartitum</em>, this four-book
+                treatise tried to give astrology a rational, natural-philosophical foundation. It became one of the most
+                influential astrological texts of the Middle Ages and Renaissance.
+              </li>
+              <li>
+                <strong>The shorter mathematical works.</strong> The <em>Analemma</em> on projecting celestial circles,
+                the <em>Handy Tables</em> for practical calculation, the <em>Planetary Hypotheses</em> on the physical
+                cosmos, the <em>Optics</em> on vision and refraction, the <em>Harmonics</em> on music and the
+                <em>Canon of Kings</em> on chronology show the breadth of his program.
+              </li>
+              <li>
+                <strong>A method, not only a set of answers.</strong> Ptolemy’s lasting contribution is the conviction
+                that astronomy and geography should be built as mathematical systems — with defined assumptions,
+                measured data, tables and predictions that another scholar could test.
+              </li>
+            </ul>
+            <p>
+              The common thread is not a single subject but a habit of mind: reduce a messy field of knowledge to
+              geometry, coordinates and tables, then explain how the reduction works. That habit made Ptolemy the most
+              important scientific author of antiquity after Aristotle, and it is why his errors, when they came to
+              light, were so consequential.
+            </p>
+          </section>
+
+          <!-- 2 -->
+          <section>
+            <h2 id="life-in-alexandria">Life in Roman Alexandria</h2>
+            <p>
+              Alexandria was founded by Alexander the Great in 331 BCE and became the capital of the Ptolemaic kings of
+              Egypt. By the time of Claudius Ptolemy it was a province of the Roman Empire, but it remained one of the
+              largest and most cosmopolitan cities in the Mediterranean. Its harbors connected the Nile valley and the
+              Red Sea trade to Rome, Greece and the Levant; its Greek-speaking population preserved the institutions,
+              libraries and scholarly traditions of the Hellenistic world. Ptolemy’s working life belongs to that
+              environment.
+            </p>
+
+            <h3 id="a-greek-scholar-in-roman-egypt">A Greek scholar in Roman Egypt</h3>
+            <p>
+              The later tradition that Ptolemy was born in Ptolemais Hermiou is plausible but cannot be checked. What is
+              clear from his own writing is that his astronomy depends on observations made at Alexandria and that he
+              was familiar with the intellectual resources of a major Hellenistic city. His name suggests a family that
+              had held Roman citizenship for at least a generation, and his fluent technical Greek places him squarely in
+              the Greek-speaking scholarly culture of the eastern empire.
+            </p>
+            <p>
+              Roman rule brought peace, roads, a common currency and a vast network of Mediterranean travel — conditions
+              that helped a geographer collect reports from distant places. It also brought the administrative and
+              calendrical problems that made astronomy useful: calendars, eclipses, navigation, land measurement and the
+              dating of public events all depended on predictable celestial cycles. Ptolemy’s science was not practical in
+              a narrow commercial sense, but it answered questions that cities, courts and temples cared about.
+            </p>
+
+            <h3 id="the-evidence-of-the-works">The evidence of the works</h3>
+            <p>
+              Because no biography survives, historians reconstruct Ptolemy from his treatises. The <em>Almagest</em>
+              reports dated observations and names earlier astronomers such as Hipparchus; the <em>Geography</em> quotes
+              and criticizes the lost work of Marinus of Tyre and lists the sources he accepts or rejects. The shorter
+              treatises mention instruments, geometrical constructions and observations of light, sound and planetary
+              distance. Together they reveal a teacher who expected readers to follow proofs with ruler and compass in
+              hand.
+            </p>
+            <p>
+              They also reveal his limits. Ptolemy writes as a member of an elite Greek-speaking male scholarly class. He
+              has little interest in the languages or traditions of peoples outside that world, and his geography is
+              built from the reports of soldiers, merchants and sailors whose information he could not independently
+              verify. Understanding both his brilliance and his blind spots begins with recognizing the particular city
+              and empire in which he worked.
+            </p>
+          </section>
+
+          <!-- 3 -->
+          <section>
+            <h2 id="almagest">The Almagest: astronomy as a mathematical system</h2>
+            <p>
+              The <em>Almagest</em> is the book that made Ptolemy’s name. Its original Greek title,
+              <em>Mathēmatikē Syntaxis</em> (“Mathematical Treatise”), announces its ambition: not a handbook of
+              star-lore but a connected argument that begins with the nature of the heavens and ends with tables for
+              predicting where each planet will appear. In the ninth century Arabic translators rendered the Greek title
+              as <em>al-Majisti</em>, “the greatest,” and from that came the Latin <em>Almagest</em>.
+            </p>
+            <p>
+              The work was probably completed around 150 CE, though its observations span the previous quarter-century
+              and its tables were refined in later copies. It is divided into thirteen books. The first two establish
+              the geometry of the celestial sphere, the sphericity of the earth and the mathematical tools — in
+              particular a table of chords, the ancient equivalent of a sine table — needed for everything that follows.
+              Books III and IV treat the Sun and Moon; Books V and VI examine lunar distance, parallax and eclipses;
+              Books VII and VIII catalogue the fixed stars and discuss precession; Books IX–XIII construct models for the
+              five planets.
+            </p>
+
+            <h3 id="architecture-of-the-heavens">The architecture of the heavens</h3>
+            <p>
+              Ptolemy’s cosmos is geocentric. The earth is a sphere at the center of the universe, motionless and tiny by
+              comparison with the celestial spheres. The heavens are made of perfect circular motions, but the planets do
+              not move in simple uniform circles around the earth. They speed up, slow down, stop and reverse direction;
+              they vary in brightness and in distance from the earth. To account for this, Greek astronomers had already
+              developed two geometrical devices: the <em>eccentric</em>, in which the center of a planet’s circular path is
+              displaced from the earth, and the <em>epicycle</em>, in which the planet moves on a small circle whose center
+              travels around a larger circle called the <em>deferent</em>.
+            </p>
+            <p>
+              Ptolemy added a third device, the <em>equant</em>: a point from which the motion of the epicycle’s center
+              appears uniform, even though it is not uniform with respect to the earth or the center of the deferent. The
+              equant was mathematically powerful. It allowed Ptolemy to reproduce the observed speeds and retrograde loops
+              of the planets with far greater accuracy than simple circular models could manage. It was also philosophically
+              awkward, because it seemed to violate the axiom that celestial motion should be uniform about the center of
+              its own circle.
+            </p>
+
+            <h3 id="star-catalogue-and-equant">The star catalogue and the equant</h3>
+            <p>
+              Books VII and VIII contain Ptolemy’s catalogue of 1,022 stars, grouped into 48 constellations and ranked
+              by brightness from first to sixth magnitude. The catalogue is one of the most valuable inheritances from
+              antiquity: it preserved the positions and names of stars that later astronomers, Islamic and European,
+              could compare with their own observations. But it is not a simple snapshot of the sky in 150 CE. Many
+              positions appear to descend from Hipparchus’s lost catalogue of the second century BCE, adjusted for the
+              precession of the equinoxes; the extent to which Ptolemy observed the stars himself has been debated for
+              centuries.
+            </p>
+            <p>
+              The equant became the most controversial part of the system. Later Greek and Islamic astronomers worried
+              that it saved the phenomena at the cost of physical principle. In the sixteenth century Copernicus objected
+              to it explicitly, and his own rearrangement of the planetary circles can be read as an attempt to eliminate
+              the equant while keeping the predictive power of Ptolemy’s models. The irony is that the equant was part of
+              what made the <em>Almagest</em> so successful: it worked.
+            </p>
+
+            <h3 id="why-the-almagest-lasted">Why the Almagest lasted</h3>
+            <p>
+              The <em>Almagest</em> was not merely a theory. It was a working instrument. Its tables allowed a trained
+              reader to compute the positions of the Sun, Moon and planets, predict eclipses, and convert between
+              calendars. The <em>Handy Tables</em>, which Ptolemy issued as a more compact and practical version of the
+              <em>Almagest</em> tables, carried those calculations into daily use. For centuries, anyone who wanted to
+              know where Mars would be next spring or when an eclipse would occur turned to Ptolemy’s numbers.
+            </p>
+            <p>
+              That practical success explains the work’s extraordinary afterlife. In the Islamic world, astronomers
+              translated, criticized and improved it; in Latin Europe, it became the summit of the university curriculum
+              in astronomy. It was copied, abridged, commented on and printed — the 1515 Venetian edition in the gallery
+              below is a reminder that the <em>Almagest</em> was still a living textbook when Copernicus published his
+              heliocentric alternative in 1543. Copernicus used Ptolemy’s mathematics even while rejecting his central
+              place for the earth.
+            </p>
+          </section>
+
+          <!-- 4 -->
+          <section>
+            <h2 id="geography">The Geography: coordinates for the known world</h2>
+            <p>
+              If the <em>Almagest</em> looks upward, the <em>Geography</em> looks outward. Ptolemy’s eight-book treatise on
+              the known world, completed around the same time, is the most ambitious attempt in antiquity to describe the
+              entire inhabited earth in a single mathematical framework. It is not a travel narrative and not simply a
+              collection of maps. It is a manual for making maps: it defines geography, criticizes earlier authorities,
+              explains how to project a spherical world onto a flat surface, and then supplies the coordinate catalogue
+              from which a reader could construct regional maps.
+            </p>
+
+            <blockquote>
+              <p>
+                “Geography is an imitation in pictures of the whole known world together with the phenomena which are
+                contained therein.”
+              </p>
+              <footer>
+                Ptolemy, <em>Geography</em>, Book I (trans. J. L. Berggren and Alexander Jones)
+              </footer>
+            </blockquote>
+
+            {
+              gallia && (
+                <figure class="paper-note p-3 sm:float-right sm:mb-6 sm:ml-8 sm:w-52">
+                  <a href={gallia.europeanaUrl} target="_blank" rel="noopener noreferrer" class="block bg-paper-deep">
+                    <img
+                      src={gallia.preview}
+                      alt="Ptolemy’s map of Gaul, titled Gallia Novella, from the 1482 Rome edition of the Geography"
+                      loading="lazy"
+                      decoding="async"
+                      class="mx-auto h-auto max-h-80 w-auto object-contain"
+                    />
+                  </a>
+                  <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                    <em>Gallia Novella</em>, Ptolemy’s map of Gaul from the 1482 Rome edition, held by the Herzog August
+                    Library.
+                    <a
+                      href={gallia.europeanaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                    >
+                      {gallia.credit} · Europeana ↗
+                    </a>
+                  </figcaption>
+                </figure>
+              )
+            }
+
+            <p>
+              Ptolemy was not starting from nothing. Greek thinkers had been mapping the earth since the sixth century
+              BCE, and Eratosthenes, Crates of Mallus, Posidonius and others had proposed measurements of the globe and
+              schemes for depicting it. Ptolemy’s immediate target is Marinus of Tyre, whose geographical work he
+              respected but found insufficiently rigorous. He wanted to replace a loose accumulation of itineraries and
+              regional descriptions with a system in which every place had a definable position and every map followed
+              explicit geometrical rules.
+            </p>
+
+            <h3 id="books-one-to-eight">Books I–VIII</h3>
+            <p>
+              Book I is the theoretical introduction. Ptolemy discusses the nature of geography, criticizes Marinus,
+              explains how latitude and longitude are to be determined and sets out the projections that make a flat map
+              possible. Books II–VII are the gazetteer: vast tables of places and peoples, arranged by region, with
+              coordinates given in degrees and fractions of a degree. The order moves through Europe, then “Libya” (the
+              Greek and Roman name for Africa beyond Egypt), then Asia. In all, the catalogue lists roughly 8,000 places
+              — cities, rivers, mountains, islands, capes and tribal territories — many of which cannot now be identified
+              with certainty.
+            </p>
+            <p>
+              Book VIII returns to maps. It summarizes the regional divisions and explains how to draw the maps that the
+              coordinate tables make possible. Here, as elsewhere, modern readers must remember that no map drawn by
+              Ptolemy survives. The familiar maps that accompany manuscripts and printed editions were reconstructed by
+              later scribes and editors from the coordinates, often with local adjustments. When we speak of “Ptolemy’s
+              world map,” we mean a family of reconstructions from a common set of numbers.
+            </p>
+
+            <h3 id="latitude-longitude-prime-meridian">Latitude, longitude and the prime meridian</h3>
+            <p>
+              Ptolemy’s coordinate system is recognizably the ancestor of the one used in modern atlases and navigation.
+              Latitude is measured north and south of the equator. Ptolemy could determine it with reasonable accuracy
+              from astronomical observations: the length of the longest day, the altitude of the pole or the noon
+              altitude of the sun at the solstice. Longitude, however, was far harder. It corresponds to time difference,
+              and reliable portable clocks did not exist. Ptolemy had to estimate east–west distances from travelers’
+              reports, road itineraries and sailing times, then convert those distances into degrees of longitude. Errors
+              accumulated westward and eastward across the known world.
+            </p>
+            <p>
+              His prime meridian passed through the Fortunate Isles, traditionally identified with the Canary Islands, the
+              westernmost land known to him. From that line he measured longitude eastward across Europe, Africa and Asia.
+              The choice is arbitrary in principle, like the choice of Greenwich today, but it reflects a real
+              geographical imagination: a single reference line from which the whole known world could be surveyed. Ptolemy
+              also organized latitude into zones or <em>climata</em>, defined by the length of the longest day, a system
+              that linked astronomy to the habitability of different regions.
+            </p>
+
+            <h3 id="three-projections">Three ways to flatten a sphere</h3>
+            <p>
+              A sphere cannot be flattened without distortion, so any map of the whole world must choose what to preserve
+              and what to sacrifice. Book I of the <em>Geography</em> sets out three different projections. They move
+              from a simpler fan-shaped construction, with straight meridians and curved parallels, to more elaborate
+              graticules in which the meridians also bend. Each was designed to keep the known world readable within a
+              compromise between distance, angle and overall shape.
+            </p>
+            <p>
+              These chapters are among the earliest systematic discussions of map projection in the Western tradition.
+              Ptolemy approaches the problem as a geometer: he defines the parallels and meridians, explains how to divide
+              them, and gives worked instructions for drawing the resulting grid. Renaissance mapmakers would later adapt
+              his methods and invent new ones, but the question he posed — how to represent a curved earth on a flat
+              sheet without lying more than necessary — remains the fundamental problem of cartography.
+            </p>
+
+            <h3 id="what-the-maps-got-wrong">What the maps got wrong</h3>
+            <p>
+              The most consequential error in the <em>Geography</em> is the size of the earth. Ptolemy accepted a
+              circumference of 180,000 stadia, corresponding to 500 stadia per degree of latitude. Depending on which
+              length of the stadion he used, that is roughly 28,000–33,000 kilometers — substantially less than the
+              earth’s actual circumference of about 40,000 kilometers, and smaller than Eratosthenes’s earlier estimate.
+              A smaller globe made the known world occupy a larger fraction of the sphere and shortened the apparent
+              distance from Europe to Asia by sea.
+            </p>
+            <p>
+              Other errors follow from limited information and from the difficulty of measuring longitude. Asia is
+              stretched too far to the east; the Indian Ocean is enclosed by a southern land bridge, sometimes called
+              <em>Terra Incognita</em>, instead of opening into a wider sea; the island of Taprobane, usually identified
+              with Sri Lanka, is far too large; and northern Europe is distorted, with Scotland or Britain sometimes
+              shown bent eastward. The maps also reflect Ptolemy’s ignorance of Scandinavia, northern Asia, much of
+              sub-Saharan Africa and the Americas, which lay entirely beyond his world.
+            </p>
+            <p>
+              Yet the errors should not obscure the achievement. The <em>Geography</em> gave Europe a method for
+              organizing space that survived the discovery of new continents. Its coordinate grid, regional divisions and
+              instructions for projection became the grammar of Renaissance cartography. The archive’s
+              <a href="/collections/ancient-geography/">ancient and classical geography collection</a> shows how later
+              mapmakers continued to reconstruct and revise the Ptolemaic world, from Renaissance editions to
+              nineteenth-century school maps such as the
+              <a href="/map/orbis-terrarum-antiquus-in-scholarum-usum-descriptus-b78112/">1884 Orbis terrarum antiquus</a>.
+            </p>
+          </section>
+
+          <!-- 5 -->
+          <section>
+            <h2 id="tetrabiblos">The Tetrabiblos: astrology as natural philosophy</h2>
+            <p>
+              Ptolemy’s third great work is the <em>Tetrabiblos</em> (“Four Books”), known in Latin as the
+              <em>Quadripartitum</em> and in Greek also as <em>Apotelesmatika</em>, “Things Brought to Fulfilment.” It is
+              a treatise on astrology, and it has often embarrassed readers who want the author of the <em>Almagest</em>
+              to be a modern scientist avant la lettre. In fact the <em>Tetrabiblos</em> is essential to understanding
+              Ptolemy. It shows how he thought the mathematical heavens and the physical world below the moon were
+              connected.
+            </p>
+
+            {
+              quadripartitum && (
+                <figure class="paper-note p-3 sm:float-left sm:mb-6 sm:mr-8 sm:w-52">
+                  <a href={quadripartitum.europeanaUrl} target="_blank" rel="noopener noreferrer" class="block bg-paper-deep">
+                    <img
+                      src={quadripartitum.preview}
+                      alt="Opening page of the 1484 Venice edition of Ptolemy’s Tetrabiblos, or Quadripartitum"
+                      loading="lazy"
+                      decoding="async"
+                      class="mx-auto h-auto max-h-80 w-auto object-contain"
+                    />
+                  </a>
+                  <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                    Opening page of the 1484 Venice edition of the <em>Tetrabiblos</em>, printed by Erhard Ratdolt and
+                    digitized by the Virtual Library of Bibliographical Heritage.
+                    <a
+                      href={quadripartitum.europeanaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                    >
+                      {quadripartitum.credit} · Europeana ↗
+                    </a>
+                  </figcaption>
+                </figure>
+              )
+            }
+
+            <h3 id="astronomy-versus-astrology">Astronomy versus astrology</h3>
+            <p>
+              Ptolemy begins by distinguishing two arts. Astronomy, he says, is mathematically certain: it studies the
+              motions of the heavenly bodies and yields reliable knowledge. Astrology is conjectural: it tries to infer
+              the effects of those motions on the sublunary world of weather, crops, bodies and human affairs. Ptolemy
+              does not claim that astrology is infallible. He argues that it can be reasoned about because the stars
+              exercise a physical influence through their heat, light and motion, and he compares the astrologer’s task
+              to the physician’s or the farmer’s, where general knowledge must be applied to particular, contingent
+              circumstances.
+            </p>
+            <p>
+              This is an attempt to naturalize astrology: to strip away some of the fatalism and ritual of older
+              astrological traditions and present it as a branch of natural philosophy. Ptolemy rejects the idea that
+              everything is fixed by the stars; he insists that the same celestial configuration can produce different
+              outcomes depending on the “seed” of the individual and the circumstances of a place. The result is a
+              cautious, rationalized astrology that still assumes a cosmos in which the heavens and the earth are
+              causally linked.
+            </p>
+
+            <h3 id="four-books-and-their-legacy">The four books and their legacy</h3>
+            <p>
+              The first book sets out the principles: the planets, zodiacal signs, aspects, houses and the distinction
+              between astronomy and astrology. Book II turns to “general” astrology — the fate of regions, cities and
+              peoples, weather, wars and the influence of the stars on the environment. Books III and IV apply the
+              system to the individual: conception and birth, the body, character, fortune, marriage, children, slaves,
+              travel and the length of life. Much of the material is technical and dry, a catalogue of configurations and
+              their supposed effects rather than a manual of ritual.
+            </p>
+            <p>
+              The <em>Tetrabiblos</em> became one of the most important astrological works of the ancient world. It was
+              translated into Arabic in the Abbasid period and into Latin in the Middle Ages, and it shaped learned
+              astrology, medical theory, political prophecy and court culture for centuries. The 1484 and 1553 editions in
+              the gallery below show its continuing authority in print. Modern readers need not accept its astrology to
+              find the book revealing: it shows how a rigorous ancient thinker tried to make a speculative art defensible,
+              and it reminds us that Ptolemy’s cosmos was not a cold machine but a living hierarchy of influences.
+            </p>
+          </section>
+
+          <!-- 6 -->
+          <section>
+            <h2 id="other-works">The Analemma, Handy Tables and other works</h2>
+            <p>
+              The <em>Almagest</em> and the <em>Geography</em> are the two towers of Ptolemy’s reputation, but his shorter
+              treatises show the same mathematical ambition applied to a remarkable range of problems. Some were designed
+              as practical companions to the <em>Almagest</em>; others explored the geometry of instruments, light, sound
+              and the physical structure of the universe.
+            </p>
+
+            <h3 id="analemma-and-handy-tables">Analemma and Handy Tables</h3>
+            <p>
+              The <em>Analemma</em> is a treatise on the construction of sundials and on the projection of circles of the
+              celestial sphere onto a plane. Its title refers to the geometrical construction used to find the altitude,
+              azimuth and hour lines of the sun for a given latitude. The work survives only in part in Greek and more
+              fully through a Latin translation, and in 1562 Federico Commandino published a restored and commented
+              edition in Rome. Its methods belong to the same family of problems as the <em>Geography</em>: how to
+              represent three-dimensional celestial geometry on a flat surface.
+            </p>
+            <p>
+              The <em>Handy Tables</em> (<em>Procheiroi Kanones</em>) were a practical reworking of the <em>Almagest</em>
+              tables. They gathered and updated the parameters needed to calculate solar, lunar and planetary positions,
+              eclipses, astronomical seasons and calendar dates. Theon of Alexandria, who taught in the late fourth
+              century, prepared a commentary on them, and the tables were used and revised by Byzantine and Islamic
+              astronomers for centuries. They show Ptolemy’s concern with the user as well as the theorist.
+            </p>
+
+            <h3 id="optics-harmonics-planetary-hypotheses">Optics, Harmonics and Planetary Hypotheses</h3>
+            <p>
+              The <em>Optics</em> is a study of geometrical optics, surviving in a Latin translation made from an Arabic
+              version. Ptolemy examines how we see, the geometry of reflection in mirrors and the bending of light as it
+              passes from one medium to another. It includes some of the earliest surviving experimental work on
+              refraction, with tables of angles for air, water and glass, and it influenced later Islamic and European
+              opticians. It is also a reminder that “optics” in antiquity was as much a theory of vision as a physics of
+              light.
+            </p>
+            <p>
+              The <em>Harmonics</em>, in three books, treats music as a mathematical science. Ptolemy analyzes the ratios
+              that govern musical intervals, the divisions of the tetrachord and the different “genera” or tunings, and he
+              argues with both the extreme Pythagoreans, who trusted number above the ear, and the empirical musicians
+              who distrusted mathematics. His attempt to reconcile mathematical ratio with audible experience is one of the
+              most sophisticated pieces of ancient music theory to survive.
+            </p>
+            <p>
+              The <em>Planetary Hypotheses</em> carries the <em>Almagest</em>’s abstract models into physical space. In
+              its surviving Greek and Arabic portions, Ptolemy describes a cosmos of nested, contiguous spheres and tries
+              to calculate the distances and sizes of the planets. The work was enormously influential in the Islamic
+              world and in medieval cosmology, where it supplied a physical picture of a universe of crystalline spheres.
+              The <em>Canon of Kings</em>, a list of Babylonian, Persian, Greek and Roman rulers used to date astronomical
+              observations, shows yet another side of his work: the chronologer who needed a common calendar for the
+              heavens.
+            </p>
+          </section>
+
+          <!-- 7 -->
+          <section>
+            <h2 id="afterlife">From Alexandria to the Renaissance</h2>
+            <p>
+              Ptolemy’s influence did not end with the Roman Empire. It traveled along three routes — Greek manuscripts in
+              Byzantium, Arabic translations and commentaries in the Islamic world, and Latin translations in medieval
+              and Renaissance Europe — and each route reshaped what “Ptolemy” meant. The result was one of the most
+              remarkable acts of intellectual transmission in history.
+            </p>
+
+            <h3 id="arabic-and-latin-transmission">Arabic and Latin transmission</h3>
+            <p>
+              In the eighth and ninth centuries, the Abbasid caliphs of Baghdad sponsored a vast translation movement that
+              rendered Greek philosophy, medicine, mathematics and astronomy into Arabic. The <em>Almagest</em> was
+              translated and studied intensely; Arabic astronomers wrote commentaries, criticized Ptolemy’s planetary
+              models and developed new mathematical techniques. The <em>Tetrabiblos</em> and the <em>Optics</em> also
+              found Arabic readers. Later Islamic astronomers, notably Nasir al-Din al-Tusi and Ibn al-Shatir, built
+              planetary models that avoided the equant, and historians have traced striking similarities between some of
+              these constructions and the models Copernicus later developed.
+            </p>
+            <p>
+              In the twelfth century, Latin translators working in Toledo, Sicily and elsewhere turned Arabic versions of
+              Greek science into Latin. Gerard of Cremona translated the <em>Almagest</em> into Latin in 1175, and the
+              work entered the universities of Paris, Oxford and Bologna as the summit of astronomy. Latin readers knew
+              Ptolemy primarily as the author of the <em>Almagest</em> and the <em>Tetrabiblos</em>. The
+              <em>Geography</em>, by contrast, was almost unknown in the medieval West; it had no place in the standard
+              Arabic-to-Latin translation curriculum, and its Greek text waited in Byzantine libraries.
+            </p>
+
+            <h3 id="geography-returns-to-europe">The Geography returns to Europe</h3>
+            <p>
+              That changed in the early fifteenth century. In Florence, the Byzantine scholar Manuel Chrysoloras taught
+              Greek to a generation of Italian humanists, and one of his pupils, Jacopo d’Angelo, translated Ptolemy’s
+              <em>Geography</em> into Latin between 1406 and 1409. The translation was a sensation. For the first time in
+              more than a thousand years, Latin Europe possessed a systematic account of the whole known world, with
+              coordinates for thousands of places and instructions for drawing maps.
+            </p>
+            <p>
+              Humanists copied and corrected the text; cartographers began to draw maps from the coordinates; and
+              printers, once movable type arrived, saw a market for illustrated editions. The first printed edition with
+              maps appeared at Bologna in 1477, followed by Rome in 1478. In 1482 two landmark editions appeared almost
+              simultaneously: the Ulm <em>Cosmographia</em>, with woodcut maps associated with Nicolaus Germanus, and the
+              Rome <em>Geography</em>, with copperplate maps attributed to Arnoldus Buckinck. The age of the printed
+              Ptolemaic atlas had begun.
+            </p>
+
+            {
+              geographia1513 && (
+                <figure class="paper-note p-3 sm:float-right sm:mb-6 sm:ml-8 sm:w-48">
+                  <a href={geographia1513.europeanaUrl} target="_blank" rel="noopener noreferrer" class="block bg-paper-deep">
+                    <img
+                      src={geographia1513.preview}
+                      alt="Title page of the 1513 Strasbourg edition of Ptolemy’s Geography"
+                      loading="lazy"
+                      decoding="async"
+                      class="mx-auto h-auto max-h-80 w-auto object-contain"
+                    />
+                  </a>
+                  <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                    Title page of the 1513 Strasbourg <em>Geography</em>, printed by Johannes Schott and digitized by the
+                    Baden State Library.
+                    <a
+                      href={geographia1513.europeanaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                    >
+                      {geographia1513.credit} · Europeana ↗
+                    </a>
+                  </figcaption>
+                </figure>
+              )
+            }
+
+            <h3 id="print-columbus-and-mercator">Print, Columbus and Mercator</h3>
+            <p>
+              Printed editions multiplied across Europe. Editors collated Greek manuscripts, revised the Latin text, added
+              indexes and supplemented Ptolemy’s ancient maps with “modern” maps showing the discoveries of Portuguese,
+              Spanish and Italian navigators. Far from being swept away by exploration, Ptolemy became a framework into
+              which new knowledge could be fitted. Columbus studied the <em>Geography</em> and accepted its smaller
+              estimate of the earth’s circumference; together with Asia’s exaggerated eastward extent, that error made his
+              westward route to the Indies seem shorter than it was. The discovery of the Americas forced mapmakers to
+              revise Ptolemy’s picture, but it did not end his authority as a model of mathematical geography.
+            </p>
+            <p>
+              The most famous case is Gerardus Mercator. In 1569 Mercator published a world map built on a new projection
+              that made compass courses straight lines; in 1578 he brought out a new edition of Ptolemy’s
+              <em>Geography</em> in Cologne, with maps re-engraved and corrected for the sixteenth century. Mercator
+              admired Ptolemy enough to spend years editing him, and he understood the <em>Geography</em> well enough to
+              see where it had gone wrong. The relationship is emblematic: early modern cartography grew out of Ptolemy’s
+              questions even as it outgrew his answers. You can follow that story in our guide to
+              <a href="/blog/gerardus-mercator/">Mercator’s 1569 world map and the projection that carries his name</a>.
+            </p>
+          </section>
+
+          <!-- 8 -->
+          <section>
+            <h2 id="legacy">What Ptolemy got wrong — and why he still matters</h2>
+            <p>
+              Ptolemy’s authority was so great that when his system was finally overturned, the reaction was correspondingly
+              sharp. For centuries “Ptolemaic” became a byword for an outdated science, and the history of astronomy was
+              told as a story of progress from Greek error to modern truth. That story is too simple. Ptolemy’s errors were
+              real, but so was the intellectual machinery that made them visible and correctable.
+            </p>
+
+            <h3 id="errors-and-criticisms">Errors and criticisms</h3>
+            <p>
+              The largest error is cosmological: the earth is not at the center of the solar system, and the planets do not
+              move on epicycles and deferents around it. Copernicus’s heliocentric model of 1543, Kepler’s elliptical
+              orbits and Newton’s mechanics replaced the physical picture that Ptolemy had built. His astrology, however
+              sophisticated, is not a science. His geography underestimated the size of the earth, closed the Indian
+              Ocean, stretched Asia too far east and preserved many local errors.
+            </p>
+            <p>
+              There is also the problem of the observations themselves. Some of the positions and timings reported in the
+              <em>Almagest</em> are more accurate than Ptolemy’s instruments could plausibly have made them, and some
+              appear to reflect earlier data or convenient adjustment. In 1977 Robert R. Newton published
+              <em>The Crime of Claudius Ptolemy</em>, arguing that Ptolemy had systematically fabricated observations.
+              Most modern historians reject that sweeping charge, pointing to ancient conventions of reporting, copying
+              errors, rounded numbers and the difficulty of reconstructing the instruments and procedures of a second-century
+              astronomer. But the debate has permanently sharpened the question of how far Ptolemy’s data can be taken at
+              face value.
+            </p>
+
+            <h3 id="ptolemaic-legacy">The Ptolemaic legacy</h3>
+            <p>
+              What survives is a method and a set of tools. Ptolemy showed that the heavens could be modeled with geometry
+              and that a model’s worth lay in its predictions. He gave astronomy a star catalogue, a theory of eclipses,
+              tables of planetary motion and a physical cosmology that dominated the Islamic and Latin worlds for
+              centuries. He gave geography a coordinate system, a prime meridian, a catalogue of places and the first
+              systematic discussion of map projections. The atlas, the regional map and the gridded world map all descend
+              from his work.
+            </p>
+            <p>
+              The chain of influence runs through the later guides in this journal. Mercator re-engraved Ptolemy’s maps
+              in 1578 while imagining a new projection for the age of sail; William Smith’s
+              <a href="/blog/william-smith/"><em>Dictionary of Greek and Roman Geography</em></a>, published in
+              1854–57, still organized the ancient world around Ptolemaic place names and coordinates. Ptolemy’s own
+              books remain readable in modern translations, and the manuscripts and printed editions in European
+              collections still let us watch his ideas being copied, corrected, printed and argued over. The errors belong
+              to the second century; the ambition to map the whole known world belongs to every century since.
+            </p>
+          </section>
+
+          <AdSlot placement="in-article" class="my-12" label="Advertisement" />
+
+          <!-- 9 -->
+          <section>
+            <h2 id="books">Ptolemy in print: books and editions</h2>
+            <p>
+              The reading list below was drawn from Open Library and begins with modern translations and scholarship for
+              English-speaking readers, followed by twelve editions and translations from 1478 to 1989 for anyone who
+              wants to trace Ptolemy’s journey from manuscript to print. Each book links to its Open Library record; the
+              “Search on Amazon” links are affiliate links that help support the archive at no extra cost to you.
+            </p>
+
+            <h3 id="recommended-books">Modern translations and scholarship</h3>
+            <ul class="not-prose mt-6 space-y-4">
+              {
+                recommendedBooks.map((book) => (
+                  <li class="paper-note flex gap-4 p-4 sm:gap-5 sm:p-5">
+                    {book.coverUrl ? (
+                      <a
+                        href={book.olUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="block shrink-0 self-start bg-paper-deep"
+                        aria-label={`${book.title} — Open Library record`}
+                      >
+                        <img
+                          src={book.coverUrl}
+                          alt={`Cover of ${book.title}`}
+                          loading="lazy"
+                          decoding="async"
+                          class="h-auto w-[74px] border border-line sm:w-[86px]"
+                        />
+                      </a>
+                    ) : (
+                      <div
+                        class="flex h-32 w-[74px] shrink-0 flex-col justify-between border border-line bg-paper-deep p-2 sm:w-[86px]"
+                        aria-hidden="true"
+                      >
+                        <span class="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">{book.year ?? 'Book'}</span>
+                        <span class="font-display text-2xl leading-none text-ochre">“</span>
+                        <span class="font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-muted">
+                          Vintage Maps Archive
+                        </span>
+                      </div>
+                    )}
+                    <div class="min-w-0 flex-1">
+                      <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-ochre">
+                        {book.year} · {book.category}
+                      </p>
+                      <h4 class="mt-1 font-display text-xl font-medium leading-snug tracking-tight text-ink">
+                        <a href={book.olUrl} target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent">
+                          {book.title}
+                        </a>
+                      </h4>
+                      <p class="mt-1 text-sm leading-relaxed text-muted">
+                        {`${book.authors.join(', ')}${book.publisher ? ` · ${book.publisher}` : ''}${book.place ? `, ${book.place}` : ''}`}
+                      </p>
+                      <p class="mt-2 text-[15px] leading-relaxed text-muted">{book.note}</p>
+                      <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[9px] uppercase tracking-[0.12em]">
+                        <a
+                          href={book.olUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-accent hover:underline"
+                        >
+                          Open Library record ↗
+                        </a>
+                        <a
+                          href={book.amazonUrl}
+                          target="_blank"
+                          rel="sponsored nofollow noopener noreferrer"
+                          class="text-muted hover:text-accent hover:underline"
+                        >
+                          Search on Amazon ↗
+                        </a>
+                      </p>
+                      {book.isbn13 && (
+                        <p class="mt-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+                          ISBN {book.isbn13}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <h3 id="historical-works">Ptolemy’s works, early editions and translations</h3>
+            <ol class="not-prose mt-6 divide-y divide-line border-y border-line">
+              {
+                historicalWorks.map((work) => (
+                  <li class="grid gap-2 py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:gap-5">
+                    <p class="pt-1 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-ochre">
+                      {work.year}
+                      {work.editionYear && (
+                        <>
+                          <br />
+                          <span class="text-muted">ed. {work.editionYear}</span>
+                        </>
+                      )}
+                    </p>
+                    <div>
+                      <h4 class="font-display text-lg font-medium leading-snug tracking-tight text-ink">
+                        <a href={work.olUrl} target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent">
+                          {work.title}
+                        </a>
+                      </h4>
+                      <p class="mt-1 text-[13px] leading-relaxed text-muted">
+                        {`${work.authors.join(', ')}${work.publisher ? ` · ${work.publisher}` : ''}${work.place ? `, ${work.place}` : ''}`}
+                      </p>
+                      <p class="mt-1.5 text-[15px] leading-relaxed text-muted">{work.note}</p>
+                      <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.12em]">
+                        <a
+                          href={work.olUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-accent hover:underline"
+                        >
+                          Open Library record ↗
+                        </a>
+                      </p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-muted">
+              Bibliographic data and cover images from Open Library. Titles, imprints and dates of early printed books
+              follow the catalog records and may vary between copies.
+            </p>
+          </section>
+
+          <!-- 10 -->
+          <section>
+            <h2 id="gallery">Gallery: Ptolemy in European collections</h2>
+            <p>
+              Search Europeana, the European Union’s shared cultural heritage platform, for the person “Ptolemy,” and the
+              <a href="https://www.europeana.eu/en/collections/person/166873-ptolemy" target="_blank" rel="noopener noreferrer">Europeana
+              person collection</a> returns 487 records linked to his agent entity. They range from manuscript copies and
+              early printed editions of the <em>Geography</em>, <em>Almagest</em>, <em>Tetrabiblos</em> and
+              <em>Analemma</em> to maps, portraits and later works that quote or mention him; a few are unrelated
+              records caught by the entity linkage. The selection below focuses on the maps and treatises that show
+              Ptolemy’s ideas taking shape on paper.
+            </p>
+            <p>
+              Eighteen highlights from 22 cached records are gathered here, grouped by theme. Each image is linked to its
+              Europeana record and contributing institution, and each carries its own rights statement: the maps and
+              treatises from the Herzog August Library and Baden State Library are licensed CC BY-SA, the editions from
+              the Virtual Library of Bibliographical Heritage are CC BY, and the Bavarian State Library records carry a
+              no-known-copyright non-commercial label, so check before reusing an image. Every record shown here — title,
+              institution, media type, preview image, credit and rights — was cached at build time from the Europeana
+              Search API, so the page makes no search requests when you open it.
+            </p>
+            <EuropeanaGallery
+              groups={ptolemyEuropeana.groups}
+              highlights={ptolemyEuropeana.highlights}
+              totalRecords={ptolemyEuropeana.meta.fetched}
+              entityUrl="https://www.europeana.eu/en/collections/person/166873-ptolemy"
+              rightsNote={ptolemyEuropeana.meta.rightsNote}
+            />
+          </section>
+
+          <!-- 11 -->
+          <section>
+            <h2 id="timeline">Timeline of Ptolemy’s life and works</h2>
+            <p>A chronological overview of Ptolemy’s life, writings and long afterlife.</p>
+            <ol class="not-prose relative mt-8 space-y-0 border-l border-line pl-6 sm:pl-8">
+              {
+                ptolemyTimeline.map((entry) => (
+                  <li class="relative pb-8 last:pb-0">
+                    <span
+                      class="absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-paper bg-ochre sm:-left-[2.35rem]"
+                      aria-hidden="true"
+                    />
+                    <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ochre">{entry.year}</p>
+                    <h3 class="mt-1 font-display text-xl font-medium leading-snug tracking-tight text-ink sm:text-[1.35rem]">
+                      {entry.title}
+                    </h3>
+                    <p class="mt-1.5 text-[15px] leading-relaxed text-muted sm:text-base">{entry.body}</p>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+
+          <!-- 12 -->
+          <section>
+            <h2 id="faq">Frequently asked questions about Claudius Ptolemy</h2>
+            <p>
+              Short answers to the questions readers ask most about Ptolemy, his astronomy, his <em>Geography</em> and his
+              place in the history of science.
+            </p>
+            <div class="not-prose mt-8 divide-y divide-line border-y border-line">
+              {
+                ptolemyFaq.map((item, index) => (
+                  <div class="grid gap-2 py-5 sm:grid-cols-[2rem_minmax(0,1fr)] sm:gap-4">
+                    <span class="pt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ochre" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div>
+                      <h3 id={item.id} class="scroll-mt-28 font-display text-xl font-medium leading-snug tracking-tight text-ink">
+                        {item.question}
+                      </h3>
+                      <p class="mt-2 text-base leading-relaxed text-muted">{item.answer}</p>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- 13 -->
+          <section>
+            <h2 id="sources">Sources and credits</h2>
+            <p>
+              The facts in this article were checked against the sources below and cached at build time. Where the
+              article draws on Wikipedia, attribution is given under its Creative Commons Attribution-ShareAlike license.
+            </p>
+            <ul class="not-prose mt-6 space-y-4">
+              {
+                ptolemySources.map((source) => (
+                  <li class="border-l-2 border-line pl-4">
+                    <a
+                      href={source.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-display text-lg font-medium text-ink hover:text-accent"
+                    >
+                      {source.label} ↗
+                    </a>
+                    <p class="mt-1 text-sm leading-relaxed text-muted">{source.note}</p>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="mt-6 text-sm leading-relaxed text-muted">
+              <strong>Images.</strong> The portrait is Theodor de Bry’s 1596 engraving of Ptolemy from a book
+              frontispiece (public domain, via Wikimedia Commons). The hero image is a detail of Ptolemy’s world map from
+              the 1482 Ulm edition of the <em>Cosmographia</em> (public domain, via Wikimedia Commons). Gallery images are
+              reproduced from Europeana preview images with each item’s institution and rights label shown. Book covers
+              are supplied by Open Library.
+            </p>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong>How this article was made.</strong> Structured facts (Wikidata Q34943, with cross-references to
+              Q6353 for Mercator and Q559411 for William Smith), catalog records (Europeana agent entity 166873: 487
+              records, 22 cached, 18 highlighted) and bibliographic data (Open Library author OL45265A) were fetched once
+              with a Node script during development and saved as static JSON. When you open this page, no API calls are
+              made; preview images and book covers load from their respective catalogs.
+            </p>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong>Disclosure.</strong> This page contains Amazon affiliate links. If you buy through them, the
+              archive may earn a small commission at no extra cost to you; this does not affect which books are
+              recommended.
+            </p>
+          </section>
+        </article>
+
+        <aside class="hidden lg:block" aria-label="Article sidebar">
+          <div class="sticky top-24 space-y-5">
+            <ArticleToc items={ptolemyToc} class="toc-scroll max-h-[calc(100vh-7.5rem)] overflow-y-auto" />
+            <AdSlot placement="sidebar" format="rectangle" />
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== RELATED READING / EXPLORE MORE ============================== -->
+  <section id="explore" class="border-t border-line bg-surface/30">
+    <div class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16">
+      <div class="mx-auto max-w-5xl">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+          <div>
+            <p class="eyebrow">Related reading</p>
+            <h2 class="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">Explore more</h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-muted">
+            Ptolemy’s world in the archive, the collections where his geography lives, and a way back to the journal.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+              <h3 class="font-display text-2xl font-medium tracking-tight">Ancient geography in the archive</h3>
+              <a
+                href="/collections/ancient-geography/"
+                class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent transition-colors hover:text-ink"
+              >
+                All ancient geography →
+              </a>
+            </div>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+              Ptolemy’s readers reconstructed the ancient world from coordinates and travelers’ reports; these maps from
+              the archive show how that world was rebuilt and taught from the sixteenth century to the twentieth. Each
+              record links to its source institution and license.
+            </p>
+            <div class="mt-5 grid gap-5 sm:grid-cols-2">
+              {featuredMaps.map((item) => <MapTile item={item} />)}
+            </div>
+
+            <h3 class="mt-10 font-display text-2xl font-medium tracking-tight">Continue reading</h3>
+            <ul class="mt-4 divide-y divide-line border-y border-line">
+              <li class="py-3.5">
+                <a href="/blog/gerardus-mercator/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      Gerardus Mercator: The Mapmaker Who Gave the Sea Its Map
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      How a Flemish cartographer re-engraved Ptolemy’s <em>Geography</em> in 1578 and gave navigators
+                      straight-line compass courses with his 1569 world map.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="py-3.5">
+                <a href="/blog/william-smith/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      William Smith: The Lexicographer Who Put the Ancient World in Order
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      How a Victorian editor turned Ptolemaic place names, and the whole of ancient geography, into the
+                      <em>Dictionary of Greek and Roman Geography</em>.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="py-3.5">
+                <a href="/blog/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      The Blog: all articles
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      Long-form guides to the people, techniques and objects behind historical maps.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="py-3.5">
+                <a href="/about/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      About the archive
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      How the Vintage Maps Archive gathers open cultural heritage cartography, and how to credit it.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="py-3.5">
+                <a href="/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      Browse the gallery
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      Search every map in the archive by title, institution, era, country or license.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-display text-2xl font-medium tracking-tight">Collections to browse</h3>
+            <ul class="mt-4 divide-y divide-line border-y border-line">
+              {
+                relatedCollections.map(({ slug, collection, pitch }) => (
+                  <li>
+                    <a href={`/collections/${slug}/`} class="group flex items-baseline justify-between gap-4 py-3.5">
+                      <span>
+                        <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                          {collection.title}
+                        </span>
+                        <span class="mt-1 block text-sm leading-relaxed text-muted">{pitch}</span>
+                      </span>
+                      <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                        {collection.items.length} maps
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <div class="paper-note mt-8 p-5">
+              <p class="eyebrow">Keep exploring</p>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Enjoyed this guide? Start from the
+                <a href="/collections/ancient-geography/" class="font-medium text-accent underline underline-offset-4 hover:text-ink">ancient geography collection</a>
+                or see how
+                <a href="/collections/celestial-maps/" class="font-medium text-accent underline underline-offset-4 hover:text-ink">celestial maps</a>
+                in the archive carry Ptolemy’s star catalogue and spherical astronomy into the age of print.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
