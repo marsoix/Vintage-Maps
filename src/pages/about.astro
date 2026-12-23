@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+import { getArchiveStats } from '../lib/maps';
+import { aboutJsonLd, breadcrumbJsonLd } from '../lib/seo';
+
+const stats = getArchiveStats();
+const canonical = new URL('/about/', SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="About the Vintage Maps Archive: open cultural heritage cartography, a static Astro archive, licensing and credits."
+  canonical={canonical}
+  jsonLd={[aboutJsonLd(canonical), breadcrumbJsonLd(crumbs)]}
+>
+  <section class="border-b border-line">
+    <div class="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow mt-8">About the project</p>
+      <h1 class="display-title mt-4 max-w-4xl text-[clamp(3rem,7vw,5.5rem)]">
+        An archive of maps, kept <span class="italic text-accent">open</span>.
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">
+        {SITE.name} is a curated, static gallery of historical maps, atlases and charts. It gathers
+        digitised cartography from European libraries, museums and archives into one quiet place to
+        browse, search and cite.
+      </p>
+      <dl class="mt-9 flex flex-wrap gap-x-10 gap-y-5 border-t border-line pt-5">
+        <div>
+          <dt class="eyebrow">Maps</dt>
+          <dd class="mt-1 font-display text-2xl font-medium">{stats.total}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Countries</dt>
+          <dd class="mt-1 font-display text-2xl font-medium">{stats.countries}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Eras</dt>
+          <dd class="mt-1 font-display text-2xl font-medium">{stats.eras}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Years</dt>
+          <dd class="mt-1 font-display text-2xl font-medium">{stats.yearRange}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[0.7fr_1.3fr]">
+    <div class="space-y-4">
+      <p class="eyebrow">01 / Data</p>
+      <h2 class="font-display text-3xl font-medium tracking-tight">Open cultural heritage, kept open.</h2>
+    </div>
+    <div class="prose-archive max-w-3xl text-sm sm:text-base">
+      <p>
+        The dataset comes from the Europeana Search API, the shared catalogue of thousands of European
+        museums, libraries and archives. A local Node script
+        (<code class="font-mono text-xs">scripts/fetch-europeana.mjs</code>) queries openly reusable
+        cartography with <code class="font-mono text-xs">(map OR carte OR karte OR mappa OR mapa)</code>,
+        requires a media file and normalises the metadata into a lightweight JSON file.
+      </p>
+      <p>
+        Each record keeps its source URL, contributing institution and exact license. Titles are
+        transcribed as they appear in the catalogue, including their original language, so the archive
+        can be used for research as well as browsing.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-surface/30">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[0.7fr_1.3fr]">
+      <div class="space-y-4">
+        <p class="eyebrow">02 / Architecture</p>
+        <h2 class="font-display text-3xl font-medium tracking-tight">Static by design.</h2>
+      </div>
+      <div class="prose-archive max-w-3xl text-sm sm:text-base">
+        <p>
+          Astro renders every gallery, collection and map record to HTML at build time. React handles
+          only the interactive layer: instant search, combinable filters, progressive loading and the
+          quick-view dialog. Tailwind CSS provides the editorial design system.
+        </p>
+        <p>
+          The homepage ships a compact first page of records and then streams the rest of the index in
+          small JSON shards, so an archive of 1,000–3,000 maps stays fast in the browser. There is no
+          database, no application server and no visitor accounts. The output is a folder of static
+          files that can be served from any static host, with automatic sitemap and robots.txt
+          generation plus a curated <code class="font-mono text-xs">llms.txt</code> guide for AI
+          agents and research tools.
+        </p>
+        <p>
+          The <a href="/blog/">blog</a> adds occasional long-form guides. Its third-party data — Europeana
+          records, Wikidata facts and Open Library bibliography — is fetched once by a local script
+          (<code class="font-mono text-xs">scripts/fetch-mercator.mjs</code>) and cached as static JSON, so
+          essays load as pre-rendered pages with no API calls at visit time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[0.7fr_1.3fr]">
+    <div class="space-y-4">
+      <p class="eyebrow">03 / Rights</p>
+      <h2 class="font-display text-3xl font-medium tracking-tight">Credit the collection.</h2>
+    </div>
+    <div class="prose-archive max-w-3xl text-sm sm:text-base">
+      <p>
+        Please respect the rights of each institution. Public domain does not always mean rights-free
+        in every jurisdiction, and some images carry attribution requirements. Follow the license link
+        on each record before reusing an image.
+      </p>
+      <p>
+        Site identity, navigation and interface copy live in
+        <code class="font-mono text-xs">src/config/site.ts</code>; categories live in
+        <code class="font-mono text-xs">src/data/taxonomy.json</code>; and the archive itself is
+        <code class="font-mono text-xs">src/data/items.json</code>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

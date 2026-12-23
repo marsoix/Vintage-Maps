@@ -1,0 +1,41 @@
+---
+import { collectionAmazonOffer } from '../lib/amazon';
+import type { CollectionSummary } from '../lib/collections';
+
+interface Props {
+  collection: CollectionSummary;
+}
+
+const { collection } = Astro.props;
+const { theme, href } = collectionAmazonOffer(collection);
+---
+
+<section class="mt-14 border border-line bg-surface/50 p-6 sm:p-8" aria-labelledby="collection-print-heading">
+  <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
+    <div>
+      <p class="eyebrow">Display &amp; print editions</p>
+      <h2 id="collection-print-heading" class="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
+        Bring this collection to your wall
+      </h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+        Explore {theme} prints, gallery frames and map books on Amazon, chosen to carry the {collection.title} collection
+        beyond the screen.
+      </p>
+    </div>
+
+    <div class="flex flex-col items-start gap-2 lg:items-end">
+      <a
+        href={href}
+        target="_blank"
+        rel="sponsored nofollow noopener noreferrer"
+        class="btn btn-primary"
+      >
+        Browse wall art on Amazon
+        <span aria-hidden="true">↗</span>
+      </a>
+      <span class="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
+        Affiliate link · Amazon.com
+      </span>
+    </div>
+  </div>
+</section>

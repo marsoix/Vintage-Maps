@@ -1,0 +1,100 @@
+---
+import { mapAmazonOffers } from '../lib/amazon';
+import type { MapRecord } from '../types/map';
+
+interface Props {
+  item: MapRecord;
+}
+
+const { item } = Astro.props;
+const offers = mapAmazonOffers(item);
+const imageAlt = `${item.title}${item.year ? `, ${item.year}` : ''} framed as a vintage map print`;
+---
+
+<section class="mt-16 border-t border-line pt-10" aria-labelledby="print-editions-heading">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="eyebrow">From the archive to your wall</p>
+      <h2 id="print-editions-heading" class="mt-2 font-display text-3xl font-medium tracking-tight">
+        Display &amp; Print Editions
+      </h2>
+    </div>
+    <p class="max-w-sm text-sm leading-relaxed text-muted">
+      Preview a frame for this map, then browse archival prints, gallery frames and historical atlases on Amazon.
+    </p>
+  </div>
+
+  <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
+    <div class="print-preview">
+      <fieldset class="print-preview-head">
+        <legend class="eyebrow">Gallery preview · Frame style</legend>
+        <div class="print-swatches">
+          <input class="sr-only" type="radio" name="print-frame" id="print-frame-matte" checked />
+          <label class="print-swatch" for="print-frame-matte">
+            <span class="print-swatch-chip print-swatch-chip--matte" aria-hidden="true"></span>
+            Matte Black
+          </label>
+
+          <input class="sr-only" type="radio" name="print-frame" id="print-frame-wood" />
+          <label class="print-swatch" for="print-frame-wood">
+            <span class="print-swatch-chip print-swatch-chip--wood" aria-hidden="true"></span>
+            Warm Wood
+          </label>
+
+          <input class="sr-only" type="radio" name="print-frame" id="print-frame-parchment" />
+          <label class="print-swatch" for="print-frame-parchment">
+            <span class="print-swatch-chip print-swatch-chip--parchment" aria-hidden="true"></span>
+            Parchment Mat
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="print-stage">
+        <div class="print-frame">
+          <div class="print-mat">
+            <img
+              src={item.fullImage}
+              alt={imageAlt}
+              width="960"
+              loading="lazy"
+              decoding="async"
+              onerror={`this.onerror=null;this.src=${JSON.stringify(item.thumbnail)};`}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="eyebrow">Selected on Amazon</p>
+      <ul class="mt-4 space-y-3">
+        {
+          offers.map((offer, index) => (
+            <li>
+              <a
+                href={offer.href}
+                target="_blank"
+                rel="sponsored nofollow noopener noreferrer"
+                class="print-offer group"
+                aria-label={`${offer.title} — ${offer.subtitle} on Amazon`}
+              >
+                <span class="print-offer-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-display text-lg font-medium leading-snug tracking-tight transition-colors group-hover:text-accent">
+                    {offer.title}
+                  </span>
+                  <span class="mt-1 block text-sm leading-relaxed text-muted">{offer.subtitle}</span>
+                </span>
+                <span class="print-offer-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-muted">
+        Affiliate links to Amazon.com · Opens in a new tab
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "source": "Wikidata (Q6353) and Wikipedia REST API",
+    "qid": "Q6353",
+    "generatedAt": "2026-12-23T16:16:35.667Z",
+    "note": "Structured facts and the encyclopedic summary are cached here so the article renders without external requests."
+  },
+  "person": {
+    "name": "Gerardus Mercator",
+    "description": "Flemish geographer, cosmographer and cartographer (1512–1594)",
+    "aliases": [
+      "Mercator",
+      "Gerard Merkator",
+      "Gérard de Cremer",
+      "Mercatore",
+      "Gerardus Cremers",
+      "Gerard Mercator",
+      "Mercat.e",
+      "Gherardo Mercatore",
+      "Gerhard Mercator",
+      "Gerhard Kremer",
+      "Gerard De Kremer"
+    ],
+    "birth": {
+      "iso": "1512-03-05",
+      "display": "March 5, 1512",
+      "calendar": "Julian",
+      "precision": 11
+    },
+    "death": {
+      "iso": "1594-12-02",
+      "display": "December 2, 1594",
+      "calendar": "Gregorian",
+      "precision": 11
+    },
+    "birthPlace": {
+      "name": "Rupelmonde",
+      "wikidata": "Q1618770",
+      "description": "town in Beveren-Kruibeke-Zwijndrecht, Belgium"
+    },
+    "deathPlace": {
+      "name": "Duisburg",
+      "wikidata": "Q2100",
+      "description": "city in North Rhine-Westphalia, Germany"
+    },
+    "citizenship": [
+      {
+        "name": "Holy Roman Empire",
+        "wikidata": "Q12548",
+        "description": "multi-ethnic complex of territories in Western and Central Europe (800/962–1806)"
+      },
+      {
+        "name": "Habsburg Netherlands",
+        "wikidata": "Q1031430",
+        "description": "polity ruled by the Habsburg House from 1482 to 1795"
+      }
+    ],
+    "occupations": [
+      {
+        "name": "mathematician",
+        "wikidata": "Q170790",
+        "description": "person with an extensive knowledge of mathematics"
+      },
+      {
+        "name": "philosopher",
+        "wikidata": "Q4964182",
+        "description": "person with an extensive knowledge of philosophy"
+      },
+      {
+        "name": "theologian",
+        "wikidata": "Q1234713",
+        "description": "scholar of theology"
+      },
+      {
+        "name": "cartographer",
+        "wikidata": "Q1734662",
+        "description": "person preparing geographical maps"
+      },
+      {
+        "name": "inventor",
+        "wikidata": "Q205375",
+        "description": "person that devises a new device, method, composition, or process"
+      },
+      {
+        "name": "cosmographer",
+        "wikidata": "Q11744022",
+        "description": "medieval term for the profession from which the cartographer and astrologer later emerged"
+      },
+      {
+        "name": "university teacher",
+        "wikidata": "Q1622272",
+        "description": "person teaching at a university or college"
+      },
+      {
+        "name": "instrument maker",
+        "wikidata": "Q2341443",
+        "description": "profession"
+      },
+      {
+        "name": "writer",
+        "wikidata": "Q36180",
+        "description": "person who uses written words to communicate ideas and to produce literary works"
+      },
+      {
+        "name": "globe maker",
+        "wikidata": "Q88208289",
+        "description": "profession consisting in making terrestrial globes, celestrial globes or other similar globes"
+      },
+      {
+        "name": "copper engraver",
+        "wikidata": "Q13365770",
+        "description": "artisan or artist who uses the technique of engraving images or text into a copper plate, which is then used to produce prints"
+      },
+      {
+        "name": "draftsperson",
+        "wikidata": "Q15296811",
+        "description": "person who makes drawings (artist/cartoonist/drafter/illustrator)"
+      },
+      {
+        "name": "publisher",
+        "wikidata": "Q2516866",
+        "description": "person heading a publishing company or who publishes media"
+      },
+      {
+        "name": "geographer",
+        "wikidata": "Q901402",
+        "description": "scholar whose area of study is geography"
+      }
+    ],
+    "fields": [
+      {
+        "name": "geography",
+        "wikidata": "Q1071",
+        "description": "science that studies the terrestrial surface, the societies that inhabit it and the territories, landscapes, places or regions that form it when interacting with each other"
+      },
+      {
+        "name": "cartography",
+        "wikidata": "Q42515",
+        "description": "branch of science regarding maps and cartographic work"
+      },
+      {
+        "name": "mathematics",
+        "wikidata": "Q395",
+        "description": "field of study"
+      },
+      {
+        "name": "theology",
+        "wikidata": "Q34178",
+        "description": "study of the nature of deities and religious beliefs"
+      },
+      {
+        "name": "philosophy",
+        "wikidata": "Q5891",
+        "description": "study of questions concerning being, thought, knowledge, and conduct for which no objective answers have been established, using logical reasoning"
+      }
+    ],
+    "notableWorks": [
+      {
+        "name": "Mercator projection",
+        "wikidata": "Q309372",
+        "description": "cylindrical map projection invented by Gerardus Mercator in 1569"
+      },
+      {
+        "name": "Mercator 1569 world map",
+        "wikidata": "Q6818052",
+        "description": "'corrected' chart of all global geography of the time"
+      },
+      {
+        "name": "Mercator map of Palestine",
+        "wikidata": "Q113649370",
+        "description": ""
+      },
+      {
+        "name": "Angliae, Scotiae & Hiberniae nova descriptio",
+        "wikidata": "Q113576627",
+        "description": "Map of British Isles"
+      },
+      {
+        "name": "Mercator Europe map",
+        "wikidata": "Q113531477",
+        "description": ""
+      },
+      {
+        "name": "Literarum latinarum, quas italicas, cursoriasque vocant, scribendarum ratio",
+        "wikidata": "Q113988162",
+        "description": ""
+      },
+      {
+        "name": "Chronologia",
+        "wikidata": "Q113685943",
+        "description": ""
+      },
+      {
+        "name": "Tabulae Geographicae",
+        "wikidata": "Q114875816",
+        "description": ""
+      },
+      {
+        "name": "Mercator globe of the Earth (1541)",
+        "wikidata": "Q111594648",
+        "description": ""
+      }
+    ],
+    "educatedAt": [
+      {
+        "name": "Old University of Leuven",
+        "wikidata": "Q693380",
+        "description": "university in Leuven (Louvain) (founded 1425 - closed 1797)"
+      },
+      {
+        "name": "Brethren of the Common Life",
+        "wikidata": "Q736039",
+        "description": "14th century Roman Catholic community"
+      }
+    ],
+    "employers": [
+      {
+        "name": "Old University of Leuven",
+        "wikidata": "Q693380",
+        "description": "university in Leuven (Louvain) (founded 1425 - closed 1797)"
+      }
+    ],
+    "spouses": [
+      {
+        "name": "Barbara Schellekens",
+        "wikidata": "Q108706777",
+        "description": "1515 - uncertain 24 Aug 1586"
+      },
+      {
+        "name": "Gertrude Vierlings",
+        "wikidata": "Q108706779",
+        "description": ""
+      }
+    ],
+    "children": [
+      {
+        "name": "Bartholomeus Mercator",
+        "wikidata": "Q19402352",
+        "description": "cartographer"
+      },
+      {
+        "name": "Rumold Mercator",
+        "wikidata": "Q68441",
+        "description": "Flemish cartographer"
+      },
+      {
+        "name": "Arnold Mercator",
+        "wikidata": "Q695779",
+        "description": "German cartographer"
+      }
+    ],
+    "languages": [
+      {
+        "name": "Latin",
+        "wikidata": "Q397",
+        "description": "Indo-European language of the Italic branch"
+      },
+      {
+        "name": "Dutch",
+        "wikidata": "Q7411",
+        "description": "West Germanic language"
+      }
+    ],
+    "workLocations": [
+      {
+        "name": "Leuven",
+        "wikidata": "Q118958",
+        "description": "capital city of Flemish Brabant, Belgium"
+      },
+      {
+        "name": "Duisburg",
+        "wikidata": "Q2100",
+        "description": "city in North Rhine-Westphalia, Germany"
+      }
+    ],
+    "commonsImages": [
+      {
+        "file": "Gerardus Mercator2.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Gerardus_Mercator2.jpg",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Gerardus_Mercator2.jpg",
+        "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Gerardus_Mercator2.jpg?width=960"
+      },
+      {
+        "file": "Gerard Mercator (Cremer). Line engraving by N. de Larmessin, Wellcome V0003979.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Gerard_Mercator_(Cremer)._Line_engraving_by_N._de_Larmessin%2C_Wellcome_V0003979.jpg",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Gerard_Mercator_(Cremer)._Line_engraving_by_N._de_Larmessin%2C_Wellcome_V0003979.jpg",
+        "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Gerard_Mercator_(Cremer)._Line_engraving_by_N._de_Larmessin%2C_Wellcome_V0003979.jpg?width=960"
+      }
+    ]
+  },
+  "wikipedia": {
+    "title": "Gerardus Mercator",
+    "description": "Flemish cartographer (1512–1594)",
+    "extract": "Gerardus Mercator was a Flemish geographer, cosmographer and cartographer. He is most renowned for creating the 1569 world map based on a new projection which represented sailing courses of constant bearing as straight lines—an innovation that is still employed in nautical charts.",
+    "url": "https://en.wikipedia.org/wiki/Gerardus_Mercator",
+    "thumbnail": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Gerardo_Mercatore_-_Gerardus_Mercator.jpg/330px-Gerardo_Mercatore_-_Gerardus_Mercator.jpg",
+      "width": 330,
+      "height": 437
+    },
+    "originalImage": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Gerardo_Mercatore_-_Gerardus_Mercator.jpg",
+      "width": 779,
+      "height": 1032
+    },
+    "revision": "1388771577",
+    "timestamp": "2026-11-30T01:04:36Z"
+  },
+  "sameAs": [
+    "https://www.wikidata.org/wiki/Q6353",
+    "https://en.wikipedia.org/wiki/Gerardus_Mercator",
+    "https://commons.wikimedia.org/wiki/Category:Gerardus_Mercator"
+  ],
+  "sitelinks": {
+    "commonswiki": {
+      "title": "Gerardus Mercator"
+    },
+    "dewiki": {
+      "title": "Gerhard Mercator"
+    },
+    "enwiki": {
+      "title": "Gerardus Mercator"
+    },
+    "frwiki": {
+      "title": "Gérard Mercator"
+    },
+    "nlwiki": {
+      "title": "Gerard Mercator"
+    }
+  }
+}

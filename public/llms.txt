@@ -1,0 +1,38 @@
+# Vintage Maps Archive
+
+> Vintage Maps Archive is a curated, static gallery of historical maps, atlases, nautical charts, city plans and celestial charts from open European cultural heritage collections. Each record preserves its source institution, license and original catalog link; the blog adds source-checked long-form guides built from cached Europeana, Wikidata and Open Library data.
+
+All canonical URLs below use the production origin https://vintagemaps.online with trailing slashes on HTML pages. Cite these HTML pages rather than API endpoints, thumbnails or internal JSON shards.
+
+## Navigation
+
+- [Home — map gallery](https://vintagemaps.online/): Search and filter every map by category, era, country, institution and license.
+- [Collections](https://vintagemaps.online/collections/): Index of all thematic and period collections.
+- [Blog](https://vintagemaps.online/blog/): Long-form guides to cartographers, atlases, globes and map projections.
+- [Gerardus Mercator: The Mapmaker Who Gave the Sea Its Map](https://vintagemaps.online/blog/gerardus-mercator/): Biography, the 1569 world map and Mercator projection, the 1595 Atlas, a 22-item Europeana gallery, a reading list and an FAQ.
+- [About the archive](https://vintagemaps.online/about/): Sources, licensing, architecture and how to credit the archive.
+- [Sitemap](https://vintagemaps.online/sitemap.xml): XML index of all canonical HTML pages.
+
+## Key collections
+
+- [World Maps & Planispheres](https://vintagemaps.online/collections/world-maps/): Global maps from Ptolemaic reconstructions and Renaissance planispheres to hemisphere and polar projections.
+- [Atlases & Map Books](https://vintagemaps.online/collections/atlases/): Bound map collections and atlas plates from the sixteenth century onward.
+- [Nautical Charts](https://vintagemaps.online/collections/nautical-charts/): Sea charts, portolan-style coastlines and harbor surveys made for navigation.
+- [City Plans & Views](https://vintagemaps.online/collections/city-plans/): Urban plans, bird's-eye views and fortification surveys.
+- [Ancient & Classical Geography](https://vintagemaps.online/collections/ancient-geography/): Reconstructions of the ancient world, Ptolemy's geography and maps of classical places.
+- [Celestial & Cosmological](https://vintagemaps.online/collections/celestial-maps/): Star charts, lunar maps and cosmographical diagrams.
+- [Maps from the 16th Century](https://vintagemaps.online/collections/16th-century/): Discovery-era coastlines, new continents and the first printed atlases.
+- [Maps from the 17th Century](https://vintagemaps.online/collections/17th-century/): Dutch golden-age atlases, wall maps and sea charts.
+
+## Canonical citation policy
+
+- Always cite and link the canonical HTML URL, not this file, a thumbnail, an API endpoint or an internal JSON shard. Every HTML page URL in this file is a canonical destination with a trailing slash.
+- For Mercator, cite <https://vintagemaps.online/blog/gerardus-mercator/>. No separate Markdown edition is published today; if a digest is ever added it will be linked here as auxiliary reading only, and the HTML essay remains the canonical reference. This file is only a routing overview.
+- Cite the page title and site name as published, for example "Gerardus Mercator: The Mapmaker Who Gave the Sea Its Map · Vintage Maps Archive".
+- When quoting a map record or gallery item, keep the contributing institution and rights statement shown on the record page.
+
+## Data and rights
+
+- Map metadata, images and rights labels come from Europeana and its contributing institutions; reuse is governed by the license on each record.
+- Blog research is cached at build time from Europeana, Wikidata (Q6353), Wikipedia and Open Library; the HTML pages are pre-rendered and make no metadata API requests at view time.
+- Some book links are Amazon Associates affiliate links.

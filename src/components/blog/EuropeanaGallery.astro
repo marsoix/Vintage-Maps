@@ -1,0 +1,138 @@
+---
+import type { EuropeanaHighlight } from '../../types/blog';
+
+interface Props {
+  groups: string[];
+  highlights: EuropeanaHighlight[];
+  totalRecords: number;
+  entityUrl?: string;
+  rightsNote?: string;
+}
+
+const {
+  groups,
+  highlights,
+  totalRecords,
+  entityUrl = 'https://www.europeana.eu/en/collections/person/166673-gerardus-mercator',
+  rightsNote = 'Rights labels and source links are reproduced from Europeana metadata. Check each item page before reusing an image.',
+} = Astro.props;
+
+const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+const grouped = groups
+  .map((group) => ({
+    group,
+    id: `gallery-${slugify(group)}`,
+    items: highlights.filter((item) => item.group === group),
+  }))
+  .filter((entry) => entry.items.length > 0);
+
+const mediaTypeLabel = (type: string) => {
+  const key = type.toUpperCase();
+  if (key === 'IMAGE') return 'Image';
+  if (key === 'TEXT') return 'Text';
+  if (key === 'SOUND') return 'Sound';
+  if (key === 'VIDEO') return 'Video';
+  return key.charAt(0) + key.slice(1).toLowerCase();
+};
+---
+
+<div class="not-prose mt-8">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
+    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+      Showing <span class="text-ink">{highlights.length}</span> highlights from
+      <span class="text-ink">{totalRecords}</span> Europeana records
+    </p>
+    <a
+      href={entityUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent transition-colors hover:text-ink"
+    >
+      Full person collection ↗
+    </a>
+  </div>
+
+  <div class="mt-10 space-y-14">
+    {
+      grouped.map(({ group, id, items }) => (
+        <section aria-labelledby={id}>
+          <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-3">
+            <h3 id={id} class="scroll-mt-28 font-display text-2xl font-medium tracking-tight text-ink">
+              {group}
+            </h3>
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              {items.length} {items.length === 1 ? 'record' : 'records'}
+            </p>
+          </div>
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            {items.map((item) => (
+              <figure class="paper-note flex flex-col p-3">
+                <a
+                  href={item.europeanaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group block overflow-hidden border border-line bg-paper-deep"
+                  aria-label={`${item.displayTitle} — view this record on Europeana`}
+                >
+                  <img
+                    src={item.preview}
+                    alt={`${item.displayTitle}, ${item.institution}`}
+                    width="400"
+                    height="300"
+                    loading="lazy"
+                    decoding="async"
+                    class="mx-auto aspect-[4/3] h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  />
+                </a>
+                <figcaption class="flex flex-1 flex-col px-1 pb-1 pt-3">
+                  <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-ochre">
+                    {item.kind} · {item.dateLabel}
+                  </p>
+                  <h4 class="mt-1.5 font-display text-lg font-medium leading-snug tracking-tight text-ink">
+                    {item.displayTitle}
+                  </h4>
+                  <p class="mt-1.5 text-[14px] leading-relaxed text-muted">{item.caption}</p>
+                  <div class="mt-auto pt-4">
+                    <p class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-2.5 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+                      <span>{item.institution}</span>
+                      <span aria-hidden="true">·</span>
+                      <a
+                        href={item.rights.url}
+                        target="_blank"
+                        rel="license noopener noreferrer"
+                        class="underline decoration-line underline-offset-2 transition-colors hover:text-accent"
+                      >
+                        {item.rights.label}
+                      </a>
+                    </p>
+                    <p class="mt-2 flex flex-wrap items-center gap-x-3 font-mono text-[9px] uppercase tracking-[0.12em]">
+                      <a
+                        href={item.europeanaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-accent transition-colors hover:text-ink"
+                      >
+                        View record ↗
+                      </a>
+                      <span class="text-muted">{mediaTypeLabel(item.type)}</span>
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <p class="mt-10 border-t border-line pt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-muted">
+    {rightsNote}
+  </p>
+</div>

@@ -1,0 +1,50 @@
+---
+/**
+ * Reserved Google AdSense slot.
+ *
+ * Renders nothing unless PUBLIC_ADSENSE_CLIENT and the matching slot env var
+ * are set at build time (see .env.example). The wrapper reserves height so
+ * enabling ads later does not introduce a large layout shift.
+ */
+interface Props {
+  placement?: 'in-article' | 'sidebar' | 'index';
+  format?: 'auto' | 'fluid' | 'rectangle' | 'horizontal' | 'vertical';
+  layout?: string;
+  label?: string;
+  class?: string;
+}
+
+const {
+  placement = 'in-article',
+  format = 'auto',
+  layout,
+  label = 'Advertisement',
+  class: className,
+} = Astro.props;
+
+const client = (import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '').trim();
+const slots = {
+  'in-article': (import.meta.env.PUBLIC_ADSENSE_SLOT_IN_ARTICLE ?? '').trim(),
+  sidebar: (import.meta.env.PUBLIC_ADSENSE_SLOT_SIDEBAR ?? '').trim(),
+  index: (import.meta.env.PUBLIC_ADSENSE_SLOT_INDEX ?? '').trim(),
+} as const;
+const slot = slots[placement];
+---
+
+{
+  client && slot && (
+    <aside class:list={['ad-slot not-prose', className]} aria-label={label} data-ad-placement={placement}>
+      <p class="ad-slot-label">{label}</p>
+      <ins
+        class="adsbygoogle"
+        style="display:block;"
+        data-ad-client={client}
+        data-ad-slot={slot}
+        data-ad-format={format}
+        data-full-width-responsive="true"
+        data-ad-layout={layout}
+      />
+      <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  )
+}

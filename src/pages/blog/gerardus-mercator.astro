@@ -1,0 +1,1185 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MapTile from '../../components/MapTile.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ArticleToc from '../../components/blog/ArticleToc.astro';
+import EuropeanaGallery from '../../components/blog/EuropeanaGallery.astro';
+import { SITE } from '../../config/site';
+import { getMapById } from '../../lib/maps';
+import { getCollectionBySlug } from '../../lib/collections';
+import { breadcrumbJsonLd } from '../../lib/seo';
+import {
+  mercatorAssets,
+  mercatorBibliography,
+  mercatorEuropeana,
+  mercatorFaq,
+  mercatorPost as post,
+  mercatorSources,
+  mercatorTimeline,
+  mercatorToc,
+} from '../../lib/blog';
+import { faqJsonLd, mercatorArticleJsonLd, mercatorPersonJsonLd } from '../../lib/blog-seo';
+import { amazonSearchUrl } from '../../lib/amazon';
+
+const canonical = new URL(`/blog/${post.slug}/`, SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: 'Gerardus Mercator', href: `/blog/${post.slug}/` },
+];
+const jsonLd = [
+  mercatorArticleJsonLd(canonical),
+  mercatorPersonJsonLd(canonical),
+  faqJsonLd(mercatorFaq, canonical),
+  breadcrumbJsonLd(crumbs),
+];
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+const publishedLabel = formatDate(post.datePublished);
+const modifiedLabel = formatDate(post.dateModified);
+
+const hero = mercatorAssets.worldMap;
+const portrait = mercatorAssets.portrait;
+
+const highlights = mercatorEuropeana.highlights;
+const findHighlight = (prefix: string) => highlights.find((item) => item.displayTitle.startsWith(prefix));
+const globe1541 = findHighlight('Terrestrial globe');
+const atlas1595 = findHighlight('Atlas sive Cosmographicae');
+
+const featuredMaps = post.featuredMapIds
+  .map((id) => getMapById(id))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+const collectionPitches: Record<string, string> = {
+  'world-maps': 'Five centuries of world maps and planispheres, including 19th-century charts drawn on Mercator’s projection.',
+  atlases: 'Bound atlases and atlas plates from the age of Ortelius, Mercator and Hondius.',
+  'nautical-charts': 'Sea charts and ocean charts — the kind of mapping Mercator’s projection was invented to serve.',
+  '16th-century': 'Maps from Mercator’s own century, when the modern atlas took shape.',
+  '17th-century': 'The Dutch golden age, when the Mercator–Hondius atlas and its rivals dominated the market.',
+  'ancient-geography': 'Ptolemaic and classical geography — the tradition Mercator revered and republished in 1578.',
+};
+const relatedCollections = post.relatedCollectionSlugs
+  .map((slug) => ({ slug, collection: getCollectionBySlug(slug), pitch: collectionPitches[slug] ?? '' }))
+  .filter((entry): entry is { slug: string; collection: NonNullable<typeof entry.collection>; pitch: string } =>
+    Boolean(entry.collection),
+  );
+
+const topTopicLinks = [
+  { label: 'World maps', href: '/collections/world-maps/' },
+  { label: 'Atlases', href: '/collections/atlases/' },
+  { label: 'Nautical charts', href: '/collections/nautical-charts/' },
+  { label: '16th century', href: '/collections/16th-century/' },
+];
+
+const recommendedBooks = mercatorBibliography.recommended.map((book) => ({
+  ...book,
+  amazonUrl: amazonSearchUrl(`${book.title} ${book.authors[0] ?? ''}`.trim()),
+}));
+const historicalWorks = mercatorBibliography.historical;
+---
+
+<BaseLayout
+  title={post.seoTitle}
+  description={post.description}
+  image={post.ogImage}
+  imageAlt={post.ogImageAlt}
+  type="article"
+  canonical={canonical}
+  publishedTime={post.datePublished}
+  modifiedTime={post.dateModified}
+  articleSection={post.category}
+  tags={post.tags}
+  jsonLd={jsonLd}
+>
+  <!-- ============================== HERO ============================== -->
+  <header class="border-b border-line">
+    <div class="mx-auto max-w-[1440px] px-5 py-9 sm:px-8 sm:py-12">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div class="max-w-4xl">
+          <p class="eyebrow">Blog · {post.category}</p>
+          <h1 class="display-title mt-4 text-[clamp(2.5rem,5.6vw,4.9rem)]">
+            Gerardus <span class="italic text-accent">Mercator</span>: The Mapmaker Who Gave the Sea Its Map
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{post.dek}</p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          By <span class="text-ink">{post.author.name}</span>
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Published <time datetime={post.datePublished} class="text-ink">{publishedLabel}</time>
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          <span class="text-ink">{post.readingMinutes} min</span> read
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Updated <time datetime={post.dateModified}>{modifiedLabel}</time>
+        </p>
+      </div>
+
+      <div class="mt-5 flex flex-wrap gap-2">
+        {topTopicLinks.map((topic) => <a href={topic.href} class="chip">{topic.label}</a>)}
+      </div>
+    </div>
+  </header>
+
+  <div>
+    <!-- ============================== HERO FIGURE ============================== -->
+    <div class="mx-auto max-w-[1440px] px-5 pt-8 sm:px-8 sm:pt-10">
+      <figure class="paper-note p-3 sm:p-5">
+        <img
+          src={hero.src}
+          alt={hero.alt}
+          width={hero.width}
+          height={hero.height}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          class="h-auto w-full"
+        />
+        <figcaption class="mt-4 flex flex-col gap-1 border-t border-line px-1 pt-3 text-[13px] leading-relaxed text-muted sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          <span class="max-w-4xl">
+            <span class="text-ink">Mercator’s 1569 world map</span>, Nova et Aucta Orbis Terrae Descriptio — “A new and more
+            complete representation of the terrestrial globe, properly adapted for use in navigation.”
+          </span>
+          <a
+            href={hero.source}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent"
+          >
+            {hero.credit} ↗
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- ============================== TL;DR + KEY FACTS ============================== -->
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8">
+      <div class="mx-auto mt-10 grid max-w-5xl gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <section aria-labelledby="tldr-heading" class="paper-note p-5 sm:p-7">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="tldr-heading" class="eyebrow">TL;DR · Summary</h2>
+            <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">3 sentences</span>
+          </div>
+          <p class="mt-3 font-display text-xl leading-relaxed tracking-tight text-ink sm:text-[1.32rem] sm:leading-[1.55]">
+            Gerardus Mercator (1512–1594) was a Flemish cartographer, cosmographer and globe maker whose 1569 world
+            map introduced the Mercator projection, a way of drawing the globe that turns sailing courses of constant
+            compass bearing into straight lines. He also produced the finest globes of his age, published a landmark
+            edition of Ptolemy’s Geographia and gave the word “atlas” its lasting association with books of maps.
+            Today his projection underpins nautical charts and online maps such as Google Maps, even as its distortion
+            of landmass sizes far from the equator keeps it at the center of debates about how the world should be drawn.
+          </p>
+        </section>
+
+        <section aria-labelledby="key-facts-heading" class="paper-note p-5 sm:p-7">
+          <h2 id="key-facts-heading" class="eyebrow">Key facts</h2>
+          <table class="mt-3 w-full border-collapse text-left text-sm leading-snug">
+            <caption class="sr-only">Key facts about Gerardus Mercator (1512–1594)</caption>
+            <tbody class="divide-y divide-line">
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Born
+                </th>
+                <td class="py-2.5">March 5, 1512 · Rupelmonde, County of Flanders, Habsburg Netherlands (now Belgium)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Died
+                </th>
+                <td class="py-2.5">December 2, 1594, aged 82 · Duisburg, Duchy of Cleves, Holy Roman Empire (now Germany)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Birth name
+                </th>
+                <td class="py-2.5">
+                  Gerard (Geert) Kremer, Latinized as Gerardus Mercator — from Latin <em>mercator</em>, “merchant”
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Nationality
+                </th>
+                <td class="py-2.5">Flemish; subject of the Habsburg Netherlands</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Education
+                </th>
+                <td class="py-2.5">
+                  Brethren of the Common Life school, ’s-Hertogenbosch; University of Leuven (Magister, 1532)
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Occupations
+                </th>
+                <td class="py-2.5">Cartographer, cosmographer, globe and instrument maker, engraver, calligrapher</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Known for
+                </th>
+                <td class="py-2.5">
+                  Mercator projection (1569) · 1569 world map · terrestrial globe (1541) and celestial globe (1551) · the
+                  1595 Atlas
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Patrons
+                </th>
+                <td class="py-2.5">
+                  Nicolas Perrenot de Granvelle and Antoine Perrenot de Granvelle; Duke Wilhelm of Cleves
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Family
+                </th>
+                <td class="py-2.5">
+                  Married Barbara Schellekens (1536; died 1586) and Gertrude Vierlings (1589). Six children, including
+                  the cartographers Arnold, Bartholomew and Rumold
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Languages
+                </th>
+                <td class="py-2.5">Latin and Dutch; corresponded in six languages, according to his biographers</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- ============================== BODY + ASIDE ============================== -->
+      <div class="mx-auto mt-14 grid max-w-5xl gap-12 pb-16 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
+        <article class="article-body min-w-0">
+          <details class="paper-note mb-10 p-5 lg:hidden">
+            <summary class="eyebrow cursor-pointer select-none">In this guide · {mercatorToc.length} sections</summary>
+            <ol class="not-prose mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
+              {
+                mercatorToc.map((item, index) => (
+                  <li>
+                    <a href={`#${item.id}`} class="flex gap-2 text-muted transition-colors hover:text-accent">
+                      <span class="pt-0.5 font-mono text-[10px] tabular-nums text-ochre" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+          </details>
+
+          <p class="text-[1.15rem] leading-[1.75] text-ink sm:text-[1.22rem]">
+            Open a map app on your phone, zoom out far enough, and you are looking at a geometry Gerardus Mercator
+            worked out more than 450 years ago. The projection that carries his name is the only part of his work that
+            nearly everyone has met, but it began as a practical answer to a sailor’s problem: on a round globe, a ship
+            that holds a steady compass bearing curves across the sea, while on a flat chart the same course ought to
+            be a straight line.
+          </p>
+          <p>
+            Mercator spent most of his life in two towns — Leuven, in what is now Belgium, and Duisburg, in what is now
+            Germany — and he rarely traveled. His knowledge of the world came from a library of more than a thousand
+            books and maps, from letters exchanged with scholars, merchants and seamen, and from the visitors who
+            climbed the stairs to his workshop. Long before he drew his famous world map, he was celebrated for
+            something more tangible: globes so accurate and so finely engraved that they were sold across Europe for
+            sixty years.
+          </p>
+
+          <!-- 1 -->
+          <section>
+            <h2 id="who-was-gerardus-mercator">Who was Gerardus Mercator?</h2>
+            <p>
+              Gerardus Mercator was a sixteenth-century scholar-entrepreneur: part mathematician, part engraver, part
+              publisher, and part instrument maker. Born in Flanders in 1512 and trained at the University of Leuven, he
+              made his living by turning travelers’ reports and old charts into objects that princes, professors and
+              merchants would pay for. Globes paid the bills. Maps made his reputation. And a stubborn curiosity about
+              how the world was made kept him working almost to the end of his long life.
+            </p>
+
+            <figure class="paper-note p-3 sm:float-right sm:mb-6 sm:ml-8 sm:w-60">
+              <img
+                src={portrait.src}
+                alt={portrait.alt}
+                width={portrait.width}
+                height={portrait.height}
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full"
+              />
+              <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                Frans Hogenberg’s 1574 portrait of his friend Mercator, dividers resting on a globe.
+                <a
+                  href={portrait.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                >
+                  Public domain · Wikimedia Commons ↗
+                </a>
+              </figcaption>
+            </figure>
+
+            <p>
+              His name was a reinvention. He was born Gerard Kremer — <em>Kremer</em> means “merchant” — and Latinized it
+              to Gerardus Mercator as a schoolboy and student. The habit was common among scholars of the age; the
+              result is that his name now describes a way of seeing the entire planet.
+            </p>
+
+            <h3 id="what-he-is-known-for">What Mercator is known for</h3>
+            <ul>
+              <li>
+                <strong>The Mercator projection (1569).</strong> A flat map on which every course of constant compass
+                bearing is a straight line. It made navigation simpler and safer, and it still shapes marine charts and
+                the tiles of online street maps.
+              </li>
+              <li>
+                <strong>The 1569 world map.</strong> A wall map engraved on eighteen copper plates, measuring about
+                202 × 124 cm (roughly 6 ft 7 in × 4 ft 1 in) when the sheets were assembled.
+              </li>
+              <li>
+                <strong>His globes.</strong> The 1541 terrestrial globe and its 1551 celestial companion were sold for
+                decades and set the standard for globe making in northern Europe; about 22 pairs survive.
+              </li>
+              <li>
+                <strong>The word “atlas.”</strong> The title of his 1595 Atlas gave the word its enduring link with <a href="/collections/atlases/">books
+                of maps</a>, even though Mercator himself meant something closer to a treatise on the universe.
+              </li>
+              <li>
+                <strong>A master engraver and calligrapher.</strong> He wrote a manual on the italic hand and engraved
+                lettering and maps of exceptional clarity for most of his working life.
+              </li>
+            </ul>
+          </section>
+
+          <!-- 2 -->
+          <section>
+            <h2 id="early-life">Early life: from Rupelmonde to Leuven</h2>
+            <h3 id="rupelmonde">A shoemaker’s son in Flanders</h3>
+            <p>
+              Gerard Kremer was born on March 5, 1512, in Rupelmonde, a small town on the Scheldt southwest of Antwerp,
+              then part of the Habsburg Netherlands. He was the seventh child of Hubert Kremer, a shoemaker, and his
+              wife Emerance, who had come from Gangelt in the Duchy of Jülich. The family soon returned to Gangelt and
+              came back to Rupelmonde around 1518; when Hubert died in 1526, Gerard’s uncle Gisbert, a local priest,
+              became his guardian.
+            </p>
+            <p>
+              Gisbert hoped his nephew would enter the priesthood and sent him to the school of the Brethren of the
+              Common Life at ’s-Hertogenbosch, in the Duchy of Brabant. The school was famous for its discipline and its
+              scriptorium. There, between 1526 and 1530, the young Kremer studied Latin, rhetoric and the Bible alongside
+              the natural history of Pliny and the geography of Ptolemy. He learned to read, write and speak Latin
+              fluently, and he took a Latin name: Gerardus Mercator Rupelmundanus.
+            </p>
+
+            <h3 id="leuven">Leuven, Gemma Frisius and the making of a cosmographer</h3>
+            <p>
+              In 1530 Mercator matriculated at the University of Leuven, living at Castle College and graduating as a
+              Magister in 1532. His circle there included the future anatomist Andreas Vesalius, the future cardinal
+              Antoine Perrenot de Granvelle and the theologian George Cassander. But the official curriculum left him
+              dissatisfied: he found it hard to reconcile the authority of Aristotle with what he read in the Bible and
+              observed of the world, and for a time he withdrew to Antwerp to think.
+            </p>
+            <p>
+              He returned to Leuven at the end of 1534 and placed himself under Gemma Frisius, a brilliant young
+              mathematician and instrument maker, and the goldsmith Gaspar van der Heyden. From them he learned
+              practical astronomy, the calculation of scales and the engraver’s craft. When Gemma and Van der Heyden
+              produced a new pair of globes in 1536 and 1537, it was Mercator who engraved the lettering — and who placed
+              his own name on the cartouche. In September 1536 he married Barbara Schellekens; their son Arnold was born
+              the following year.
+            </p>
+            <p>
+              A burst of work followed: a map of the Holy Land (1537), the double-cordiform world map known as
+              <em>Orbis Imago</em> (1538); a map of Flanders (1540); a manual on the italic script titled
+              <em>Literarum Latinarum … Ratio</em> (1540); and, in 1541, his own terrestrial globe. The italic hand he
+              promoted in the manual became the signature lettering of his maps and instruments — elegant, legible and
+              entirely his own.
+            </p>
+          </section>
+
+          <!-- 3 -->
+          <section>
+            <h2 id="globes">Globes and instruments of the Leuven workshops</h2>
+            <p>
+              Before the Mercator name became shorthand for a projection, it sold globes. For six decades Mercator’s
+              terrestrial and celestial globes were regarded as the finest in the world, and the business of making
+              them — printing the gores, turning the stands, packing and shipping pairs across Europe — was the
+              foundation of his income.
+            </p>
+
+            <h3 id="terrestrial-globe">The terrestrial globe of 1541</h3>
+            {
+              globe1541 && (
+                <figure class="paper-note p-3 sm:float-right sm:mb-6 sm:ml-8 sm:w-48">
+                  <a href={globe1541.europeanaUrl} target="_blank" rel="noopener noreferrer" class="block bg-paper-deep">
+                    <img
+                      src={globe1541.preview}
+                      alt="Mercator’s terrestrial globe of 1541, held by the Provinzialbibliothek Amberg"
+                      loading="lazy"
+                      decoding="async"
+                      class="mx-auto h-auto max-h-80 w-auto object-contain"
+                    />
+                  </a>
+                  <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                    Terrestrial globe, Leuven, 1541. Amberg copy, digitized by the Bavarian State Library.
+                    <a
+                      href={globe1541.europeanaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                    >
+                      {globe1541.credit} · Europeana ↗
+                    </a>
+                  </figcaption>
+                </figure>
+              )
+            }
+            <p>
+              In 1541 Mercator completed a terrestrial globe about 42 cm (16.5 in) in diameter, dedicated to Nicolas
+              Perrenot de Granvelle, the chief adviser to Emperor Charles V. It drew on the newest reports from
+              explorers and on Mercator’s own reading, and it summed up what he had learned in Gemma Frisius’s
+              workshop. The globe was an immediate success and was reprinted for decades without revision; copies
+              survive in several collections, including the one held by the Provinzialbibliothek Amberg and shown
+              here.
+            </p>
+            <h3 id="celestial-globe">The celestial globe of 1551</h3>
+            <p>
+              Ten years later came the partner: a celestial globe dated April 1551 in Leuven, dedicated to George of
+              Austria, Prince-Bishop of Liège. It was built from the latest star catalogs and completed a matched pair
+              that became a status object for princes, professors and prosperous merchants. Mercator kept up with the
+              astronomy of his day: his annotated copy of Copernicus’s <em>De revolutionibus</em> survives at the
+              University of Glasgow.
+            </p>
+            <p>
+              The records of the Antwerp printer Christophe Plantin show that several hundred pairs were sold before
+              the end of the century; a pair cost 25 Carolus guilders in 1570, a considerable sum. Twenty-two pairs
+              survive today. The globes also carried Mercator’s reputation far beyond Leuven.
+            </p>
+            <p>
+              They were not his only instruments. Mercator made astrolabes, astronomical rings and brass compasses, and
+              he built for Emperor Charles V a tiny pair of globes — a wooden Earth enclosed in a celestial sphere of
+              blown crystal — that is now lost but was famous enough to earn him the title
+              <em>Imperatoris domesticus</em>, a member of the imperial household.
+            </p>
+          </section>
+
+          <!-- 4 -->
+          <section>
+            <h2 id="heresy-arrest">The heresy arrest of 1544</h2>
+            <p>
+              In the early 1540s the Catholic authorities of Leuven were hunting Protestants, and Mercator’s
+              friendships and biblical reading had made him suspect. He never called himself a Lutheran, but he had
+              studied the Bible closely, questioned Aristotelian orthodoxy as a student and corresponded with
+              reform-minded scholars. In 1543 his name appeared on a list of 52 alleged Lutherans drawn up by the
+              Inquisition at the university.
+            </p>
+            <p>
+              He was not in Leuven when the arrests began. He had gone to Rupelmonde on family business, and in
+              February 1544 he was arrested there and imprisoned in the town’s castle. For about seven months he waited
+              while his case was examined; no incriminating writings were found in his house or among the Franciscans
+              at Mechelen with whom he was accused of corresponding. In September 1544 he was released for lack of
+              evidence; friends had petitioned on his behalf. Others on the same list were less
+              fortunate: two were burned at the stake, one was beheaded and two women were entombed alive.
+            </p>
+            <p>
+              Mercator never wrote about the experience beyond calling it an “unjust persecution,” and he kept his
+              religious opinions to himself thereafter. The episode is one reason he eventually left Leuven. It also
+              helps explain the caution of a man whom his friend and first biographer, Walter Ghim, remembered as sober
+              in behavior yet cheerful and witty in company.
+            </p>
+          </section>
+
+          <!-- 5 -->
+          <section>
+            <h2 id="duisburg">Duisburg: a new start</h2>
+            <p>
+              In 1552, at the age of 40, Mercator moved his family from Leuven to Duisburg, a market town in the Duchy
+              of Cleves about 160 km (100 miles) east-northeast. He never made his reasons public. Several reasons are
+              likely: he had been suspected of heresy in Catholic Leuven; he had not been born in Brabant, so he could
+              never become a full citizen there; Cleves was more tolerant of religious dissent; and a new university was
+              being planned in Duisburg that might need teachers. In the end the university did not materialize in his
+              lifetime, but Duke Wilhelm appointed him court cosmographer, and Mercator soon became one of the town’s
+              most respected citizens.
+            </p>
+            <p>
+              Duisburg is where the great maps were made. In 1554 he finally published his long-promised wall map of
+              Europe, <em>Europae descriptio</em>, dedicated to his old friend Antoine Perrenot, now Cardinal Granvelle.
+              He had worked on it for more than twelve years, comparing and harmonizing a mass of reports, and it was
+              praised across Europe for its accuracy; a second edition followed in 1572. In the 1560s he published an
+              improved map of the British Isles (1564) and, with his son Bartholomew, undertook the arduous survey of
+              Lorraine (1564) — a commission from Duke René of Lorraine that produced no published map in his lifetime,
+              but whose drawings later entered his Atlas.
+            </p>
+            <p>
+              Teaching and chronology filled other years. In 1559 he was invited to teach mathematics and cosmography at
+              the town’s Akademisches Gymnasium, and he also took on practical commissions such as surveying the
+              disputed boundary between the County of Mark and the Duchy of Westphalia. In 1568 his son Bartholomew, a
+              gifted mathematician who had shared the heavy work, died at 28. Mercator’s response to grief was relentless
+              work: in 1569 he published his 400-page <em>Chronologia</em>, a world chronicle built from astronomical
+              eclipses and biblical genealogies that he considered his greatest achievement so far — and that was later
+              placed on the Catholic Church’s Index of Prohibited Books.
+            </p>
+          </section>
+
+          <!-- 6 -->
+          <section>
+            <h2 id="mercator-projection">The 1569 world map and the Mercator projection</h2>
+            <p>
+              In 1569, the same year as the <em>Chronologia</em>, Mercator published the map that would outlive
+              everything else he made. Its full title is a manifesto in itself:
+              <em>Nova et Aucta Orbis Terrae Descriptio ad Usum Navigantium Emendate Accommodata</em> — “A new and more
+              complete representation of the terrestrial globe, properly adapted for use in navigation.”
+            </p>
+            <p>
+              The map was a wall map, engraved by Mercator himself on eighteen copper plates and printed on sheets each
+              measuring about 33 × 40 cm; assembled, it spanned roughly 202 × 124 cm (6 ft 7 in × 4 ft 1 in). It is
+              crowded with fifteen text cartouches containing more than 5,000 words: a dedication and copyright
+              statement, explanations of rhumb lines and great circles, comments on the major rivers, and learned notes
+              on the still-uncharted regions at the top and bottom of the world. Three complete copies survive: the
+              Basel copy shown at the top of this article, one at the Bibliothèque nationale de France in Paris, and
+              one discovered at auction in Lucerne in 1932, now in the Maritiem Museum Rotterdam. A fourth, in Breslau,
+              was destroyed by fire in 1945; a single sheet from the atlas Mercator assembled for a patron is held by
+              the British Library.
+            </p>
+
+            <blockquote>
+              <p>
+                “The master of Rupelmonde stands unsurpassed in the history of cartography since the time of Ptolemy.”
+              </p>
+              <footer>
+                Adolf Erik Nordenskiöld, nineteenth-century historian of cartography, quoted in modern studies of the
+                1569 map
+              </footer>
+            </blockquote>
+
+            <h3 id="what-the-projection-does">What the Mercator projection does</h3>
+            <p>
+              Every flat map has to distort a sphere, and the Mercator projection does so in one very specific way. Its
+              meridians — the lines of longitude — are parallel vertical lines spaced evenly apart. Its parallels — the
+              lines of latitude — are horizontal lines whose spacing grows steadily wider toward the poles. The result
+              is a map on which local shapes and angles are preserved (mathematicians call such a map
+              <em>conformal</em>) and on which every straight line is a rhumb line: a course of constant compass
+              bearing.
+            </p>
+            <aside class="paper-note not-prose mt-6 p-5">
+              <p class="eyebrow">Definition</p>
+              <p class="mt-2 text-base leading-relaxed text-ink">
+                <strong class="font-semibold">Mercator projection:</strong> a conformal cylindrical map projection in
+                which meridians and parallels form a rectangular grid, the spacing of parallels increases toward the
+                poles, and every rhumb line — a course of constant compass bearing — appears as a straight line. First
+                published by Gerardus Mercator in 1569.
+              </p>
+            </aside>
+            <p>
+              Because shapes are preserved locally, but the east–west distance between meridians stays constant on the
+              page while it shrinks in reality, the north–south scale has to grow at the same rate: the map stretches
+              distances near the poles in every direction. At 60° north or south the scale is double that at the
+              equator; at 80° it is nearly six times larger. The stretch grows without limit at the poles, which is why
+              a Mercator map can never show them.
+            </p>
+
+            <h3 id="why-navigators-needed-it">Why navigators needed it</h3>
+            <p>
+              Sixteenth-century pilots steered by compass and dead reckoning. They could find their latitude from the
+              sun or the pole star, but longitude at sea remained a matter of guesswork until the eighteenth century.
+              What they needed from a chart was simpler: a way to transfer the compass course between two ports onto
+              paper.
+            </p>
+            <p>
+              On a globe, a ship that keeps a constant bearing follows a rhumb line that spirals toward a pole; on a
+              flat sheet that same path is a curve. Older plane charts drew meridians and parallels as an evenly spaced
+              grid, so straight lines drawn from their compass roses were not true rhumb lines and did not give a
+              reliable bearing. Mercator’s solution was to stretch the latitude scale toward the poles in exactly the
+              right way to straighten every rhumb line. On his chart a navigator could lay a straightedge between
+              departure and destination, read the angle with a protractor or compass rose, and steer that bearing,
+              adjusting for currents and leeway as sailors always had.
+            </p>
+            <p>
+              Mercator did not explain how he arrived at the stretching. In a text engraved on the map itself he wrote
+              that he had “progressively increased the degrees of latitude towards each pole in proportion to the
+              lengthenings of the parallels with reference to the equator,” and he had learned the behavior of rhumb
+              lines years earlier while drawing them on globes. He may also have drawn on the Portuguese mathematician
+              Pedro Nunes, who had described the mathematics of rhumb lines in 1537. Not until 1599 did the English mathematician Edward
+              Wright publish a clear numerical method in <em>Certaine Errors in Navigation</em>, and an exact analytic
+              derivation followed in the seventeenth century. By then the projection had begun its slow conquest of
+              Europe’s chart makers.
+            </p>
+
+            <h3 id="what-was-wrong">What Mercator got right — and wrong</h3>
+            <p>
+              An accurate projection could not make up for inaccurate geography. Mercator worked from the best charts
+              and reports he could obtain, and he acknowledged his debt to Portuguese and Spanish pilots. But his map
+              still imagined a vast <em>Terra Australis</em> stretching across the southern latitudes, showed a Strait
+              of Anian between Asia and North America and open northwest and northeast passages to the spice islands,
+              and gave the Mediterranean a shape no more reliable than that of other maps of the day. Those errors were
+              reasonable bets in 1569: Europeans had not yet sailed south of Cape Horn or charted Australia’s
+              coastline, and the search for northern passages would consume another three centuries.
+            </p>
+            <p>
+              The 1569 sheets also cover latitudes from about 80° north to about 66° south, not symmetrically around the
+              equator — an imbalance later critics have described as Eurocentric.
+            </p>
+
+            <h3 id="size-distortion">Why the Mercator projection distorts size</h3>
+            <p>
+              Stretching latitude to keep compass courses straight means stretching longitude by the same factor, so
+              that local shapes stay true. The area of any patch of the map is therefore exaggerated by roughly the
+              square of its linear scale: four times at 60° north or south, about 33 times at 80°. On a standard
+              Mercator world map, Greenland and Africa look roughly comparable in size; in reality Africa is about 14
+              times larger. Africa and South America look comparable, though Africa is more than one and a half times
+              as large. Antarctica is stretched into a white band of impossible size, and the poles are missing
+              altogether.
+            </p>
+          </section>
+
+          <!-- 7 -->
+          <section>
+            <h2 id="atlas-1595">The Atlas of 1595 and the birth of a word</h2>
+            <p>
+              Through the 1570s and 1580s Mercator poured his energy into a projected <em>Cosmographia</em>, a
+              description of the whole universe in five parts: the creation, the heavens, the earth, the history of
+              nations and a chronology. Only parts of the plan were ever finished, but out of it came two milestones.
+            </p>
+            <p>
+              First came his edition of Ptolemy’s <em>Geographia</em> (1578), printed in Cologne by Gottfried von Kempen,
+              with 28 maps re-engraved from the ancient geographer’s coordinates; a second edition with revised text
+              followed in 1584. It was an act of reverence for the scholar who had first fired his interest in
+              geography, and a bridge to the <a href="/collections/ancient-geography/">ancient and classical geography</a>
+              gathered in the archive.
+            </p>
+
+            {
+              atlas1595 && (
+                <figure class="paper-note p-3 sm:float-left sm:mb-6 sm:mr-8 sm:w-52">
+                  <a href={atlas1595.europeanaUrl} target="_blank" rel="noopener noreferrer" class="block bg-paper-deep">
+                    <img
+                      src={atlas1595.preview}
+                      alt="Engraved title page of Mercator’s Atlas, 1594–1595"
+                      loading="lazy"
+                      decoding="async"
+                      class="mx-auto h-auto max-h-80 w-auto object-contain"
+                    />
+                  </a>
+                  <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                    Title page of Mercator’s <em>Atlas</em>, with maps dated 1594 and the volume issued in 1595.
+                    <a
+                      href={atlas1595.europeanaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                    >
+                      {atlas1595.credit} · Europeana ↗
+                    </a>
+                  </figcaption>
+                </figure>
+              )
+            }
+            <p>
+              Then came the modern maps. In 1585 Mercator published <em>Tabulae Geographicae</em>, a collection of 51
+              maps of France, the Low Countries and Germany, engraved in his workshop and sold with a short treatise on
+              the creation of the world. In 1589 he added 22 maps of Italy, Slavonia and Greece. The preface to that
+              second volume introduced Atlas — the legendary King of Mauretania, a wise astronomer and geographer
+              credited with making the first globe — as a model: “I have set this man Atlas,” Mercator wrote, “so
+              notable for his erudition, humaneness and wisdom, as a model for my imitation.”
+            </p>
+            <p>
+              The 1580s brought private sorrow alongside professional triumph. His wife Barbara died in 1586, and his
+              eldest son Arnold died the next year. In 1589 Mercator married Gertrude Vierlings, a wealthy widow, and
+              the same year saw the second map collection through the press. In 1590 he suffered a stroke that left him
+              partly paralyzed; he kept working with the help of his son Rumold and his grandsons.
+            </p>
+            <p>
+              He died in Duisburg on December 2, 1594, at the age of 82, and was buried in the church of St. Salvator.
+              Within months his family had prepared his maps and text for publication. The result, issued in 1595 with
+              maps dated 1594, carried an ambitious title: <em>Atlas sive Cosmographicae Meditationes de Fabrica Mundi et
+              Fabricati Figura</em> — “Atlas, or Cosmographical Meditations on the Creation of the Universe and the
+              Fabric of the Created.” It was the first time the word had served as the title of a collection of maps.
+              The volume contained more than a hundred of them: all 73 maps of the 1585 and 1589 collections, further
+              maps of Britain, Denmark, Scandinavia, Russia and the Crimea, and five introductory maps — a world map,
+              Europe, Africa, Asia and America — added by his heirs. Alongside them came Mercator’s lengthy account of
+              the creation and a short biography by his friend Walter Ghim.
+            </p>
+            <p>
+              <em>Atlas</em> was not yet a synonym for a book of maps. Mercator’s atlas was a cosmography — a treatise on
+              the universe — and the Atlas he invoked was the legendary king, not the Titan condemned to hold up the
+              heavens. The book was not even an immediate success. It lacked maps of Spain and detailed maps outside
+              Europe, it was plainer than Abraham Ortelius’s popular <em>Theatrum Orbis Terrarum</em> (1570) — the book
+              that first showed how well a printed atlas could sell — and Rumold died in 1599 before a promised second
+              volume appeared. A second edition in 1602 reset the text but added no new maps. The family’s atlas seemed
+              headed for obscurity; you can follow the tradition it launched in the archive’s <a href="/collections/atlases/">atlases collection</a>.
+            </p>
+          </section>
+
+          <!-- 8 -->
+          <section>
+            <h2 id="atlas-minor">Hondius, Janssonius and the Atlas Minor</h2>
+            <p>
+              Rescue came from Amsterdam. In 1604 Jodocus Hondius, a Flemish engraver, mapmaker and businessman, bought
+              Mercator’s copper plates from the family. In the same year the family’s library of about a thousand books
+              went under the hammer in Leiden. Hondius added almost 40 maps, among them Spain and Portugal, and
+              published an enlarged edition under Mercator’s name and his own. The title page showed the two men
+              together at a table — although they had never met.
+            </p>
+            <p>
+              In 1606 a new edition appeared with Hondius’s name alongside Mercator’s; by 1609 the Mercator–Hondius
+              atlas had begun its long run as one of the great commercial successes of the Dutch golden age. Hondius,
+              his son Henricus and his son-in-law Johannes Janssonius issued edition after edition, adding maps,
+              decorations and texts. Between 1609 and 1641 they brought out 29 editions, including English editions, and
+              expanded the atlas into a multi-volume work that sold across Europe.
+            </p>
+            <p>
+              Not everyone could afford a folio atlas, or wanted one. In 1607 Hondius published an epitome: the
+              <em>Atlas Minor</em>, a compact edition with small engraved maps and short texts. It first appeared in
+              Latin in 1607, and translations into Dutch, French, German and English followed. Later editions came from
+              Janssonius in Amsterdam, and the little atlas stayed in print for decades: the gallery below includes
+              <em>Atlas Minor</em> editions from 1607, 1609, 1610, 1628 and 1651, alongside a 1633 French edition of the
+              full <em>Atlas</em>. As the editions multiplied, Mercator’s name became a brand, carried on maps he had
+              never seen by publishers he had never met.
+            </p>
+          </section>
+
+          <!-- 9 -->
+          <section>
+            <h2 id="legacy">Mercator’s legacy in the modern world</h2>
+            <p>
+              Of all Mercator’s achievements, only one escaped the seventeenth century intact: the projection.
+            </p>
+
+            <h3 id="nautical-legacy">Nautical charts and navigation</h3>
+            <p>
+              English and Dutch chart makers were slow to adopt the new projection; mariners distrusted what they did
+              not know. By the eighteenth century, however, it had become the standard for sea charts, and it remains
+              so today. On a paper chart plotted on the Mercator projection, a straight line from one port to another
+              gives a constant compass course; distances are measured against the latitude scale at the same latitude,
+              a habit still taught in navigation classes. The electronic chart displays and plotting sheets used by
+              professional navigators rely on the same geometry. The archive’s <a href="/collections/nautical-charts/">nautical
+              charts</a> show the grid at work in later centuries, among them a <a href="/map/een-gedeelte-van-de-kust-van-gunea-tot-c-bona-esperance--788880/">1710
+              Dutch chart of the West African and Brazilian coasts</a> drawn on the Mercator projection and an <a href="/map/chart-of-the-world-on-mercators-projection-c91997/">1863
+              <em>Chart of the World on Mercator’s Projection</em></a> from Gotha.
+            </p>
+
+            <h3 id="web-mercator">Web Mercator and online maps</h3>
+            <p>
+              The projection found its biggest audience in 2005, when Google Maps launched with a variant now called Web
+              Mercator (EPSG:3857). Web Mercator applies spherical Mercator formulas to coordinates from the WGS 84
+              ellipsoid — a small mathematical shortcut that makes map tiles easy to index and lets users zoom
+              seamlessly from a world view to a street corner. Bing Maps, OpenStreetMap, Mapbox, MapQuest and many
+              other services followed. At street and regional scales the distortion is negligible; at the scale of the
+              whole planet it is enormous. Every time you pinch-zoom a digital map, you are using the geometry of
+              Mercator’s 1569 copper plates — and the archive’s <a href="/collections/world-maps/">world maps collection</a>
+              shows how the same grid passed into nineteenth-century school atlases and ocean charts.
+            </p>
+
+            <h3 id="greenland-problem">The Greenland problem and the case against Mercator</h3>
+            <p>
+              For all its navigational virtues, the Mercator projection is a poor way to show the whole world. Because
+              it enlarges high-latitude landmasses so dramatically, critics have argued since the nineteenth century
+              that it gives a skewed picture of the planet — one that inflates Europe, Russia, Canada and Greenland at
+              the expense of Africa and South America. Critics add that the exaggeration can shape how people judge the
+              relative size of nations. Modern cartographers use equal-area projections such as Equal Earth or
+              Mollweide, or compromise projections such as Robinson and Winkel Tripel, when the goal is to show the
+              whole world accurately. Even so, the Mercator remains a fixture of classrooms, sea charts and, above all,
+              the screen.
+            </p>
+            <p>
+              It is worth remembering that the projection was the one idea that aged best. Mercator believed that
+              compass needles pointed toward a single magnetic pole and calculated its position — wrongly; he dated the
+              creation of the world to 3,965 years before Christ from biblical genealogies; he hoped that magnetism
+              might yield the longitude problem. He was a devout Christian and a man of his age as much as a pioneer of
+              ours. What survived is the part that was pure craft and pure geometry: a way of flattening the sea that
+              still works.
+            </p>
+          </section>
+
+          <AdSlot placement="in-article" class="my-12" label="Advertisement" />
+
+          <!-- 10 -->
+          <section>
+            <h2 id="books">Mercator in print: books and editions</h2>
+            <p>
+              The reading list below was drawn from Open Library and focuses on titles available to English-speaking
+              readers, followed by Mercator’s own works and early editions for anyone who wants to go deeper. Each book
+              links to its Open Library record; the “Search on Amazon” links are affiliate links that help support the
+              archive at no extra cost to you.
+            </p>
+
+            <h3 id="recommended-books">Modern biography and history</h3>
+            <ul class="not-prose mt-6 space-y-4">
+              {
+                recommendedBooks.map((book) => (
+                  <li class="paper-note flex gap-4 p-4 sm:gap-5 sm:p-5">
+                    {book.coverUrl ? (
+                      <a
+                        href={book.olUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="block shrink-0 self-start bg-paper-deep"
+                        aria-label={`${book.title} — Open Library record`}
+                      >
+                        <img
+                          src={book.coverUrl}
+                          alt={`Cover of ${book.title}`}
+                          loading="lazy"
+                          decoding="async"
+                          class="h-auto w-[74px] border border-line sm:w-[86px]"
+                        />
+                      </a>
+                    ) : (
+                      <div
+                        class="flex h-32 w-[74px] shrink-0 flex-col justify-between border border-line bg-paper-deep p-2 sm:w-[86px]"
+                        aria-hidden="true"
+                      >
+                        <span class="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">{book.year ?? 'Book'}</span>
+                        <span class="font-display text-2xl leading-none text-ochre">“</span>
+                        <span class="font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-muted">
+                          Vintage Maps Archive
+                        </span>
+                      </div>
+                    )}
+                    <div class="min-w-0 flex-1">
+                      <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-ochre">
+                        {book.year} · {book.category}
+                      </p>
+                      <h4 class="mt-1 font-display text-xl font-medium leading-snug tracking-tight text-ink">
+                        <a href={book.olUrl} target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent">
+                          {book.title}
+                        </a>
+                      </h4>
+                      <p class="mt-1 text-sm leading-relaxed text-muted">
+                        {`${book.authors.join(', ')}${book.publisher ? ` · ${book.publisher}` : ''}${book.place ? `, ${book.place}` : ''}`}
+                      </p>
+                      <p class="mt-2 text-[15px] leading-relaxed text-muted">{book.note}</p>
+                      <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[9px] uppercase tracking-[0.12em]">
+                        <a
+                          href={book.olUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-accent hover:underline"
+                        >
+                          Open Library record ↗
+                        </a>
+                        <a
+                          href={book.amazonUrl}
+                          target="_blank"
+                          rel="sponsored nofollow noopener noreferrer"
+                          class="text-muted hover:text-accent hover:underline"
+                        >
+                          Search on Amazon ↗
+                        </a>
+                      </p>
+                      {book.isbn13 && (
+                        <p class="mt-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+                          ISBN {book.isbn13}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <h3 id="historical-works">Works by Mercator, early editions and facsimiles</h3>
+            <ol class="not-prose mt-6 divide-y divide-line border-y border-line">
+              {
+                historicalWorks.map((work) => (
+                  <li class="grid gap-2 py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:gap-5">
+                    <p class="pt-1 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-ochre">
+                      {work.year}
+                      {work.editionYear && (
+                        <>
+                          <br />
+                          <span class="text-muted">ed. {work.editionYear}</span>
+                        </>
+                      )}
+                    </p>
+                    <div>
+                      <h4 class="font-display text-lg font-medium leading-snug tracking-tight text-ink">
+                        <a href={work.olUrl} target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent">
+                          {work.title}
+                        </a>
+                      </h4>
+                      <p class="mt-1 text-[13px] leading-relaxed text-muted">
+                        {work.authors.join(', ')}
+                        {work.publisher ? ` · ${work.publisher}` : ''}
+                        {work.place ? `, ${work.place}` : ''}
+                      </p>
+                      <p class="mt-1.5 text-[15px] leading-relaxed text-muted">{work.note}</p>
+                      <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.12em]">
+                        <a
+                          href={work.olUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-accent hover:underline"
+                        >
+                          Open Library record ↗
+                        </a>
+                      </p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-muted">
+              Bibliographic data and cover images from Open Library. Titles and imprint dates of early printed books
+              follow the catalog records and may vary between copies.
+            </p>
+          </section>
+
+          <!-- 11 -->
+          <section>
+            <h2 id="gallery">Gallery: Mercator in European collections</h2>
+            <p>
+              Search Europeana, the European Union’s shared cultural heritage platform, for the person “Gerardus
+              Mercator” — the <a href="https://www.europeana.eu/en/collections/person/166673-gerardus-mercator" target="_blank" rel="noopener noreferrer">Europeana person collection</a> —
+              and 183 records come back: portraits, globes, atlases, individual maps and later reproductions.
+              Twenty-two highlights are gathered below, grouped by theme. Each image is linked to its Europeana record
+              and to the contributing institution, and each carries its own rights statement; some are public domain,
+              while others are released under Creative Commons licenses or no-known-copyright labels, so check before
+              reusing an image.
+            </p>
+            <p>
+              Every record shown here — title, institution, media type, preview image, credit and rights — was cached
+              at build time from the Europeana Search API, so the page makes no search requests when you open it.
+            </p>
+            <EuropeanaGallery
+              groups={mercatorEuropeana.groups}
+              highlights={mercatorEuropeana.highlights}
+              totalRecords={mercatorEuropeana.meta.totalResults}
+              rightsNote={mercatorEuropeana.meta.rightsNote}
+            />
+          </section>
+
+          <!-- 12 -->
+          <section>
+            <h2 id="timeline">Timeline of Gerardus Mercator’s life</h2>
+            <p>A chronological overview of Mercator’s life, work and afterlife.</p>
+            <ol class="not-prose relative mt-8 space-y-0 border-l border-line pl-6 sm:pl-8">
+              {
+                mercatorTimeline.map((entry) => (
+                  <li class="relative pb-8 last:pb-0">
+                    <span
+                      class="absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-paper bg-ochre sm:-left-[2.35rem]"
+                      aria-hidden="true"
+                    />
+                    <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ochre">{entry.year}</p>
+                    <h3 class="mt-1 font-display text-xl font-medium leading-snug tracking-tight text-ink sm:text-[1.35rem]">
+                      {entry.title}
+                    </h3>
+                    <p class="mt-1.5 text-[15px] leading-relaxed text-muted sm:text-base">{entry.body}</p>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+
+          <!-- 13 -->
+          <section>
+            <h2 id="faq">Frequently asked questions about Gerardus Mercator</h2>
+            <p>
+              Short answers to the questions readers ask most about Mercator, his projection and his atlases.
+            </p>
+            <div class="not-prose mt-8 divide-y divide-line border-y border-line">
+              {
+                mercatorFaq.map((item, index) => (
+                  <div class="grid gap-2 py-5 sm:grid-cols-[2rem_minmax(0,1fr)] sm:gap-4">
+                    <span class="pt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ochre" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div>
+                      <h3 id={item.id} class="scroll-mt-28 font-display text-xl font-medium leading-snug tracking-tight text-ink">
+                        {item.question}
+                      </h3>
+                      <p class="mt-2 text-base leading-relaxed text-muted">{item.answer}</p>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- 14 -->
+          <section>
+            <h2 id="sources">Sources and credits</h2>
+            <p>
+              The facts in this article were checked against the sources below and cached at build time. Where the
+              article draws on Wikipedia, attribution is given under its Creative Commons Attribution-ShareAlike
+              license.
+            </p>
+            <ul class="not-prose mt-6 space-y-4">
+              {
+                mercatorSources.map((source) => (
+                  <li class="border-l-2 border-line pl-4">
+                    <a
+                      href={source.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-display text-lg font-medium text-ink hover:text-accent"
+                    >
+                      {source.label} ↗
+                    </a>
+                    <p class="mt-1 text-sm leading-relaxed text-muted">{source.note}</p>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="mt-6 text-sm leading-relaxed text-muted">
+              <strong>Images.</strong> The portrait is Frans Hogenberg’s 1574 engraving of Mercator (public domain, via
+              Wikimedia Commons). The 1569 world map is the University Library Basel copy (public domain, via Wikimedia
+              Commons). Gallery images are reproduced from Europeana preview images with each item’s institution and
+              rights label shown. Book covers are supplied by Open Library.
+            </p>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong>How this article was made.</strong> Structured facts (Wikidata Q6353), catalog records (Europeana
+              agent entity 166673, 183 records) and bibliographic data (Open Library author OL144434A) were fetched once
+              with a Node script during development and saved as static JSON. When you open this page, no API calls are
+              made; preview images and book covers load from their respective catalogs.
+            </p>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong>Disclosure.</strong> This page contains Amazon affiliate links. If you buy through them, the
+              archive may earn a small commission at no extra cost to you; this does not affect which books are
+              recommended.
+            </p>
+          </section>
+        </article>
+
+        <aside class="hidden lg:block" aria-label="Article sidebar">
+          <div class="sticky top-24 space-y-5">
+            <ArticleToc items={mercatorToc} class="toc-scroll max-h-[calc(100vh-7.5rem)] overflow-y-auto" />
+            <AdSlot placement="sidebar" format="rectangle" />
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== RELATED READING / EXPLORE MORE ============================== -->
+  <section id="explore" class="border-t border-line bg-surface/30">
+    <div class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16">
+      <div class="mx-auto max-w-5xl">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+          <div>
+            <p class="eyebrow">Related reading</p>
+            <h2 class="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">Explore more</h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-muted">
+            Mercator’s projection on later maps in the archive, the collections where his world lives, and a way back
+            to the journal.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+              <h3 class="font-display text-2xl font-medium tracking-tight">Mercator in the archive</h3>
+              <a
+                href="/collections/world-maps/"
+                class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent transition-colors hover:text-ink"
+              >
+                All world maps →
+              </a>
+            </div>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+              Later mapmakers carried Mercator’s grid onto school atlases and ocean charts. These records from the
+              archive show his influence at work, and each links to its source institution and license.
+            </p>
+            <div class="mt-5 grid gap-5 sm:grid-cols-2">
+              {featuredMaps.map((item) => <MapTile item={item} />)}
+            </div>
+
+            <h3 class="mt-10 font-display text-2xl font-medium tracking-tight">Continue reading</h3>
+            <ul class="mt-4 divide-y divide-line border-y border-line">
+              <li class="py-3.5">
+                <a href="/blog/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      The Blog: all articles
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      Long-form guides to the people, techniques and objects behind historical maps.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="py-3.5">
+                <a href="/about/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      About the archive
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      How the Vintage Maps Archive gathers open cultural heritage cartography, and how to credit it.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="py-3.5">
+                <a href="/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      Browse the gallery
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      Search every map in the archive by title, institution, era, country or license.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-display text-2xl font-medium tracking-tight">Collections to browse</h3>
+            <ul class="mt-4 divide-y divide-line border-y border-line">
+              {
+                relatedCollections.map(({ slug, collection, pitch }) => (
+                  <li>
+                    <a href={`/collections/${slug}/`} class="group flex items-baseline justify-between gap-4 py-3.5">
+                      <span>
+                        <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                          {collection.title}
+                        </span>
+                        <span class="mt-1 block text-sm leading-relaxed text-muted">{pitch}</span>
+                      </span>
+                      <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                        {collection.items.length} maps
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <div class="paper-note mt-8 p-5">
+              <p class="eyebrow">Keep exploring</p>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Enjoyed this guide? Start from the
+                <a href="/collections/16th-century/" class="font-medium text-accent underline underline-offset-4 hover:text-ink">16th-century collection</a>
+                or see how the
+                <a href="/collections/nautical-charts/" class="font-medium text-accent underline underline-offset-4 hover:text-ink">nautical charts</a>
+                in the archive put Mercator’s projection to work.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,263 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SITE } from '../../config/site';
+import { getArchiveStats } from '../../lib/maps';
+import { getCollectionBySlug } from '../../lib/collections';
+import { breadcrumbJsonLd } from '../../lib/seo';
+import { blogTopics, mercatorAssets, mercatorPost as post } from '../../lib/blog';
+import { blogIndexJsonLd } from '../../lib/blog-seo';
+
+const canonical = new URL('/blog/', SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+];
+const jsonLd = [blogIndexJsonLd([post], canonical), breadcrumbJsonLd(crumbs)];
+
+const archiveStats = getArchiveStats();
+const postUrl = `/blog/${post.slug}/`;
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+const publishedLabel = formatDate(post.datePublished);
+
+const topicPitches: Record<string, string> = {
+  'world-maps': 'Five centuries of world maps and planispheres, from Ptolemaic reconstructions to charts drawn on Mercator’s projection.',
+  atlases: 'Bound atlases and atlas plates from the age of Ortelius, Mercator and Hondius onwards.',
+  'nautical-charts': 'Sea charts and ocean charts — the working maps of pilots, hydrographers and shipping lines.',
+  '16th-century': 'Maps from Mercator’s own century, when the modern atlas and the printed globe took shape.',
+};
+
+const topicCards = blogTopics
+  .map((topic) => ({
+    ...topic,
+    collection: getCollectionBySlug(topic.href.replace('/collections/', '').replace(/\/$/, '')),
+    pitch: topicPitches[topic.href] ?? '',
+  }))
+  .filter((topic) => topic.collection);
+
+const upcoming = [
+  {
+    title: 'Abraham Ortelius and the first book of maps',
+    blurb:
+      'How a Leuven map dealer turned a bundle of loose sheets into the Theatrum Orbis Terrarum — and why Mercator’s rival got there first.',
+  },
+  {
+    title: 'How to read a sea chart',
+    blurb:
+      'Rhumb lines, soundings, compass roses and latitude scales: a beginner’s tour of the nautical charts held in the archive.',
+  },
+  {
+    title: 'Globes before GPS',
+    blurb:
+      'What it took to print, mount and ship a matched pair of globes in the sixteenth century — and how to tell a good one from a bad one.',
+  },
+];
+
+const metaRows = [
+  { label: 'Published', value: publishedLabel },
+  { label: 'Category', value: post.category },
+  { label: 'Reading time', value: `${post.readingMinutes} min` },
+  { label: 'Author', value: post.author.name },
+];
+---
+
+<BaseLayout
+  title="Blog"
+  description="In-depth guides to cartographers, atlases and map projections. First up: Gerardus Mercator, his 1569 world map and the projection behind modern maps."
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <!-- ============================== HERO ============================== -->
+  <section class="border-b border-line">
+    <div class="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow mt-8">The journal</p>
+      <h1 class="display-title mt-4 max-w-4xl text-[clamp(3rem,7vw,5.5rem)]">
+        Stories from the <span class="italic text-accent">map room</span>.
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        Long-form guides to the people, techniques and objects behind historical maps — researched from open
+        cultural heritage data and illustrated with maps, globes and rare books from European collections.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-2">
+        <span class="eyebrow mr-1">Start with</span>
+        {blogTopics.map((topic) => <a href={topic.href} class="chip">{topic.label}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FEATURED ESSAY ============================== -->
+  <section class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8" aria-labelledby="featured-heading">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+      <div>
+        <p class="eyebrow">Latest essay</p>
+        <h2 id="featured-heading" class="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">
+          Featured guide
+        </h2>
+      </div>
+      <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+        1 essay · {archiveStats.total.toLocaleString('en-US')} maps in the archive
+      </p>
+    </div>
+
+    <article class="paper-note mt-7 overflow-hidden">
+      <a href={postUrl} class="group block border-b border-line bg-paper-deep" tabindex="-1" aria-hidden="true">
+        <img
+          src={mercatorAssets.worldMap.src}
+          alt=""
+          width={mercatorAssets.worldMap.width}
+          height={mercatorAssets.worldMap.height}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          class="h-auto w-full transition-transform duration-[1200ms] ease-out group-hover:scale-[1.015]"
+        />
+      </a>
+
+      <div class="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12 lg:p-10">
+        <div class="min-w-0">
+          <p class="eyebrow">Featured essay · {post.category}</p>
+          <h3 class="mt-3 font-display text-[clamp(2rem,3.8vw,3.3rem)] font-medium leading-[1.03] tracking-[-0.03em]">
+            <a href={postUrl} class="transition-colors hover:text-accent">
+              Gerardus <span class="italic text-accent">Mercator</span>: The Mapmaker Who Gave the Sea Its Map
+            </a>
+          </h3>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{post.dek}</p>
+
+          <ul class="mt-6 flex flex-wrap gap-2" aria-label="Topics in this essay">
+            {post.tags.slice(0, 4).map((tag) => <li class="chip">{tag}</li>)}
+          </ul>
+
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <a href={postUrl} class="btn btn-primary">Read the essay →</a>
+            <a
+              href={`${postUrl}#faq`}
+              class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted underline decoration-line underline-offset-4 transition-colors hover:text-accent"
+            >
+              Jump to the FAQ
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col">
+          <div class="flex items-center gap-4">
+            <img
+              src={mercatorAssets.portrait.src}
+              alt={mercatorAssets.portrait.alt}
+              width={mercatorAssets.portrait.width}
+              height={mercatorAssets.portrait.height}
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-16 border border-line bg-paper-deep"
+            />
+            <div>
+              <p class="font-display text-lg font-medium leading-tight tracking-tight">Gerardus Mercator</p>
+              <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">1512–1594 · Flemish cartographer</p>
+            </div>
+          </div>
+
+          <dl class="mt-6 divide-y divide-line border-y border-line text-sm">
+            {
+              metaRows.map((row) => (
+                <div class="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt class="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">{row.label}</dt>
+                  <dd class="text-right text-ink">{row.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <p class="mt-4 text-[13px] leading-relaxed text-muted">
+            Includes a three-sentence summary, a key-facts table, a 22-item gallery from Europeana and a reading list
+            drawn from Open Library.
+          </p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <div class="mx-auto max-w-[1440px] px-5 sm:px-8">
+    <AdSlot placement="index" class="mb-14" />
+  </div>
+
+  <!-- ============================== START IN THE ARCHIVE ============================== -->
+  <section class="border-y border-line bg-surface/30" aria-labelledby="archive-heading">
+    <div class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+        <div>
+          <p class="eyebrow">Go deeper</p>
+          <h2 id="archive-heading" class="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">
+            Start in the archive
+          </h2>
+        </div>
+        <a
+          href="/collections/"
+          class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent transition-colors hover:text-ink"
+        >
+          All collections →
+        </a>
+      </div>
+
+      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          topicCards.map(({ label, href, collection, pitch }) => (
+            <a href={href} class="map-frame group flex flex-col p-5">
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ochre">
+                {collection!.items.length} maps
+              </p>
+              <h3 class="mt-2 font-display text-2xl font-medium leading-tight tracking-tight transition-colors group-hover:text-accent">
+                {label}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{pitch}</p>
+              <span class="mt-auto pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted transition-colors group-hover:text-accent">
+                Browse collection →
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== IN PREPARATION ============================== -->
+  <section class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8" aria-labelledby="upcoming-heading">
+    <div class="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+      <div>
+        <p class="eyebrow">In preparation</p>
+        <h2 id="upcoming-heading" class="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">
+          Next in the map room
+        </h2>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+          The blog publishes occasional long-form guides rather than a daily feed. Each essay is checked against open
+          reference sources and illustrated with public-domain or openly licensed material; these drafts are in
+          progress and will appear here when they are ready.
+        </p>
+        <a href="/about/" class="btn mt-6">About the archive</a>
+      </div>
+
+      <ol class="divide-y divide-line border-y border-line">
+        {
+          upcoming.map((item, index) => (
+            <li class="grid grid-cols-[2rem_minmax(0,1fr)] gap-4 py-5">
+              <span class="pt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ochre" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="font-display text-xl font-medium leading-snug tracking-tight sm:text-2xl">{item.title}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-muted">{item.blurb}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
