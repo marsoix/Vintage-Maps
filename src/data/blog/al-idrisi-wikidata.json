@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "source": "Wikidata (Q173441, with cross-references to Q6353, Q559411 and Q34943) and Wikipedia REST API",
+    "qid": "Q173441",
+    "generatedAt": "2026-12-23T21:24:17.549Z",
+    "note": "Structured facts, the encyclopedic summary and a short historical-context note are cached here so the article renders without external requests."
+  },
+  "person": {
+    "name": "Abu Abdullah Muhammad al-Idrisi al-Qurtubi al-Hasani as-Sabti",
+    "description": "andalusian geographer (1100–1165)",
+    "aliases": [
+      "Abû abd ʻAllâh Mohammad ʻibn Mohammad ʻibn ʻIdris,",
+      "Muhammad Idrisi",
+      "al-Idrisi",
+      "Sexson",
+      "Abu ʻAbdallâh Muḥammad ibn Muḥammad ibn ʻAbdallâh ibn Idrîs aš-Šarîf Al-Idrîsi",
+      "Muhammad al-Idrisi",
+      "Edrisinik"
+    ],
+    "birth": {
+      "iso": "1110",
+      "display": "c. 1110",
+      "calendar": "Julian",
+      "precision": 9
+    },
+    "death": {
+      "iso": "1166",
+      "display": "c. 1166",
+      "calendar": "Julian",
+      "precision": 9
+    },
+    "birthPlace": {
+      "name": "Ceuta",
+      "wikidata": "Q5823",
+      "description": "Spanish autonomous city in northwestern Africa"
+    },
+    "deathPlace": {
+      "name": "Sicily",
+      "wikidata": "Q4951156",
+      "description": "Italian island in the Mediterranean Sea"
+    },
+    "birthPlaces": [
+      {
+        "name": "Ceuta",
+        "wikidata": "Q5823",
+        "description": "Spanish autonomous city in northwestern Africa"
+      }
+    ],
+    "deathPlaces": [
+      {
+        "name": "Sicily",
+        "wikidata": "Q4951156",
+        "description": "Italian island in the Mediterranean Sea"
+      }
+    ],
+    "citizenship": [],
+    "occupations": [
+      {
+        "name": "cartographer",
+        "wikidata": "Q1734662",
+        "description": "person preparing geographical maps"
+      },
+      {
+        "name": "geographer",
+        "wikidata": "Q901402",
+        "description": "scholar whose area of study is geography"
+      },
+      {
+        "name": "Egyptologist",
+        "wikidata": "Q1350189",
+        "description": "person who studies Ancient Egypt and its antiquities"
+      },
+      {
+        "name": "historian",
+        "wikidata": "Q201788",
+        "description": "scholar who deals with the exploration and presentation of history"
+      },
+      {
+        "name": "botanist",
+        "wikidata": "Q2374149",
+        "description": "person who practices botany"
+      },
+      {
+        "name": "writer",
+        "wikidata": "Q36180",
+        "description": "person who uses written words to communicate ideas and to produce literary works"
+      },
+      {
+        "name": "traveler",
+        "wikidata": "Q12356615",
+        "description": "person who travels or makes voyages"
+      }
+    ],
+    "fields": [
+      {
+        "name": "cartography",
+        "wikidata": "Q42515",
+        "description": "branch of science regarding maps and cartographic work"
+      },
+      {
+        "name": "geography",
+        "wikidata": "Q1071",
+        "description": "science that studies the terrestrial surface, the societies that inhabit it and the territories, landscapes, places or regions that form it when interacting with each other"
+      },
+      {
+        "name": "travel",
+        "wikidata": "Q61509",
+        "description": "movement of people between geographical locations"
+      }
+    ],
+    "notableWorks": [
+      {
+        "name": "Tabula Rogeriana",
+        "wikidata": "Q1089336",
+        "description": "1154 work by Muhammad al Idrisi"
+      },
+      {
+        "name": "Kitab nuzhat al-mushtaq fi ikhtiraq al-afaq",
+        "wikidata": "Q42191879",
+        "description": ""
+      }
+    ],
+    "educatedAt": [],
+    "employers": [],
+    "spouses": [],
+    "children": [],
+    "languages": [
+      {
+        "name": "Arabic",
+        "wikidata": "Q13955",
+        "description": "Semitic language and lingua franca of the Arab world"
+      }
+    ],
+    "workLocations": [
+      {
+        "name": "al-Andalus",
+        "wikidata": "Q123559",
+        "description": "Muslim-ruled territories of the Iberian Peninsula (711–1492), encompassing various Islamic states; at its greatest extent occupied most of the peninsula before shrinking through the Reconquista to the Emirate of Granada"
+      },
+      {
+        "name": "Sicily",
+        "wikidata": "Q4951156",
+        "description": "Italian island in the Mediterranean Sea"
+      },
+      {
+        "name": "Andalusia",
+        "wikidata": "Q5783",
+        "description": "autonomous community of Spain"
+      }
+    ],
+    "awards": [],
+    "commonsImages": [
+      {
+        "file": "Estatua de Al-Idrisi en Ceuta.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Estatua_de_Al-Idrisi_en_Ceuta.jpg",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Estatua_de_Al-Idrisi_en_Ceuta.jpg",
+        "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Estatua_de_Al-Idrisi_en_Ceuta.jpg?width=960"
+      },
+      {
+        "file": "Estatua de Al-Idrisi bajo el baluarte de los Mallorquines, Ceuta (5).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Estatua_de_Al-Idrisi_bajo_el_baluarte_de_los_Mallorquines%2C_Ceuta_(5).jpg",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Estatua_de_Al-Idrisi_bajo_el_baluarte_de_los_Mallorquines%2C_Ceuta_(5).jpg",
+        "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Estatua_de_Al-Idrisi_bajo_el_baluarte_de_los_Mallorquines%2C_Ceuta_(5).jpg?width=960"
+      },
+      {
+        "file": "Al-Idrisi, Sayr mulhimah min al-Sharq wa-al-Gharb.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Al-Idrisi%2C_Sayr_mulhimah_min_al-Sharq_wa-al-Gharb.png",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Al-Idrisi%2C_Sayr_mulhimah_min_al-Sharq_wa-al-Gharb.png",
+        "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Al-Idrisi%2C_Sayr_mulhimah_min_al-Sharq_wa-al-Gharb.png?width=960"
+      },
+      {
+        "file": "Estatua de Al-Idrisi.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Estatua_de_Al-Idrisi.jpg",
+        "original": "https://commons.wikimedia.org/wiki/Special:FilePath/Estatua_de_Al-Idrisi.jpg",
+        "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Estatua_de_Al-Idrisi.jpg?width=960"
+      }
+    ]
+  },
+  "wikipedia": {
+    "title": "Muhammad al-Idrisi",
+    "description": "Arab geographer (1100–1165)",
+    "extract": "Abu Abdullah Muhammad al-Idrisi al-Qurtubi al-Hasani as-Sabti, or simply al-Idrisi, was an Arab Muslim geographer and cartographer who served in the court of King Roger II at Palermo, Sicily. Muhammad al-Idrisi was born in Ceuta, then belonging to the Almoravid dynasty. He created the Tabula Rogeriana, one of the most advanced medieval world maps. al-Idrisi stands as one of the most celebrated cartographers and geographical scholars from the Islamic world, exemplifying the intellectual figures who preserved and advanced the Arabic culture and traditions during the Era of the Normans in medieval Sicily.",
+    "url": "https://en.wikipedia.org/wiki/Muhammad_al-Idrisi",
+    "thumbnail": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Al-Idrisi%2C_Sayr_mulhimah_min_al-Sharq_wa-al-Gharb.png/330px-Al-Idrisi%2C_Sayr_mulhimah_min_al-Sharq_wa-al-Gharb.png",
+      "width": 330,
+      "height": 404
+    },
+    "originalImage": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Al-Idrisi%2C_Sayr_mulhimah_min_al-Sharq_wa-al-Gharb.png",
+      "width": 667,
+      "height": 817
+    },
+    "revision": "1386766681",
+    "timestamp": "2026-11-20T12:49:04Z"
+  },
+  "crossReferences": [
+    {
+      "name": "Gerardus Mercator",
+      "wikidata": "Q6353",
+      "description": "Flemish geographer, cosmographer and cartographer (1512–1594)",
+      "url": "https://www.wikidata.org/wiki/Q6353",
+      "relation": "Mercator’s 1578 edition of Ptolemy and his own world maps belong to the Latin mapmaking tradition that al-Idrisi’s Tabula Rogeriana had already challenged by refusing to close the Indian Ocean."
+    },
+    {
+      "name": "William Smith",
+      "wikidata": "Q559411",
+      "description": "English lexicographer (1813–1893)",
+      "url": "https://www.wikidata.org/wiki/Q559411",
+      "relation": "Smith’s Dictionary of Greek and Roman Geography (1854–57) continued the Western gazetteer tradition whose medieval Arabic practitioners included al-Idrisi."
+    },
+    {
+      "name": "Ptolemy",
+      "wikidata": "Q34943",
+      "description": "Greco-Roman astronomer and geographer (c. 100–170)",
+      "url": "https://www.wikidata.org/wiki/Q34943",
+      "relation": "Al-Idrisi’s Geography inherited Ptolemy’s seven climes and coordinate framework, while replacing the closed Indian Ocean of the ancient Geography with a navigable sea open to the east."
+    }
+  ],
+  "historicalContext": {
+    "period": "Almoravid al-Andalus and Norman Sicily, c. 1100–1165",
+    "summary": "Al-Idrisi was born in Ceuta and educated in Córdoba during the Almoravid period, when Arabic geography, astronomy and travel writing flourished across the western Mediterranean. He entered the court of Roger II of Sicily at Palermo, a Norman kingdom whose Muslim, Greek, Latin and Jewish subjects made it an unusual crossroads of knowledge. Around 1138 Roger commissioned a geographical survey of the world, and al-Idrisi spent roughly fifteen years assembling oral reports, written itineraries and earlier maps into the Tabula Rogeriana and the Book of Roger.",
+    "relatedEvents": [
+      "Rise of the Almoravid dynasty in North Africa and al-Andalus",
+      "Norman conquest of Sicily and Roger II’s coronation as king in 1130",
+      "Palermo as a multilingual crossroads of Arabic, Greek, Latin and Jewish learning",
+      "European and Maghrebi trade and pilgrimage routes across the Mediterranean",
+      "Printing of the Arabic Nuzhat al-mushtaq in Rome in 1592 and its Latin translation in 1619"
+    ]
+  },
+  "sameAs": [
+    "https://www.wikidata.org/wiki/Q173441",
+    "https://en.wikipedia.org/wiki/Muhammad_al-Idrisi",
+    "https://commons.wikimedia.org/wiki/Category:Al-Idrisi",
+    "https://openlibrary.org/authors/OL149346A/al-Idrisi"
+  ],
+  "sitelinks": {
+    "dewiki": {
+      "title": "Al-Idrisi"
+    },
+    "enwiki": {
+      "title": "Muhammad al-Idrisi"
+    },
+    "eswiki": {
+      "title": "Al-Idrisi"
+    },
+    "frwiki": {
+      "title": "Al Idrissi"
+    }
+  }
+}

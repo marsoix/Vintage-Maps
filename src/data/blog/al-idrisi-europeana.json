@@ -1,0 +1,1145 @@
+{
+  "meta": {
+    "source": "Europeana Search API",
+    "entity": "167421-abu-abdullah-muhammad-al-idrisi-al-qurtubi-al-hasani-as-sabti",
+    "edmAgent": "http://data.europeana.eu/agent/167421",
+    "query": "edm_agent:\"http://data.europeana.eu/agent/167421\"",
+    "totalResults": 32,
+    "entityResults": 32,
+    "entityFetched": 32,
+    "fetched": 32,
+    "highlights": 18,
+    "generatedAt": "2026-12-23T21:24:16.668Z",
+    "note": "Cached at development time from the Al-Idrisi agent entity. All 32 records — the 1928 Charta Rogeriana, printed editions, translations and studies — were retained, and 18 are highlighted. The article and gallery render from this static file; visitors never query the Europeana API.",
+    "rightsNote": "Rights labels and source links are reproduced from Europeana metadata. Check each item page before reusing an image."
+  },
+  "stats": {
+    "byType": [
+      {
+        "name": "TEXT",
+        "count": 31
+      },
+      {
+        "name": "IMAGE",
+        "count": 1
+      }
+    ],
+    "byInstitution": [
+      {
+        "name": "Bavarian State Library",
+        "count": 14
+      },
+      {
+        "name": "Austrian National Library",
+        "count": 7
+      },
+      {
+        "name": "Bodleian Libraries, University of Oxford",
+        "count": 4
+      },
+      {
+        "name": "Complutense University of Madrid",
+        "count": 4
+      },
+      {
+        "name": "National Library of Spain",
+        "count": 2
+      },
+      {
+        "name": "Map Collection UK",
+        "count": 1
+      }
+    ],
+    "byCountry": [
+      {
+        "name": "Germany",
+        "count": 14
+      },
+      {
+        "name": "Austria",
+        "count": 7
+      },
+      {
+        "name": "Spain",
+        "count": 6
+      },
+      {
+        "name": "United Kingdom",
+        "count": 4
+      },
+      {
+        "name": "Czech Republic",
+        "count": 1
+      }
+    ],
+    "byRights": [
+      {
+        "name": "NoC-NC (no known copyright, non-commercial)",
+        "count": 19
+      },
+      {
+        "name": "In Copyright",
+        "count": 9
+      },
+      {
+        "name": "CC BY-NC-SA",
+        "count": 3
+      },
+      {
+        "name": "CC BY-NC",
+        "count": 1
+      }
+    ]
+  },
+  "groups": [
+    "The Tabula Rogeriana",
+    "Nuzhat al-mushtāq: the Book of Roger",
+    "Geographia nubiensis",
+    "Hispania and al-Andalus",
+    "Africa, Syria and the wider world"
+  ],
+  "highlights": [
+    {
+      "id": "/1493/item_DJDOSLDFTQM7QYU6Y7MBHYB4IHBHQ4UZ",
+      "title": "Weltkarte des Idrisi vom Jahr 1154 n. Ch. : Charta Rogeriana",
+      "description": "mehrfarb.",
+      "year": 1928,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Bavarian State Library · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdaten.digitale-sammlungen.de%2F%7Ede%2Fbsb00007098%2Fimages%2Fbsb00007098_00001.jpg&type=TEXT",
+      "fullImage": "https://daten.digitale-sammlungen.de/~de/bsb00007098/images/bsb00007098_00001.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00007098-6",
+      "europeanaUrl": "https://www.europeana.eu/item/1493/item_DJDOSLDFTQM7QYU6Y7MBHYB4IHBHQ4UZ",
+      "group": "The Tabula Rogeriana",
+      "kind": "Map",
+      "displayTitle": "Weltkarte des Idrisi, 1928",
+      "dateLabel": "1928",
+      "caption": "Konrad Miller’s 1928 facsimile and Latin transliteration of al-Idrisi’s 1154 world map, published as Charta Rogeriana. North is at the bottom, as in the original, and the Bavarian State Library digitized the whole sheet."
+    },
+    {
+      "id": "/2024014/1618441",
+      "title": "Charta rogeriana",
+      "description": "Barev. 85 x 193 cm na listu 93 x 200 cm Měřítko neuvedeno (015°49´13\" z.d.--127°26´29\" v.d./053°13´32\" s.š.--001°34´54\" j.š.)",
+      "year": 1928,
+      "type": "IMAGE",
+      "institution": "Map Collection UK",
+      "aggregator": "ESbírky",
+      "country": "Czech Republic",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "label": "CC BY-NC"
+      },
+      "credit": "Map Collection UK · CC BY-NC",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fwww.esbirky.cz%2Fimg.php%3Fid%3D12482754&type=IMAGE",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fwww.esbirky.cz%2Fimg.php%3Fid%3D12482754&type=IMAGE",
+      "sourceUrl": "https://www.esbirky.cz/detail/12482748",
+      "europeanaUrl": "https://www.europeana.eu/item/2024014/1618441",
+      "group": "The Tabula Rogeriana",
+      "kind": "Map",
+      "displayTitle": "Charta Rogeriana",
+      "dateLabel": "1928",
+      "caption": "A 1928 reproduction of the Charta Rogeriana held in a Czech map collection, catalogued as a colour map measuring 85 × 193 cm. It shows the world map in its original, south-up orientation, with the known world stretching across Asia, Europe and Africa."
+    },
+    {
+      "id": "/1493/item_F32Q5EKLX7KLEBGLJOQERHGKTG2ZBSYT",
+      "title": "Kitāb Nuzhat al-muštāq fī ḏikr al-amṯār wal-aqṭār wal-buldān wal-madā'in wal-āfāq",
+      "description": "",
+      "year": 1592,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "label": "CC BY-NC-SA"
+      },
+      "credit": "Bavarian State Library · CC BY-NC-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdaten.digitale-sammlungen.de%2F%7Ede%2F0009%2Fbsb00096819%2Fimages%2Fbsb00096819_00001.jpg&type=TEXT",
+      "fullImage": "https://daten.digitale-sammlungen.de/~de/0009/bsb00096819/images/bsb00096819_00001.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00096819-7",
+      "europeanaUrl": "https://www.europeana.eu/item/1493/item_F32Q5EKLX7KLEBGLJOQERHGKTG2ZBSYT",
+      "group": "Nuzhat al-mushtāq: the Book of Roger",
+      "kind": "Treatise",
+      "displayTitle": "Kitāb Nuzhat al-muštāq, 1592",
+      "dateLabel": "1592",
+      "caption": "The 1592 Rome edition of the Nuzhat al-muštāq, printed in Arabic type at the Typographia Medicea. It made al-Idrisi’s geography available to European scholars in the original Arabic more than four centuries after it was written."
+    },
+    {
+      "id": "/9200110/BibliographicResource_1000126603356",
+      "title": "Kitab nuzhat al-mustaq fi dikr al-amsar wal-aqtar wal-buldan wal-guzur wal-mada in wal-afaq",
+      "description": "",
+      "year": 1592,
+      "type": "TEXT",
+      "institution": "Complutense University of Madrid",
+      "aggregator": "The European Library",
+      "country": "Spain",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Complutense University of Madrid · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbabel.hathitrust.org%2Fcgi%2Fimgsrv%2Fimage%3Fid%3Ducm.5327232460&type=TEXT",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbabel.hathitrust.org%2Fcgi%2Fimgsrv%2Fimage%3Fid%3Ducm.5327232460&type=TEXT",
+      "sourceUrl": "https://books.google.com/books/ucm?vid=UCM5327232460&printsec=frontcover",
+      "europeanaUrl": "https://www.europeana.eu/item/9200110/BibliographicResource_1000126603356",
+      "group": "Nuzhat al-mushtāq: the Book of Roger",
+      "kind": "Treatise",
+      "displayTitle": "Kitāb Nuzhat al-muštāq, 1592",
+      "dateLabel": "1592",
+      "caption": "Another copy of the 1592 Arabic edition, digitized from the Complutense University of Madrid. The book’s seven climes and their regional subdivisions are the organizing frame of al-Idrisi’s geography."
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_86f67db8_8ee0_4669_be8f_98af2a04cc4e_cho",
+      "title": "Kitāb nuzhat al-muštāq fī ḏikr al-amṣār wa-'l-aqṭār wa-'l-buldān wa-'l-ǧuzur wa-'l-madāyin wa-'l-āfāq 1",
+      "description": "Ex. 1",
+      "year": 1592,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ155156309&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ155156309",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ155156309",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_86f67db8_8ee0_4669_be8f_98af2a04cc4e_cho",
+      "group": "Nuzhat al-mushtāq: the Book of Roger",
+      "kind": "Manuscript",
+      "displayTitle": "Kitāb Nuzhat al-muštāq, vol. 1",
+      "dateLabel": "1592",
+      "caption": "Volume one of a copy of the Nuzhat al-muštāq held by the Austrian National Library. Its catalogue dates the printing to 1592 and describes it as the first of two exemplars."
+    },
+    {
+      "id": "/368/item_YXBMGDTV27XSW2E4NIXCEZ34PCLKEJW2",
+      "title": "Nuzhat al-muštāq fi ʿḫtirāq al-āfāq : Géographie d'Édrisi, 1 (1836)",
+      "description": "3 Kt.",
+      "year": 1836,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218988_00007%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218988_00007/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218988-2",
+      "europeanaUrl": "https://www.europeana.eu/item/368/item_YXBMGDTV27XSW2E4NIXCEZ34PCLKEJW2",
+      "group": "Nuzhat al-mushtāq: the Book of Roger",
+      "kind": "Translation",
+      "displayTitle": "Géographie d’Édrisi, vol. 1 (1836)",
+      "dateLabel": "1836",
+      "caption": "The first volume of P. Amédée Jaubert’s French translation, published in Paris in 1836. Jaubert’s two-volume Géographie d’Édrisi remained the standard European rendering of the Book of Roger for more than a century."
+    },
+    {
+      "id": "/1488/item_JKVRZLAEHHE3RCFIBBTSDCNGI3EWYZ5U",
+      "title": "Nuzhat al-muštāq fi ʿḫtirāq al-āfāq : Géographie d'Édrisi, 2",
+      "description": "",
+      "year": 1840,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218989_00007%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218989_00007/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218989-2",
+      "europeanaUrl": "https://www.europeana.eu/item/1488/item_JKVRZLAEHHE3RCFIBBTSDCNGI3EWYZ5U",
+      "group": "Nuzhat al-mushtāq: the Book of Roger",
+      "kind": "Translation",
+      "displayTitle": "Géographie d’Édrisi, vol. 2 (1840)",
+      "dateLabel": "1840",
+      "caption": "The second volume of Jaubert’s translation, published in 1840, completing the journey through al-Idrisi’s seven climes. Like volume one it was printed in Paris by the Imprimerie Royale."
+    },
+    {
+      "id": "/368/item_TIUOCHK5Q26DSQW6RVRLLAQMVH6HD4GF",
+      "title": "Geographia nubiensis : id est accuratissima totius orbis in septem climata divisi descriptio",
+      "description": "",
+      "year": 1619,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218990_00005%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218990_00005/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218990-9",
+      "europeanaUrl": "https://www.europeana.eu/item/368/item_TIUOCHK5Q26DSQW6RVRLLAQMVH6HD4GF",
+      "group": "Geographia nubiensis",
+      "kind": "Treatise",
+      "displayTitle": "Geographia nubiensis, Paris 1619",
+      "dateLabel": "1619",
+      "caption": "Title page of the 1619 Paris edition of the Geographia nubiensis, the Latin translation by Gabriel Sionita and Joannes Hesronita. For two centuries European readers knew al-Idrisi chiefly under the mistaken nickname “the Nubian geographer.”"
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_84b74630_d83f_4a14_8729_2d7f11b1eab4_cho",
+      "title": "Geographia Nubiensis Idest Accuratissima Totius Orbis In Septem Climata Divisi Descriptio, Continens præsertim exactam universæ Asiæ, & Africæ, rerumq[ue] ... explicationem. Recens Ex Arabico in Latinum versa A Gabriele Sionita ... & Ioanne Hesronita",
+      "description": "",
+      "year": 1619,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ203783608&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ203783608",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ203783608",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_84b74630_d83f_4a14_8729_2d7f11b1eab4_cho",
+      "group": "Geographia nubiensis",
+      "kind": "Treatise",
+      "displayTitle": "Geographia Nubiensis, 1619",
+      "dateLabel": "1619",
+      "caption": "The Austrian National Library’s copy of the same 1619 Latin translation, printed by Hieronymus Blageart in Paris. Its long title promises an exact description of Asia and Africa drawn from Arabic sources."
+    },
+    {
+      "id": "/1493/item_4PFQVVGJRCWCMJZNZE33O3CJZMW2IXFN",
+      "title": "Edrisii Hispaniae pars ..., 1 (1802)",
+      "description": "",
+      "year": 1802,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218991_00005%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218991_00005/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218991-4",
+      "europeanaUrl": "https://www.europeana.eu/item/1493/item_4PFQVVGJRCWCMJZNZE33O3CJZMW2IXFN",
+      "group": "Hispania and al-Andalus",
+      "kind": "Treatise",
+      "displayTitle": "Edrisii Hispaniae pars I (1802)",
+      "dateLabel": "1802",
+      "caption": "The first part of a three-volume edition of al-Idrisi’s description of Spain, printed in Latin and digitized by the Bavarian State Library. It collects the sections of the Book of Roger devoted to the Iberian Peninsula."
+    },
+    {
+      "id": "/1493/item_4POVCBJYVS4Y6HL2NRZ3QX5QC6HXBU5O",
+      "title": "Edrisii Hispaniae pars ..., 2 (1803)",
+      "description": "",
+      "year": 1803,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218992_00001%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218992_00001/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218992-0",
+      "europeanaUrl": "https://www.europeana.eu/item/1493/item_4POVCBJYVS4Y6HL2NRZ3QX5QC6HXBU5O",
+      "group": "Hispania and al-Andalus",
+      "kind": "Treatise",
+      "displayTitle": "Edrisii Hispaniae pars II (1803)",
+      "dateLabel": "1803",
+      "caption": "Part two of the same Spanish volume, issued in 1803. These extracts gave European readers a detailed picture of al-Andalus’s towns, rivers and roads in the twelfth century."
+    },
+    {
+      "id": "/368/item_SJVIVPIICTMMRIJHHJVCWPSVUT6G2ZXE",
+      "title": "Edrisii Hispaniae pars ..., 3",
+      "description": "",
+      "year": 1818,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218993_00001%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218993_00001/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218993-6",
+      "europeanaUrl": "https://www.europeana.eu/item/368/item_SJVIVPIICTMMRIJHHJVCWPSVUT6G2ZXE",
+      "group": "Hispania and al-Andalus",
+      "kind": "Treatise",
+      "displayTitle": "Edrisii Hispaniae pars III (1818)",
+      "dateLabel": "1818",
+      "caption": "The third part, published in 1818, completes the Hispania extracts. The series appeared across two decades, a sign of the steady scholarly interest in al-Idrisi’s account of the peninsula."
+    },
+    {
+      "id": "/2022717/bnesearch_detalle_bdh0000000857",
+      "title": "Nuzhat al-mustaq. Español-Árabe",
+      "description": "Comienzo de título transliterado de árabe",
+      "year": 1799,
+      "type": "TEXT",
+      "institution": "National Library of Spain",
+      "aggregator": "Hispana",
+      "country": "Spain",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "label": "CC BY-NC-SA"
+      },
+      "credit": "National Library of Spain · CC BY-NC-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000000857%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000000857%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "sourceUrl": "https://bdh-rd.bne.es/viewer.vm?id=0000000857&page=1",
+      "europeanaUrl": "https://www.europeana.eu/item/2022717/bnesearch_detalle_bdh0000000857",
+      "group": "Hispania and al-Andalus",
+      "kind": "Translation",
+      "displayTitle": "Dikr al-Andalus (1799)",
+      "dateLabel": "1799",
+      "caption": "Dikr al-Andalus, the Spanish translation of al-Idrisi’s description of Spain by José Antonio Conde, published in Madrid in 1799. Its title names the author “Xerif Aledris, conocido por el Nubiense.”"
+    },
+    {
+      "id": "/2022717/bnesearch_detalle_bdh0000203191",
+      "title": "La geografía de España del Edrisí",
+      "description": "",
+      "year": 1881,
+      "type": "TEXT",
+      "institution": "National Library of Spain",
+      "aggregator": "Hispana",
+      "country": "Spain",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "label": "CC BY-NC-SA"
+      },
+      "credit": "National Library of Spain · CC BY-NC-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000203191%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000203191%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "sourceUrl": "https://bdh-rd.bne.es/viewer.vm?id=0000203191&page=1",
+      "europeanaUrl": "https://www.europeana.eu/item/2022717/bnesearch_detalle_bdh0000203191",
+      "group": "Hispania and al-Andalus",
+      "kind": "Translation",
+      "displayTitle": "La geografía de España del Edrisí (1881)",
+      "dateLabel": "1881",
+      "caption": "A later Spanish edition of the Geography of Spain, published in 1881 and digitized by the National Library of Spain. By then al-Idrisi’s account of al-Andalus had become a foundational source for Spanish medieval history."
+    },
+    {
+      "id": "/9200143/BibliographicResource_2000069507747",
+      "title": "Africa",
+      "description": "First published in 1791 under title: Commentatio de geographica Africa Edrisiana.",
+      "year": 1796,
+      "type": "TEXT",
+      "institution": "Bodleian Libraries, University of Oxford",
+      "aggregator": "The European Library",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Bodleian Libraries, University of Oxford · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fpurl.ox.ac.uk%2Fuuid%2F49e83550b2c04c5b915ccd8cf68eec58&type=TEXT",
+      "fullImage": "https://purl.ox.ac.uk/uuid/49e83550b2c04c5b915ccd8cf68eec58",
+      "sourceUrl": "https://solo.bodleian.ox.ac.uk/primo_library/libweb/action/display.do?tabs=detailsTab&ct=display&fn=search&doc=oxfaleph015201155&indx=1&recIds=oxfaleph015201155",
+      "europeanaUrl": "https://www.europeana.eu/item/9200143/BibliographicResource_2000069507747",
+      "group": "Africa, Syria and the wider world",
+      "kind": "Treatise",
+      "displayTitle": "Edrisii Africa, 1796",
+      "dateLabel": "1796",
+      "caption": "Edrisii Africa, the Latin edition of al-Idrisi’s African chapters prepared by Johann Melchior Hartmann and printed in Göttingen in 1796. It was one of the first attempts to present the Book of Roger’s African geography to a scholarly public."
+    },
+    {
+      "id": "/1493/item_5L5BFLBH5FZQA3OVA3CNBGYOVFY6WJTF",
+      "title": "Analecta Arabica, 3. Syria descripta a Scherifo el-Edrisio et Khalil Ben-Schahin Dhareri",
+      "description": "",
+      "year": 1828,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10219285_00005%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10219285_00005/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10219285-6",
+      "europeanaUrl": "https://www.europeana.eu/item/1493/item_5L5BFLBH5FZQA3OVA3CNBGYOVFY6WJTF",
+      "group": "Africa, Syria and the wider world",
+      "kind": "Treatise",
+      "displayTitle": "Syria descripta, 1828",
+      "dateLabel": "1828",
+      "caption": "Syria descripta a Scherifo El-Edrisio, edited by Ernst Friedrich Karl Rosenmüller in 1828. It pairs al-Idrisi’s description of Syria with a geographical lexicon by the fifteenth-century scholar Khalil al-Zahiri."
+    },
+    {
+      "id": "/9200143/BibliographicResource_2000069288342",
+      "title": "Description de l'Afrique et de l'Espagne",
+      "description": "par Edrîsî ; texte arabe publié pour la première fois d'après les man. de Paris et d'Oxford avec une traduction, des notes et un glossaire par R. Dozy et M.J. de Goeje",
+      "year": 1866,
+      "type": "TEXT",
+      "institution": "Bodleian Libraries, University of Oxford",
+      "aggregator": "The European Library",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Bodleian Libraries, University of Oxford · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fpurl.ox.ac.uk%2Fuuid%2Fe09e479e84304be1967eb23b7c04c935&type=TEXT",
+      "fullImage": "https://purl.ox.ac.uk/uuid/e09e479e84304be1967eb23b7c04c935",
+      "sourceUrl": "https://solo.bodleian.ox.ac.uk/primo_library/libweb/action/display.do?tabs=detailsTab&ct=display&fn=search&doc=oxfaleph010158543&indx=1&recIds=oxfaleph010158543",
+      "europeanaUrl": "https://www.europeana.eu/item/9200143/BibliographicResource_2000069288342",
+      "group": "Africa, Syria and the wider world",
+      "kind": "Treatise",
+      "displayTitle": "Description de l’Afrique et de l’Espagne (1866)",
+      "dateLabel": "1866",
+      "caption": "The 1866 edition of al-Idrisi’s descriptions of Africa and Spain by Reinhart Dozy and Michael Jan de Goeje, published by Brill in Leiden. It remains a benchmark for the critical study of the Book of Roger."
+    },
+    {
+      "id": "/368/item_VVYT7J3IREPVBT6Y2QZOU2IGWVOGSFON",
+      "title": "De geographia universali : Hortulus cultissimus, mire orbis regiones, provincias, insulas, urbes earumque dimensiones & orizonta describens",
+      "description": "",
+      "year": 1592,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb11223705_00310%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb11223705_00310/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb11223705-1",
+      "europeanaUrl": "https://www.europeana.eu/item/368/item_VVYT7J3IREPVBT6Y2QZOU2IGWVOGSFON",
+      "group": "Africa, Syria and the wider world",
+      "kind": "Treatise",
+      "displayTitle": "De geographia universali, 1592",
+      "dateLabel": "1592",
+      "caption": "A 1592 collection of geographical texts that includes al-Idrisi’s Kitāb Nuzhat al-muštāq under the Latin title De geographia universali. Bound with other works, it shows how the Book of Roger circulated alongside classical and Renaissance cosmographies."
+    }
+  ],
+  "all": [
+    {
+      "id": "/1493/item_DJDOSLDFTQM7QYU6Y7MBHYB4IHBHQ4UZ",
+      "title": "Weltkarte des Idrisi vom Jahr 1154 n. Ch. : Charta Rogeriana",
+      "description": "mehrfarb.",
+      "year": 1928,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Bavarian State Library · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdaten.digitale-sammlungen.de%2F%7Ede%2Fbsb00007098%2Fimages%2Fbsb00007098_00001.jpg&type=TEXT",
+      "fullImage": "https://daten.digitale-sammlungen.de/~de/bsb00007098/images/bsb00007098_00001.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00007098-6",
+      "europeanaUrl": "https://www.europeana.eu/item/1493/item_DJDOSLDFTQM7QYU6Y7MBHYB4IHBHQ4UZ"
+    },
+    {
+      "id": "/2024014/1618441",
+      "title": "Charta rogeriana",
+      "description": "Barev. 85 x 193 cm na listu 93 x 200 cm Měřítko neuvedeno (015°49´13\" z.d.--127°26´29\" v.d./053°13´32\" s.š.--001°34´54\" j.š.)",
+      "year": 1928,
+      "type": "IMAGE",
+      "institution": "Map Collection UK",
+      "aggregator": "ESbírky",
+      "country": "Czech Republic",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "label": "CC BY-NC"
+      },
+      "credit": "Map Collection UK · CC BY-NC",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fwww.esbirky.cz%2Fimg.php%3Fid%3D12482754&type=IMAGE",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fwww.esbirky.cz%2Fimg.php%3Fid%3D12482754&type=IMAGE",
+      "sourceUrl": "https://www.esbirky.cz/detail/12482748",
+      "europeanaUrl": "https://www.europeana.eu/item/2024014/1618441"
+    },
+    {
+      "id": "/1493/item_F32Q5EKLX7KLEBGLJOQERHGKTG2ZBSYT",
+      "title": "Kitāb Nuzhat al-muštāq fī ḏikr al-amṯār wal-aqṭār wal-buldān wal-madā'in wal-āfāq",
+      "description": "",
+      "year": 1592,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "label": "CC BY-NC-SA"
+      },
+      "credit": "Bavarian State Library · CC BY-NC-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdaten.digitale-sammlungen.de%2F%7Ede%2F0009%2Fbsb00096819%2Fimages%2Fbsb00096819_00001.jpg&type=TEXT",
+      "fullImage": "https://daten.digitale-sammlungen.de/~de/0009/bsb00096819/images/bsb00096819_00001.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00096819-7",
+      "europeanaUrl": "https://www.europeana.eu/item/1493/item_F32Q5EKLX7KLEBGLJOQERHGKTG2ZBSYT"
+    },
+    {
+      "id": "/9200110/BibliographicResource_1000126603356",
+      "title": "Kitab nuzhat al-mustaq fi dikr al-amsar wal-aqtar wal-buldan wal-guzur wal-mada in wal-afaq",
+      "description": "",
+      "year": 1592,
+      "type": "TEXT",
+      "institution": "Complutense University of Madrid",
+      "aggregator": "The European Library",
+      "country": "Spain",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Complutense University of Madrid · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbabel.hathitrust.org%2Fcgi%2Fimgsrv%2Fimage%3Fid%3Ducm.5327232460&type=TEXT",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbabel.hathitrust.org%2Fcgi%2Fimgsrv%2Fimage%3Fid%3Ducm.5327232460&type=TEXT",
+      "sourceUrl": "https://books.google.com/books/ucm?vid=UCM5327232460&printsec=frontcover",
+      "europeanaUrl": "https://www.europeana.eu/item/9200110/BibliographicResource_1000126603356"
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_86f67db8_8ee0_4669_be8f_98af2a04cc4e_cho",
+      "title": "Kitāb nuzhat al-muštāq fī ḏikr al-amṣār wa-'l-aqṭār wa-'l-buldān wa-'l-ǧuzur wa-'l-madāyin wa-'l-āfāq 1",
+      "description": "Ex. 1",
+      "year": 1592,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ155156309&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ155156309",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ155156309",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_86f67db8_8ee0_4669_be8f_98af2a04cc4e_cho"
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_d06928f4_cc4a_4f7d_94ec_f4df82801028_cho",
+      "title": "Kitāb nuzhat al-muštāq fī ḏikr al-amṣār wa-'l-aqṭār wa-'l-buldān wa-'l-ǧuzur wa-'l-madāyin wa-'l-āfāq 2",
+      "description": "Ex. 2",
+      "year": 1592,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ178412209&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ178412209",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ178412209",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_d06928f4_cc4a_4f7d_94ec_f4df82801028_cho"
+    },
+    {
+      "id": "/368/item_YXBMGDTV27XSW2E4NIXCEZ34PCLKEJW2",
+      "title": "Nuzhat al-muštāq fi ʿḫtirāq al-āfāq : Géographie d'Édrisi, 1 (1836)",
+      "description": "3 Kt.",
+      "year": 1836,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218988_00007%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218988_00007/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218988-2",
+      "europeanaUrl": "https://www.europeana.eu/item/368/item_YXBMGDTV27XSW2E4NIXCEZ34PCLKEJW2"
+    },
+    {
+      "id": "/1488/item_JKVRZLAEHHE3RCFIBBTSDCNGI3EWYZ5U",
+      "title": "Nuzhat al-muštāq fi ʿḫtirāq al-āfāq : Géographie d'Édrisi, 2",
+      "description": "",
+      "year": 1840,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218989_00007%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218989_00007/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218989-2",
+      "europeanaUrl": "https://www.europeana.eu/item/1488/item_JKVRZLAEHHE3RCFIBBTSDCNGI3EWYZ5U"
+    },
+    {
+      "id": "/1493/item_3ZJKN4DV6M2ZIHNR35BCFIIWPRAIZTH3",
+      "title": "Géographie d'Édrisi, 2",
+      "description": "",
+      "year": 1840,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10366517_00011%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10366517_00011/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10366517-1",
+      "europeanaUrl": "https://www.europeana.eu/item/1493/item_3ZJKN4DV6M2ZIHNR35BCFIIWPRAIZTH3"
+    },
+    {
+      "id": "/368/item_VVYT7J3IREPVBT6Y2QZOU2IGWVOGSFON",
+      "title": "De geographia universali : Hortulus cultissimus, mire orbis regiones, provincias, insulas, urbes earumque dimensiones & orizonta describens",
+      "description": "",
+      "year": 1592,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb11223705_00310%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb11223705_00310/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb11223705-1",
+      "europeanaUrl": "https://www.europeana.eu/item/368/item_VVYT7J3IREPVBT6Y2QZOU2IGWVOGSFON"
+    },
+    {
+      "id": "/368/item_TIUOCHK5Q26DSQW6RVRLLAQMVH6HD4GF",
+      "title": "Geographia nubiensis : id est accuratissima totius orbis in septem climata divisi descriptio",
+      "description": "",
+      "year": 1619,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218990_00005%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218990_00005/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218990-9",
+      "europeanaUrl": "https://www.europeana.eu/item/368/item_TIUOCHK5Q26DSQW6RVRLLAQMVH6HD4GF"
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_84b74630_d83f_4a14_8729_2d7f11b1eab4_cho",
+      "title": "Geographia Nubiensis Idest Accuratissima Totius Orbis In Septem Climata Divisi Descriptio, Continens præsertim exactam universæ Asiæ, & Africæ, rerumq[ue] ... explicationem. Recens Ex Arabico in Latinum versa A Gabriele Sionita ... & Ioanne Hesronita",
+      "description": "",
+      "year": 1619,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ203783608&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ203783608",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ203783608",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_84b74630_d83f_4a14_8729_2d7f11b1eab4_cho"
+    },
+    {
+      "id": "/1493/item_4PFQVVGJRCWCMJZNZE33O3CJZMW2IXFN",
+      "title": "Edrisii Hispaniae pars ..., 1 (1802)",
+      "description": "",
+      "year": 1802,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218991_00005%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218991_00005/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218991-4",
+      "europeanaUrl": "https://www.europeana.eu/item/1493/item_4PFQVVGJRCWCMJZNZE33O3CJZMW2IXFN"
+    },
+    {
+      "id": "/1493/item_4POVCBJYVS4Y6HL2NRZ3QX5QC6HXBU5O",
+      "title": "Edrisii Hispaniae pars ..., 2 (1803)",
+      "description": "",
+      "year": 1803,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218992_00001%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218992_00001/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218992-0",
+      "europeanaUrl": "https://www.europeana.eu/item/1493/item_4POVCBJYVS4Y6HL2NRZ3QX5QC6HXBU5O"
+    },
+    {
+      "id": "/368/item_SJVIVPIICTMMRIJHHJVCWPSVUT6G2ZXE",
+      "title": "Edrisii Hispaniae pars ..., 3",
+      "description": "",
+      "year": 1818,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218993_00001%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218993_00001/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218993-6",
+      "europeanaUrl": "https://www.europeana.eu/item/368/item_SJVIVPIICTMMRIJHHJVCWPSVUT6G2ZXE"
+    },
+    {
+      "id": "/1488/item_G7VM4K36HLREJG35GEMC2LHESOBKYQHB",
+      "title": "Descripción de España de Xerif Aledris ...",
+      "description": "",
+      "year": 1799,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10249385_00007%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10249385_00007/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10249385-6",
+      "europeanaUrl": "https://www.europeana.eu/item/1488/item_G7VM4K36HLREJG35GEMC2LHESOBKYQHB"
+    },
+    {
+      "id": "/2022717/bnesearch_detalle_bdh0000000857",
+      "title": "Nuzhat al-mustaq. Español-Árabe",
+      "description": "Comienzo de título transliterado de árabe",
+      "year": 1799,
+      "type": "TEXT",
+      "institution": "National Library of Spain",
+      "aggregator": "Hispana",
+      "country": "Spain",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "label": "CC BY-NC-SA"
+      },
+      "credit": "National Library of Spain · CC BY-NC-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000000857%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000000857%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "sourceUrl": "https://bdh-rd.bne.es/viewer.vm?id=0000000857&page=1",
+      "europeanaUrl": "https://www.europeana.eu/item/2022717/bnesearch_detalle_bdh0000000857"
+    },
+    {
+      "id": "/2022717/bnesearch_detalle_bdh0000203191",
+      "title": "La geografía de España del Edrisí",
+      "description": "",
+      "year": 1881,
+      "type": "TEXT",
+      "institution": "National Library of Spain",
+      "aggregator": "Hispana",
+      "country": "Spain",
+      "rights": {
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "label": "CC BY-NC-SA"
+      },
+      "credit": "National Library of Spain · CC BY-NC-SA",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000203191%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbdh-rd.bne.es%2Fpdf.raw%3Fquery%3Did%3A0000203191%26page%3D1%26jpeg%3Dtrue&type=TEXT",
+      "sourceUrl": "https://bdh-rd.bne.es/viewer.vm?id=0000203191&page=1",
+      "europeanaUrl": "https://www.europeana.eu/item/2022717/bnesearch_detalle_bdh0000203191"
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_c5d6f02d_1f81_46c7_9c38_179307eda0e2_cho",
+      "title": "La geografia de Espana del Edrisi",
+      "description": "",
+      "year": 1881,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ304782208&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ304782208",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ304782208",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_c5d6f02d_1f81_46c7_9c38_179307eda0e2_cho"
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_83a5c747_24b2_43ac_8823_6da36dd0c5ec_cho",
+      "title": "Dikr al-'Andalus. Descripcion de Espana de Xerif Aledris, conocido por el Nubiense, con traduccion y notas de Don Josef Antonio Conde",
+      "description": "",
+      "year": 1799,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ178498001&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ178498001",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ178498001",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_83a5c747_24b2_43ac_8823_6da36dd0c5ec_cho"
+    },
+    {
+      "id": "/9200110/BibliographicResource_1000126620035",
+      "title": "Description of Spain",
+      "description": "de Xerif Aledris, conocido por el Nubiense ; con traducción y notas de Josef Antonio Conde.",
+      "year": 1799,
+      "type": "TEXT",
+      "institution": "Complutense University of Madrid",
+      "aggregator": "The European Library",
+      "country": "Spain",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Complutense University of Madrid · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbabel.hathitrust.org%2Fcgi%2Fimgsrv%2Fimage%3Fid%3Ducm.5309456697&type=TEXT",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbabel.hathitrust.org%2Fcgi%2Fimgsrv%2Fimage%3Fid%3Ducm.5309456697&type=TEXT",
+      "sourceUrl": "https://books.google.com/books/ucm?vid=UCM5309456697&printsec=frontcover",
+      "europeanaUrl": "https://www.europeana.eu/item/9200110/BibliographicResource_1000126620035"
+    },
+    {
+      "id": "/9200110/BibliographicResource_1000126620034",
+      "title": "Description of Spain",
+      "description": "de Xerif Aledris, conocido por el Nubiense ; con traducción y notas de Josef Antonio Conde.",
+      "year": 1799,
+      "type": "TEXT",
+      "institution": "Complutense University of Madrid",
+      "aggregator": "The European Library",
+      "country": "Spain",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Complutense University of Madrid · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbabel.hathitrust.org%2Fcgi%2Fimgsrv%2Fimage%3Fid%3Ducm.5309456688&type=TEXT",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbabel.hathitrust.org%2Fcgi%2Fimgsrv%2Fimage%3Fid%3Ducm.5309456688&type=TEXT",
+      "sourceUrl": "https://books.google.com/books/ucm?vid=UCM5309456688&printsec=frontcover",
+      "europeanaUrl": "https://www.europeana.eu/item/9200110/BibliographicResource_1000126620034"
+    },
+    {
+      "id": "/9200110/BibliographicResource_1000126599978",
+      "title": "Description of Spain",
+      "description": "de Xerif Aledris, conocido por el Nubiense ; con traducción y notas de Josef Antonio Conde.",
+      "year": 1799,
+      "type": "TEXT",
+      "institution": "Complutense University of Madrid",
+      "aggregator": "The European Library",
+      "country": "Spain",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Complutense University of Madrid · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbabel.hathitrust.org%2Fcgi%2Fimgsrv%2Fimage%3Fid%3Ducm.5309457182&type=TEXT",
+      "fullImage": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fbabel.hathitrust.org%2Fcgi%2Fimgsrv%2Fimage%3Fid%3Ducm.5309457182&type=TEXT",
+      "sourceUrl": "https://books.google.com/books/ucm?vid=UCM5309457182&printsec=frontcover",
+      "europeanaUrl": "https://www.europeana.eu/item/9200110/BibliographicResource_1000126599978"
+    },
+    {
+      "id": "/9200143/BibliographicResource_2000069300851",
+      "title": "Descripcion de España de Xerif Aledris",
+      "description": "conocido por el nubiense, con traducción y notas de Josef Antonio Conde.",
+      "year": 1799,
+      "type": "TEXT",
+      "institution": "Bodleian Libraries, University of Oxford",
+      "aggregator": "The European Library",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Bodleian Libraries, University of Oxford · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fpurl.ox.ac.uk%2Fuuid%2F8bf28297114a4ff787d4c0b0d20ec602&type=TEXT",
+      "fullImage": "https://purl.ox.ac.uk/uuid/8bf28297114a4ff787d4c0b0d20ec602",
+      "sourceUrl": "https://solo.bodleian.ox.ac.uk/primo_library/libweb/action/display.do?tabs=detailsTab&ct=display&fn=search&doc=oxfaleph012282868&indx=1&recIds=oxfaleph012282868",
+      "europeanaUrl": "https://www.europeana.eu/item/9200143/BibliographicResource_2000069300851"
+    },
+    {
+      "id": "/9200143/BibliographicResource_2000069507747",
+      "title": "Africa",
+      "description": "First published in 1791 under title: Commentatio de geographica Africa Edrisiana.",
+      "year": 1796,
+      "type": "TEXT",
+      "institution": "Bodleian Libraries, University of Oxford",
+      "aggregator": "The European Library",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Bodleian Libraries, University of Oxford · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fpurl.ox.ac.uk%2Fuuid%2F49e83550b2c04c5b915ccd8cf68eec58&type=TEXT",
+      "fullImage": "https://purl.ox.ac.uk/uuid/49e83550b2c04c5b915ccd8cf68eec58",
+      "sourceUrl": "https://solo.bodleian.ox.ac.uk/primo_library/libweb/action/display.do?tabs=detailsTab&ct=display&fn=search&doc=oxfaleph015201155&indx=1&recIds=oxfaleph015201155",
+      "europeanaUrl": "https://www.europeana.eu/item/9200143/BibliographicResource_2000069507747"
+    },
+    {
+      "id": "/1488/item_KC326NG564OYLUTCPVJYKYG4OAON46LC",
+      "title": "Africa",
+      "description": "Die Rückseite des Titelblatts und die Rückseite des ersten Widmungsblatts sind unbedruckt",
+      "year": null,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10249387_00015%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10249387_00015/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10249387-7",
+      "europeanaUrl": "https://www.europeana.eu/item/1488/item_KC326NG564OYLUTCPVJYKYG4OAON46LC"
+    },
+    {
+      "id": "/1493/item_5L5BFLBH5FZQA3OVA3CNBGYOVFY6WJTF",
+      "title": "Analecta Arabica, 3. Syria descripta a Scherifo el-Edrisio et Khalil Ben-Schahin Dhareri",
+      "description": "",
+      "year": 1828,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10219285_00005%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10219285_00005/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10219285-6",
+      "europeanaUrl": "https://www.europeana.eu/item/1493/item_5L5BFLBH5FZQA3OVA3CNBGYOVFY6WJTF"
+    },
+    {
+      "id": "/9200143/BibliographicResource_2000069507448",
+      "title": "Dhikr al-Shām",
+      "description": "With: Institutiones juris Mohammedani circa bellum contra eos qui ab Islamo sunt alieni ... / arabice editit, latine vertit, glossarum adiecit Ern. Frid. Car. Rosenmüller. Lipsiae : sumtibus Io. Ambros. Barthii, 1825. Zohairi carmen al-Moallakah appellatum ... / arabice editit, latine vertit, notis illustrauit, glossarium adiecit Ern. Frid. Car. Rosenmüller. Lipsiae : sumtibus Io. Ambros. Barthii, 1826.",
+      "year": 1828,
+      "type": "TEXT",
+      "institution": "Bodleian Libraries, University of Oxford",
+      "aggregator": "The European Library",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Bodleian Libraries, University of Oxford · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fpurl.ox.ac.uk%2Fuuid%2F5ab046fbe4dd4971b32e043777930641&type=TEXT",
+      "fullImage": "https://purl.ox.ac.uk/uuid/5ab046fbe4dd4971b32e043777930641",
+      "sourceUrl": "https://solo.bodleian.ox.ac.uk/primo_library/libweb/action/display.do?tabs=detailsTab&ct=display&fn=search&doc=oxfaleph015198578&indx=1&recIds=oxfaleph015198578",
+      "europeanaUrl": "https://www.europeana.eu/item/9200143/BibliographicResource_2000069507448"
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_e673bfbd_785d_4a7e_879d_0c2cbf1c10df_cho",
+      "title": "Analecta Arabica Edidit, Latine Vertit Et Illustravit Ern. Frid. Car. Rosenmüller. 3. Syria Descripta A Scherifo El-Edrisio Et Khalil Ben-Schahin Dhaheri. E Codicibvs Bodleianis Arabice Edidit, Latine Vertit Et Notis Illvstravit Ern. Frid. Car. Rosenmüller",
+      "description": "Analecta Arabica 3",
+      "year": 1828,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ176655504&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ176655504",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ176655504",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_e673bfbd_785d_4a7e_879d_0c2cbf1c10df_cho"
+    },
+    {
+      "id": "/9200143/BibliographicResource_2000069288342",
+      "title": "Description de l'Afrique et de l'Espagne",
+      "description": "par Edrîsî ; texte arabe publié pour la première fois d'après les man. de Paris et d'Oxford avec une traduction, des notes et un glossaire par R. Dozy et M.J. de Goeje",
+      "year": 1866,
+      "type": "TEXT",
+      "institution": "Bodleian Libraries, University of Oxford",
+      "aggregator": "The European Library",
+      "country": "United Kingdom",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/InC/1.0/",
+        "label": "In Copyright"
+      },
+      "credit": "Bodleian Libraries, University of Oxford · In Copyright",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fpurl.ox.ac.uk%2Fuuid%2Fe09e479e84304be1967eb23b7c04c935&type=TEXT",
+      "fullImage": "https://purl.ox.ac.uk/uuid/e09e479e84304be1967eb23b7c04c935",
+      "sourceUrl": "https://solo.bodleian.ox.ac.uk/primo_library/libweb/action/display.do?tabs=detailsTab&ct=display&fn=search&doc=oxfaleph010158543&indx=1&recIds=oxfaleph010158543",
+      "europeanaUrl": "https://www.europeana.eu/item/9200143/BibliographicResource_2000069288342"
+    },
+    {
+      "id": "/1493/item_CWPZLLDKRJQI3HGYKAWKUZWECR4BL2OM",
+      "title": "Commentatio de geographia Africae Edrisiana",
+      "description": "Universität Göttingen, Dissertation, 1791",
+      "year": 1791,
+      "type": "TEXT",
+      "institution": "Bavarian State Library",
+      "aggregator": "German Digital Library",
+      "country": "Germany",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Bavarian State Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fimage%2Fv2%2Fbsb10218994_00005%2Ffull%2Ffull%2F0%2Fdefault.jpg&type=TEXT",
+      "fullImage": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10218994_00005/full/full/0/default.jpg",
+      "sourceUrl": "https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb10218994-1",
+      "europeanaUrl": "https://www.europeana.eu/item/1493/item_CWPZLLDKRJQI3HGYKAWKUZWECR4BL2OM"
+    },
+    {
+      "id": "/1321/https___id_kulturpool_at_51b13c5a_bdd2_48c5_91bc_b35e404e4e3d_cho",
+      "title": "Opuscoli Di Autori Siciliani. 8. Notizie Storiche Intorno Agli Antichi Uffizj Del Regno Di Sicilia [u.a.",
+      "description": "Opuscoli Di Autori Siciliani 8",
+      "year": 1764,
+      "type": "TEXT",
+      "institution": "Austrian National Library",
+      "aggregator": "Kulturpool",
+      "country": "Austria",
+      "rights": {
+        "url": "https://rightsstatements.org/vocab/NoC-NC/1.0/",
+        "label": "NoC-NC (no known copyright, non-commercial)"
+      },
+      "credit": "Austrian National Library · NoC-NC (no known copyright, non-commercial)",
+      "preview": "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fdigital.onb.ac.at%2Frep%2Faccess%2Fthumbnail%2FABO_%252BZ182422904&type=TEXT",
+      "fullImage": "https://digital.onb.ac.at/rep/access/thumbnail/ABO_%2BZ182422904",
+      "sourceUrl": "https://data.onb.ac.at/ABO/%2BZ182422904",
+      "europeanaUrl": "https://www.europeana.eu/item/1321/https___id_kulturpool_at_51b13c5a_bdd2_48c5_91bc_b35e404e4e3d_cho"
+    }
+  ]
+}

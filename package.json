@@ -12,7 +12,8 @@
     "fetch:blog": "node scripts/fetch-mercator.mjs",
     "fetch:blog:smith": "node scripts/fetch-william-smith.mjs",
     "fetch:blog:ptolemy": "node scripts/fetch-claudius-ptolemy.mjs",
-    "fetch:blog:all": "npm run fetch:blog && npm run fetch:blog:smith && npm run fetch:blog:ptolemy"
+    "fetch:blog:idrisi": "node scripts/fetch-al-idrisi.mjs",
+    "fetch:blog:all": "npm run fetch:blog && npm run fetch:blog:smith && npm run fetch:blog:ptolemy && npm run fetch:blog:idrisi"
   },
   "dependencies": {
     "@astrojs/react": "^4.0.0",

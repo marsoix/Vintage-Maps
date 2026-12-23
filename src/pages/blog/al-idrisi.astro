@@ -1,0 +1,1269 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MapTile from '../../components/MapTile.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ArticleToc from '../../components/blog/ArticleToc.astro';
+import EuropeanaGallery from '../../components/blog/EuropeanaGallery.astro';
+import { SITE } from '../../config/site';
+import { getMapById } from '../../lib/maps';
+import { getCollectionBySlug } from '../../lib/collections';
+import { breadcrumbJsonLd } from '../../lib/seo';
+import {
+  alIdrisiAssets,
+  alIdrisiBibliography,
+  alIdrisiEuropeana,
+  alIdrisiFaq,
+  alIdrisiPost as post,
+  alIdrisiSources,
+  alIdrisiTimeline,
+  alIdrisiToc,
+} from '../../lib/blog-al-idrisi';
+import { alIdrisiArticleJsonLd, alIdrisiPersonJsonLd, faqJsonLd } from '../../lib/blog-seo';
+import { amazonSearchUrl } from '../../lib/amazon';
+
+const canonical = new URL(`/blog/${post.slug}/`, SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: 'Al-Idrisi', href: `/blog/${post.slug}/` },
+];
+const jsonLd = [
+  alIdrisiArticleJsonLd(canonical),
+  alIdrisiPersonJsonLd(canonical),
+  faqJsonLd(alIdrisiFaq, canonical),
+  breadcrumbJsonLd(crumbs),
+];
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+const publishedLabel = formatDate(post.datePublished);
+const modifiedLabel = formatDate(post.dateModified);
+
+const hero = alIdrisiAssets.hero;
+const portrait = alIdrisiAssets.portrait;
+
+const highlights = alIdrisiEuropeana.highlights;
+const findHighlight = (prefix: string) => highlights.find((item) => item.displayTitle.startsWith(prefix));
+const nuzhatPrint = findHighlight('Kitāb Nuzhat al-muštāq, 1592');
+const nubiensis = findHighlight('Geographia nubiensis, Paris 1619');
+
+const featuredMaps = post.featuredMapIds
+  .map((id) => getMapById(id))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+const collectionPitches: Record<string, string> = {
+  'world-maps': 'Five centuries of world maps and planispheres, from Ptolemaic reconstructions to charts drawn on Mercator’s projection.',
+  'ancient-geography': 'Reconstructions of the ancient and medieval world, from classical geography to nineteenth-century school atlases.',
+  atlases: 'Bound atlases and atlas plates, including the compendia that preserved and revised older geographies.',
+  'nautical-charts': 'Sea charts and ocean charts — the working maps of pilots, hydrographers and shipping lines.',
+  '16th-century': 'Maps from the century when printed atlases and newly engraved world maps transformed European geography.',
+};
+const relatedCollections = post.relatedCollectionSlugs
+  .map((slug) => ({ slug, collection: getCollectionBySlug(slug), pitch: collectionPitches[slug] ?? '' }))
+  .filter((entry): entry is { slug: string; collection: NonNullable<typeof entry.collection>; pitch: string } =>
+    Boolean(entry.collection),
+  );
+
+const topTopicLinks = [
+  { label: 'World maps', href: '/collections/world-maps/' },
+  { label: 'Ancient geography', href: '/collections/ancient-geography/' },
+  { label: 'Atlases', href: '/collections/atlases/' },
+  { label: '16th century', href: '/collections/16th-century/' },
+];
+
+const recommendedBooks = alIdrisiBibliography.recommended.map((book) => ({
+  ...book,
+  amazonUrl: amazonSearchUrl(`${book.title} ${book.authors[0] ?? ''}`.trim()),
+}));
+const historicalWorks = alIdrisiBibliography.historical;
+---
+
+<BaseLayout
+  title={post.seoTitle}
+  description={post.description}
+  image={post.ogImage}
+  imageAlt={post.ogImageAlt}
+  type="article"
+  canonical={canonical}
+  publishedTime={post.datePublished}
+  modifiedTime={post.dateModified}
+  articleSection={post.category}
+  tags={post.tags}
+  jsonLd={jsonLd}
+>
+  <!-- ============================== HERO ============================== -->
+  <header class="border-b border-line">
+    <div class="mx-auto max-w-[1440px] px-5 py-9 sm:px-8 sm:py-12">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div class="max-w-4xl">
+          <p class="eyebrow">Blog · {post.category}</p>
+          <h1 class="display-title mt-4 text-[clamp(2.5rem,5.6vw,4.9rem)]">
+            Al-<span class="italic text-accent">Idrisi</span>: The Geographer Who Drew the Known World for a Norman King
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{post.dek}</p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          By <span class="text-ink">{post.author.name}</span>
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Published <time datetime={post.datePublished} class="text-ink">{publishedLabel}</time>
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          <span class="text-ink">{post.readingMinutes} min</span> read
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Updated <time datetime={post.dateModified}>{modifiedLabel}</time>
+        </p>
+      </div>
+
+      <div class="mt-5 flex flex-wrap gap-2">
+        {topTopicLinks.map((topic) => <a href={topic.href} class="chip">{topic.label}</a>)}
+      </div>
+    </div>
+  </header>
+
+  <div>
+    <!-- ============================== HERO FIGURE ============================== -->
+    <div class="mx-auto max-w-[1440px] px-5 pt-8 sm:px-8 sm:pt-10">
+      <figure class="paper-note p-3 sm:p-5">
+        <img
+          src={hero.src}
+          alt={hero.alt}
+          width={hero.width}
+          height={hero.height}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          class="h-auto w-full"
+        />
+        <figcaption class="mt-4 flex flex-col gap-1 border-t border-line px-1 pt-3 text-[13px] leading-relaxed text-muted sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          <span class="max-w-4xl">
+            <span class="text-ink">The Tabula Rogeriana</span>, al-Idrisi’s world map of 1154, in Konrad Miller’s 1928
+            facsimile and Latin transliteration (<em>Weltkarte des Idrisi vom Jahr 1154</em>). North is at the bottom, as in
+            the original; the map was made for Roger II of Sicily.
+          </span>
+          <a
+            href={hero.source}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent"
+          >
+            {hero.credit} ↗
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- ============================== TL;DR + KEY FACTS ============================== -->
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8">
+      <div class="mx-auto mt-10 grid max-w-5xl gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <section aria-labelledby="tldr-heading" class="paper-note p-5 sm:p-7">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="tldr-heading" class="eyebrow">TL;DR · Summary</h2>
+            <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">3 sentences</span>
+          </div>
+          <p class="mt-3 font-display text-xl leading-relaxed tracking-tight text-ink sm:text-[1.32rem] sm:leading-[1.55]">
+            Al-Idrisi (c. 1100–1165/66) was an Arab geographer, born in Ceuta and educated in Córdoba, who entered the
+            service of Roger II of Sicily at Palermo and produced the most accurate world map of the Middle Ages. His
+            <em>Tabula Rogeriana</em> (1154), reproduced in Konrad Miller’s 1928 <em>Charta Rogeriana</em>, accompanied the
+            <em>Kitāb Nuzhat al-muštāq</em> — the Book of Roger — a geographical survey in seven climes that described
+            towns, rivers, trade, monuments and everyday life from al-Andalus to India and China. Translated into Latin as
+            <em>Geographia nubiensis</em> in 1619, his work shaped European images of Africa and Asia for centuries and
+            remains a foundational source for historians of the medieval Mediterranean and the Islamic world.
+          </p>
+        </section>
+
+        <section aria-labelledby="key-facts-heading" class="paper-note p-5 sm:p-7">
+          <h2 id="key-facts-heading" class="eyebrow">Key facts</h2>
+          <table class="mt-3 w-full border-collapse text-left text-sm leading-snug">
+            <caption class="sr-only">Key facts about Al-Idrisi (c. 1100–1165/66)</caption>
+            <tbody class="divide-y divide-line">
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Born
+                </th>
+                <td class="py-2.5">c. 1100 (some sources say 1110) · Ceuta, North Africa</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Died
+                </th>
+                <td class="py-2.5">c. 1165/66 · Sicily</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Full name
+                </th>
+                <td class="py-2.5">
+                  Abu Abdullah Muhammad al-Idrisi al-Qurtubi al-Hasani as-Sabti
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Education
+                </th>
+                <td class="py-2.5">Córdoba, the cultural capital of al-Andalus; wide travels in North Africa and the Mediterranean</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Patron
+                </th>
+                <td class="py-2.5">Roger II, Norman king of Sicily (r. 1130–1154), at Palermo</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  World map
+                </th>
+                <td class="py-2.5">
+                  <em>Tabula Rogeriana</em> (1154); known through manuscripts and Konrad Miller’s 1928 <em>Charta Rogeriana</em>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Great geography
+                </th>
+                <td class="py-2.5">
+                  <em>Kitāb Nuzhat al-muštāq fī ikhtirāq al-āfāq</em> — the Book of Roger — in seven climes and seventy sections
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Shorter work
+                </th>
+                <td class="py-2.5">
+                  <em>Uns al-muhaj wa-rawḍ al-furaj</em>, an abridged geography for William I
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Latin title
+                </th>
+                <td class="py-2.5">
+                  <em>Geographia nubiensis</em> (Paris, 1619), which gave rise to the “Nubian geographer” nickname
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Printed editions
+                </th>
+                <td class="py-2.5">Arabic editio princeps, Rome 1592; French translation by Jaubert, 1836–40; critical Africa/Spain edition by Dozy and de Goeje, 1866</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Wikidata
+                </th>
+                <td class="py-2.5">Q173441 (cross-referenced with Mercator Q6353, William Smith Q559411 and Ptolemy Q34943)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="w-[6.5rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted">
+                  Legacy
+                </th>
+                <td class="py-2.5">The most accurate and detailed world map of the Middle Ages; a key source for medieval Iberia, Africa and the Indian Ocean</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- ============================== BODY + ASIDE ============================== -->
+      <div class="mx-auto mt-14 grid max-w-5xl gap-12 pb-16 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
+        <article class="article-body min-w-0">
+          <details class="paper-note mb-10 p-5 lg:hidden">
+            <summary class="eyebrow cursor-pointer select-none">In this guide · {alIdrisiToc.length} sections</summary>
+            <ol class="not-prose mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
+              {
+                alIdrisiToc.map((item, index) => (
+                  <li>
+                    <a href={`#${item.id}`} class="flex gap-2 text-muted transition-colors hover:text-accent">
+                      <span class="pt-0.5 font-mono text-[10px] tabular-nums text-ochre" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+          </details>
+
+          <p class="text-[1.15rem] leading-[1.75] text-ink sm:text-[1.22rem]">
+            In 1569 <a href="/blog/gerardus-mercator/">Gerardus Mercator</a> stretched the globe into straight-line
+            compass courses, and in the second century CE <a href="/blog/claudius-ptolemy/">Claudius Ptolemy</a> had
+            supplied the ancient world with coordinates, climate zones and a geography that survived into the Renaissance.
+            Between them stands a twelfth-century geographer whose name is far less familiar to English readers:
+            <strong>Al-Idrisi</strong>, who at the court of a Norman king in Palermo produced the <em>Tabula Rogeriana</em>,
+            the most accurate world map of the Middle Ages, and a companion geography that remained a reference for Arab,
+            European and modern scholars alike.
+          </p>
+          <p>
+            Al-Idrisi’s career is a reminder that medieval geography was not a European monopoly. He was born in Ceuta,
+            educated in Córdoba, wrote in Arabic and worked for Roger II of Sicily, a Norman monarch whose kingdom was one
+            of the most multilingual places in the Mediterranean. The world he described stretched from the Atlantic
+            islands to China; the method he used — interviewing travellers, comparing itineraries, measuring coasts and
+            correcting older maps — has more in common with modern fieldwork than with the armchair compilations of his
+            predecessors. It is also why his work sits naturally beside the great gazetteer tradition represented in this
+            archive by <a href="/blog/william-smith/">William Smith’s <em>Dictionary of Greek and Roman Geography</em></a>.
+          </p>
+
+          <!-- 1 -->
+          <section>
+            <h2 id="who-was-al-idrisi">Who was Al-Idrisi?</h2>
+            <p>
+              Abu Abdullah Muhammad al-Idrisi al-Qurtubi al-Hasani as-Sabti — usually shortened to al-Idrisi — was an
+              Arab geographer, cartographer, scholar and writer born around 1100 in Ceuta, on the North African shore
+              opposite Gibraltar. His family claimed descent from the Idrisid sharifs, the dynasty that had ruled parts
+              of Morocco in the ninth and tenth centuries, and his nisbas preserve the stages of his life: <em>al-Qurtubi</em>
+              points to Córdoba, <em>al-Hasani</em> to his sharifian lineage, and <em>as-Sabti</em> to Ceuta. In the
+              twelfth century the western Mediterranean was a single connected world of Arabic scholarship, trade and
+              travel, and al-Idrisi moved easily between its North African, Andalusian and Sicilian centres.
+            </p>
+
+            <figure class="paper-note p-3 sm:float-right sm:mb-6 sm:ml-8 sm:w-60">
+              <img
+                src={portrait.src}
+                alt={portrait.alt}
+                width={portrait.width}
+                height={portrait.height}
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full"
+              />
+              <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                A later imaginary sketch of al-Idrisi in <em>Sayr mulhimah min al-Sharq wa-al-Gharb</em>. No contemporary
+                portrait survives, so this figure is a modern invention rather than a likeness.
+                <a
+                  href={portrait.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                >
+                  Public domain · Wikimedia Commons ↗
+                </a>
+              </figcaption>
+            </figure>
+
+            <p>
+              For centuries European readers knew him by a misleading nickname. When the Latin translation appeared in
+              Paris in 1619 as <em>Geographia nubiensis</em>, “the Nubian geography,” the name stuck, and al-Idrisi was
+              often described as “the Nubian geographer” or “the Sherif Edrisi.” The label confused his origins: he was not
+              Nubian, and his association with Sicily, not Nubia, shaped his greatest work. In Arabic sources he is
+              remembered as a geographer, botanist, poet and physician — a court scholar in the broadest medieval sense.
+            </p>
+
+            <h3 id="what-al-idrisi-is-known-for">What Al-Idrisi is known for</h3>
+            <ul>
+              <li>
+                <strong>The <em>Tabula Rogeriana</em> (1154).</strong> A world map made for Roger II of Sicily, drawn with
+                south at the top and north at the bottom, and usually described as the most advanced and accurate world
+                map of the Middle Ages.
+              </li>
+              <li>
+                <strong><em>Kitāb Nuzhat al-muštāq fī ikhtirāq al-āfāq</em>.</strong> “The Entertainment of the Yearning
+                One in the Penetration of the Horizons,” known as the Book of Roger or <em>Kitāb Rujar</em>: a
+                geographical survey in seven climes with seventy regional descriptions.
+              </li>
+              <li>
+                <strong><em>Uns al-muhaj wa-rawḍ al-furaj</em>.</strong> An abridged geography with a smaller map,
+                prepared for Roger’s successor, William I, around 1160.
+              </li>
+              <li>
+                <strong>Botanical and medical writing.</strong> Al-Idrisi also compiled a work on medicinal plants, the
+                <em>Kitāb al-Jāmiʿ li-ṣifāt ashtāt al-nabāt</em>, which shows the breadth of his scientific interests.
+              </li>
+              <li>
+                <strong>A long European afterlife.</strong> Printed in Arabic in 1592, translated into Latin in 1619 and
+                into French and Spanish in the nineteenth century, his geography became a standard source for historians
+                of the medieval Mediterranean.
+              </li>
+            </ul>
+            <p>
+              The common thread through these works is the conviction that geography is not a list of names but a way of
+              describing how people actually live in places. Al-Idrisi’s pages discuss soil and crops, markets and
+              manufactures, walls and monuments, harbours and anchorages, local customs and the distances between towns.
+              That combination of hard description and human detail is what makes him so readable today.
+            </p>
+          </section>
+
+          <!-- 2 -->
+          <section>
+            <h2 id="early-life">Early life: Ceuta, Córdoba and the Almoravid world</h2>
+            <p>
+              Al-Idrisi was born in Ceuta during the rule of the Almoravid dynasty, the Berber empire that united
+              Morocco and al-Andalus at the end of the eleventh century. Ceuta was one of the gateways between Africa and
+              Europe, a fortified port where merchants, pilgrims, soldiers and scholars crossed the Strait of Gibraltar.
+              Growing up there gave al-Idrisi an early familiarity with the sea, with the geography of the Maghreb and
+              with the traffic of people and goods that would later feed his descriptions.
+            </p>
+            <p>
+              His education took him to Córdoba, the former Umayyad capital and the largest city of al-Andalus. Under
+              Almoravid rule Córdoba remained a centre of Arabic learning, and al-Idrisi studied the classical curriculum
+              of the medieval scholar: the Qur’an and Arabic letters, theology, law, geography, astronomy and the
+              natural sciences. The Arabic geographical tradition he inherited was rich. It combined Ptolemy’s map of
+              the world, translated and revised by earlier Arab scholars, with the observations of travellers and
+              merchants from the Abbasid and Fatimid worlds.
+            </p>
+            <p>
+              Before entering the service of Roger II, al-Idrisi travelled widely. Later Arabic sources say he visited
+              North Africa, the Levant, Asia Minor and other parts of the Mediterranean world, and even that he made a
+              voyage as far as the Atlantic islands. The details of these journeys are difficult to verify, but they
+              matter for understanding his method: he was not a purely bookish geographer. When he later described the
+              trade of the Sudan, the ports of the Maghreb or the roads of al-Andalus, he could draw on personal
+              observation as well as written authority.
+            </p>
+            <p>
+              By the 1130s his reputation had reached Palermo. Roger II, the Norman king of Sicily, was building a court
+              that deliberately drew on the skills of his Arabic-speaking subjects and of scholars from across the
+              Mediterranean. The invitation to join it changed al-Idrisi’s life and gave him the resources to attempt a
+              project that no single scholar could have completed alone.
+            </p>
+          </section>
+
+          <!-- 3 -->
+          <section>
+            <h2 id="palermo-and-roger-ii">Palermo and the court of Roger II</h2>
+            <p>
+              Roger II was one of the most remarkable rulers of twelfth-century Europe. A Norman adventurer’s son, he had
+              united the Norman conquests of southern Italy and Sicily and been crowned king of Sicily in 1130. His
+              kingdom was a patchwork of peoples: Latin Christians, Greek-speaking Christians, Muslims, Jews and Normans,
+              governed through a chancery that used Greek, Arabic and Latin. Palermo, his capital, was a city of
+              mosques, churches, palaces and gardens, and the king himself patronised Arabic poetry, Islamic law and
+              Greek science.
+            </p>
+            <p>
+              In this setting geography was a political instrument as much as a scholarly pursuit. A king who traded across
+              the Mediterranean, negotiated with Muslim rulers in North Africa and received embassies from the eastern
+              empires had practical reasons to know the routes, ports, rivers and political boundaries of the world.
+              Roger II therefore commissioned al-Idrisi to assemble a comprehensive survey of the known world. According
+              to later accounts, the king also supplied him with information gathered from his own officials, travellers
+              and merchants, and with access to the cartographic and geographical works in the royal library.
+            </p>
+
+            <h3 id="commissioning-the-book">The commission: fifteen years of work</h3>
+            <p>
+              Al-Idrisi set to work around 1138 and spent roughly fifteen years on the project. His procedure, as
+              described in the Arabic sources, was strikingly empirical. He gathered reports from men who had travelled
+              to distant regions, questioned merchants and pilgrims, compared written itineraries and checked them
+              against earlier geographies. A team of assistants helped to compile, draw and write. The result was
+              two linked works: a large world map, and a text that described the world region by region.
+            </p>
+            <p>
+              The scale of the undertaking was extraordinary for its time. Medieval geographical knowledge was scattered
+              across dozens of authors and traditions, from Ptolemy and al-Khwarizmi to the travel accounts of merchants
+              and diplomats. Al-Idrisi’s achievement was to synthesize this material into a single, coherent picture of
+              the world, organized by climate zone and region, and then to attach it to a map that could be read
+              alongside the text. This is why he is often compared to the great encyclopedic organizers of other
+              traditions — and why his work offers such a useful comparison with later projects like
+              <a href="/blog/william-smith/">William Smith’s classical dictionaries</a>.
+            </p>
+            <p>
+              Roger II died on February 26, 1154, shortly after the great geography was completed. The work nevertheless
+              bore his name. Al-Idrisi remained in Sicily under his successor, William I, for whom he later produced the
+              shorter <em>Uns al-muhaj</em>. The tradition that he died in Sicily around 1165 or 1166 is accepted by most
+              scholars, though some sources place his death elsewhere.
+            </p>
+          </section>
+
+          <!-- 4 -->
+          <section>
+            <h2 id="tabula-rogeriana">The Tabula Rogeriana: the world map of 1154</h2>
+            <p>
+              The <em>Tabula Rogeriana</em> — “the Rogerian map” — is al-Idrisi’s best-known legacy. It was completed in
+              1154, after about fifteen years of work, and presented to Roger II. Medieval chroniclers describe a
+              magnificent circular planisphere engraved on silver, with the known world drawn in detail for the king to
+              contemplate. That silver object does not survive. What we have are manuscript copies of the maps that
+              accompanied the Book of Roger and, most influentially, Konrad Miller’s 1928 facsimile and Latin
+              transliteration, the <em>Charta Rogeriana</em>, from which most modern reproductions derive.
+            </p>
+            <p>
+              The map shows the inhabited world as a single connected expanse stretching from the Atlantic islands in the
+              west to the shores of East Asia in the east. Its geography is organized around seven climate zones, each
+              subdivided into ten sections, producing the seventy regional maps that accompany the seventy sections of
+              the Book of Roger. The result is not a single sheet of paper in the modern sense but an atlas: a set of
+              regional maps that together cover the known world.
+            </p>
+
+            <h3 id="how-the-map-is-organized">How the map is organized</h3>
+            <p>
+              Al-Idrisi inherited the ancient division of the world into seven <em>climes</em>, or latitudinal belts, from
+              Ptolemy and the Arabic geographical tradition. Each clime runs east to west and is divided into ten
+              sections. The mapmakers then plotted coasts, rivers, mountains, towns and political frontiers within this
+              grid. The system allowed a reader to find a place by clime and section and then consult the matching
+              chapter of the Book of Roger, where its towns, roads and curiosities were described in detail.
+            </p>
+            <p>
+              The figures on the map are a mixture of the symbolic and the observational. Mountain chains appear as
+              chains of coloured humps, rivers as winding lines, seas as dark blue fields. Cities are marked by symbols
+              and names, and the margins of the known world fade into the unknown. Because the map is oriented with
+              south at the top, the Mediterranean and Europe appear in the lower part of the image, while Africa and the
+              lands of the south occupy the upper part. This inversion is not a mistake: it reflects a different
+              convention from the north-up maps that became standard in Europe during the Renaissance.
+            </p>
+
+            <h3 id="north-at-the-bottom">Why north is at the bottom</h3>
+            <p>
+              The south-up orientation of the Tabula Rogeriana has fascinated later readers. In the Islamic cartographic
+              tradition, maps were often drawn with south at the top, a convention that also appears in some Chinese and
+              earlier Islamic maps. The choice does not affect the map’s accuracy, but it makes the Tabula Rogeriana
+              immediately recognisable. When Konrad Miller reproduced it in 1928 he deliberately preserved the original
+              orientation, and modern editions and reproductions usually follow him. The result is a map that looks
+              disorientingly familiar to modern eyes: the Mediterranean and Europe sit toward the bottom, while Africa
+              and the Indian Ocean occupy the upper half.
+            </p>
+
+            <h3 id="what-the-map-got-right">What the map got right and wrong</h3>
+            <p>
+              The Tabula Rogeriana’s reputation rests on its relative accuracy. For the Mediterranean, North Africa,
+              the Near East and the trade routes of the Indian Ocean, al-Idrisi’s information was more detailed and more
+              up to date than anything available in Latin Europe. He rejected Ptolemy’s picture of a closed Indian Ocean,
+              showing instead an open sea connected to the Atlantic, and he incorporated reports of the trade routes that
+              linked East Africa, Arabia, India and China.
+            </p>
+            <p>
+              The map has obvious limits. Its knowledge of northern Europe and Scandinavia was sketchy, its interior
+              geography of Africa and Asia was based on report and conjecture, and its world ends at the edges of the
+              Afro-Eurasian landmass. Like every pre-modern map, it combines careful measurement with hearsay, legend
+              and convention. Yet its errors are revealing: they show what a well-informed twelfth-century scholar could
+              know, and how he weighed conflicting authorities. That is precisely what makes it so valuable to
+              historians.
+            </p>
+          </section>
+
+          <!-- 5 -->
+          <section>
+            <h2 id="book-of-roger">Nuzhat al-mushtāq: the Book of Roger</h2>
+            <p>
+              The map was only half of the project. The other half is the text known in Arabic as
+              <em>Kitāb Nuzhat al-muštāq fī ikhtirāq al-āfāq</em> — “The Entertainment of the Yearning One in the
+              Penetration of the Horizons” — and in English as the Book of Roger. It is a geographical survey of the
+              known world, organized by clime and section, and it is one of the most comprehensive works of medieval
+              geography ever written. Its title names the book’s purpose: to entertain and inform a reader who longs to
+              travel beyond the horizon.
+            </p>
+
+            {
+              nuzhatPrint && (
+                <figure class="paper-note p-3 sm:float-right sm:mb-6 sm:ml-8 sm:w-48">
+                  <a href={nuzhatPrint.europeanaUrl} target="_blank" rel="noopener noreferrer" class="block bg-paper-deep">
+                    <img
+                      src={nuzhatPrint.preview}
+                      alt="Title page of the 1592 Rome edition of al-Idrisi’s Nuzhat al-mushtaq"
+                      loading="lazy"
+                      decoding="async"
+                      class="mx-auto h-auto max-h-80 w-auto object-contain"
+                    />
+                  </a>
+                  <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                    The 1592 Rome edition of the <em>Nuzhat al-muštāq</em>, printed in Arabic at the Typographia Medicea
+                    and digitized by the Bavarian State Library.
+                    <a
+                      href={nuzhatPrint.europeanaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                    >
+                      {nuzhatPrint.credit} · Europeana ↗
+                    </a>
+                  </figcaption>
+                </figure>
+              )
+            }
+
+            <h3 id="the-seven-climes">The seven climes</h3>
+            <p>
+              The Book of Roger divides the world into seven climes, each running from west to east, and each clime into
+              ten sections. Every section has its own description and its own map, making seventy units in all. Within
+              each unit al-Idrisi describes the towns and their distances, the rivers and mountains, the climate and
+              soil, the crops and crafts, the monuments and holy places, and the customs of the inhabitants. The
+              organization is systematic but not dry: the text is full of anecdotes, travellers’ reports and comments
+              on local life.
+            </p>
+            <p>
+              The geography opens with the western edge of the known world, the Atlantic islands and the coasts of
+              Morocco and al-Andalus, and then moves eastward through the Mediterranean, Africa, Arabia, Persia, India and
+              China. Because the work was designed to accompany the maps, it can be read either as a continuous
+              description of the world or as a reference book consulted region by region. That dual character explains
+              why it was copied, abridged and excerpted so often in the centuries after al-Idrisi’s death.
+            </p>
+
+            <h3 id="a-geography-of-everyday-life">A geography of everyday life</h3>
+            <p>
+              What distinguishes the Book of Roger from earlier geographies is the attention it pays to ordinary
+              experience. Al-Idrisi is interested in how people make their living, what they eat and wear, how they
+              build their houses, which commodities they trade and which routes they travel. He describes the fisheries of
+              the Mediterranean, the gold trade of West Africa, the pearl fisheries of the Persian Gulf, the spices and
+              manufactures of Asia, and the pilgrimage traffic to Mecca. For historians of trade, agriculture, urban life
+              and material culture, these details are gold.
+            </p>
+            <p>
+              The text also preserves the voices of informants whose names are otherwise lost. Al-Idrisi frequently
+              reports what “trustworthy persons” or “those who have visited the place” told him, and he compares
+              conflicting accounts before giving his own judgment. This habit of citing oral testimony alongside written
+              authority gives the Book of Roger a documentary quality that is rare in medieval geography. It is one of the
+              reasons the work remains readable and useful today.
+            </p>
+            <p>
+              Manuscripts of the Book of Roger survive in several libraries, though the text is too long and too complex
+              for a single modern edition to contain everything. The Arabic editio princeps was printed in Rome in 1592;
+              the Latin translation of 1619 made the work known across Europe, and the French translation of Jaubert in
+              the 1830s and 1840s made it accessible to the modern reading public.
+            </p>
+          </section>
+
+          <!-- 6 -->
+          <section>
+            <h2 id="geographia-nubiensis">From “Nubian geographer” to Geographia nubiensis</h2>
+            <p>
+              The European reception of al-Idrisi began with print. In 1592 the <em>Nuzhat al-muštāq</em> was printed in
+              Arabic in Rome at the Typographia Medicea, the press established by Cardinal Ferdinando de’ Medici to
+              publish Arabic and Oriental texts. The edition was a scholarly landmark: for the first time, European
+              Orientalists could read al-Idrisi’s full geography in the original language. But the book’s reach beyond
+              specialists came through translation.
+            </p>
+
+            {
+              nubiensis && (
+                <figure class="paper-note p-3 sm:float-left sm:mb-6 sm:mr-8 sm:w-48">
+                  <a href={nubiensis.europeanaUrl} target="_blank" rel="noopener noreferrer" class="block bg-paper-deep">
+                    <img
+                      src={nubiensis.preview}
+                      alt="Title page of the 1619 Paris edition of the Geographia nubiensis"
+                      loading="lazy"
+                      decoding="async"
+                      class="mx-auto h-auto max-h-80 w-auto object-contain"
+                    />
+                  </a>
+                  <figcaption class="mt-3 border-t border-line px-1 pt-2.5 text-[13px] leading-relaxed text-muted">
+                    Title page of the 1619 <em>Geographia nubiensis</em>, the Latin translation by Sionita and Hesronita
+                    held by the Bavarian State Library.
+                    <a
+                      href={nubiensis.europeanaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-1.5 block font-mono text-[9px] not-italic uppercase tracking-[0.12em]"
+                    >
+                      {nubiensis.credit} · Europeana ↗
+                    </a>
+                  </figcaption>
+                </figure>
+              )
+            }
+
+            <p>
+              In 1619 Gabriel Sionita and Joannes Hesronita, two Maronite scholars working in Paris, published a Latin
+              translation titled <em>Geographia nubiensis, id est accuratissima totius orbis in septem climata divisi
+              descriptio</em> — “The Nubian geography, that is, the most accurate description of the whole world divided
+              into seven climes.” The title reflected a misunderstanding: the translators and their readers associated
+              the author with Nubia, perhaps because of the African content of the book or a confusion in the
+              manuscripts. The name proved remarkably durable. For two centuries European scholars referred to al-Idrisi
+              as “the Nubian geographer,” and the phrase still appears in older reference works.
+            </p>
+            <p>
+              The Latin translation was printed in Paris by Hieronymus Blageart and reprinted several times. It became
+              the standard European version of al-Idrisi, quoted by geographers, historians and travel writers. In the
+              eighteenth and nineteenth centuries, as European interest in Arabic sources grew, scholars returned to the
+              Arabic text and produced new editions and translations. Johann Melchior Hartmann’s <em>Edrisii Africa</em>
+              (Göttingen, 1796) presented the African chapters; José Antonio Conde translated the Spanish sections into
+              Spanish in 1799; and P. Amédée Jaubert’s French translation (Paris, 1836–1840) became the version most
+              widely read in the nineteenth century.
+            </p>
+          </section>
+
+          <!-- 7 -->
+          <section>
+            <h2 id="hispania-and-al-andalus">Al-Idrisi’s Hispania and al-Andalus</h2>
+            <p>
+              No part of the Book of Roger is richer than its description of al-Andalus. Al-Idrisi knew the peninsula at
+              first hand: he had studied in Córdoba and travelled through the lands of the Almoravids, and his family
+              background linked him to the western Islamic world. His account of Iberia describes the principal cities —
+              Córdoba, Seville, Granada, Toledo, Almería, Valencia and many others — with their walls, mosques, markets,
+              rivers and hinterlands. It is one of the most detailed portraits of the peninsula in the twelfth century.
+            </p>
+            <p>
+              The Andalusian chapters are especially valuable for the geography of travel. Al-Idrisi lists the stages
+              between towns, the roads and mountain passes, the rivers that irrigate the plains and the ports that link
+              the peninsula to North Africa. His descriptions of agriculture, irrigation, textiles, ceramics, metallurgy
+              and trade have been mined by historians for evidence about the economy and society of al-Andalus. They
+              also preserve the names of places that have since disappeared or changed.
+            </p>
+            <p>
+              These sections had their own European afterlife. The Spanish translation by José Antonio Conde, published
+              in Madrid in 1799 as <em>Descripción de España de Xerif Aledris</em>, gave Spanish historians their first
+              full view of the Book of Roger’s Andalusian chapters. A three-part Latin edition, <em>Edrisii Hispaniae
+              pars</em>, appeared between 1802 and 1818, and a new Spanish edition, <em>La geografía de España del
+              Edrisí</em>, followed in 1881. Modern scholars still use these texts to reconstruct the roads and
+              settlements of medieval Iberia — a line of inquiry that connects al-Idrisi’s geography with the
+              nineteenth-century historical geography represented in this archive by
+              <a href="/blog/william-smith/">William Smith</a>.
+            </p>
+          </section>
+
+          <!-- 8 -->
+          <section>
+            <h2 id="africa-and-beyond">Africa, Syria and the wider world</h2>
+            <p>
+              Al-Idrisi’s world was not confined to the Mediterranean. The Book of Roger ranges across Africa, the
+              Arabian Peninsula, the Levant, Persia, Central Asia, India, Southeast Asia and China, and it includes the
+              islands and seas that connected them. For each region he combines geographical description with
+              ethnographic detail: the peoples who live there, their languages and religions, their rulers and wars,
+              their exports and imports. The result is a panorama of the twelfth-century Afro-Eurasian world.
+            </p>
+            <p>
+              His African geography is particularly notable. He describes the Maghreb and the Sahara, the Nile valley and
+              the Red Sea, the Horn of Africa and the East African coast, and the lands of the Sudan and West Africa,
+              including the kingdom of Ghana and the gold routes that linked the interior to the Mediterranean. Some of
+              this information came from merchants and travellers who had crossed the Sahara; some repeated earlier
+              authorities. Together it gives one of the fullest pictures of Africa available to a twelfth-century
+              scholar.
+            </p>
+
+            <h3 id="the-indian-ocean">The Indian Ocean and the east</h3>
+            <p>
+              One of al-Idrisi’s most consequential departures from Ptolemy concerned the Indian Ocean. Ptolemy’s
+              geography described the ocean as an inland sea closed to the south by a great land bridge connecting
+              Africa and Asia. Al-Idrisi rejected this model. Drawing on the reports of sailors and merchants, he showed
+              the Indian Ocean as an open sea connected to the Atlantic around the southern tip of Africa. This was not
+              merely a technical correction: it reflected the lived experience of the Indian Ocean trade, in which
+              Arabic, Persian, Indian and East African merchants sailed between the Red Sea, the Persian Gulf, India and
+              the east coast of Africa.
+            </p>
+            <p>
+              Al-Idrisi’s account of India and the lands beyond drew on merchants’ reports and earlier Arabic travel
+              literature. He describes the ports, products and customs of the Indian subcontinent, Sri Lanka, the Malay
+              Peninsula, Sumatra and the South China Sea, and he includes the island of “Sila,” usually identified with
+              Korea, as well as China and the routes that led to it. Some of these descriptions are vague or confused,
+              but they show that al-Idrisi’s geographical horizon extended far beyond the Mediterranean.
+            </p>
+
+            <h3 id="beyond-the-mediterranean">Beyond the Mediterranean</h3>
+            <p>
+              The Book of Roger also covers Syria and the Levant, the Arabian Peninsula, Iraq, Persia and the lands of
+              the Seljuk Turks and the Byzantine Empire. Al-Idrisi describes the holy cities of Mecca and Medina, the
+              pilgrim routes, the trade fairs of Arabia, the cities of Syria and the fortifications of the Crusader
+              states. His treatment of northern Europe and the lands of the Rus and Bulgars is thinner and less reliable,
+              but it still preserves information about regions that Latin geographers knew only dimly.
+            </p>
+            <p>
+              The geographical range of the Book of Roger is one reason it has been compared to later world geographies.
+              It is not a modern atlas, and it does not aim at the mathematical precision of Ptolemy. But as a survey of
+              the known world in the mid-twelfth century, it has few rivals. The same spirit of comprehensive description
+              would inspire later encyclopedic projects, including the great dictionaries and gazetteers of the nineteenth
+              century.
+            </p>
+          </section>
+
+          <!-- 9 -->
+          <section>
+            <h2 id="how-al-idrisi-worked">How al-Idrisi worked: geography at court</h2>
+            <p>
+              Al-Idrisi’s achievement was as much organizational as observational. He did not travel to every region he
+              described, and he did not invent the geographical traditions he inherited. What he did was to gather,
+              question, compare and organize an immense body of information, and to present it in a form that a ruler
+              and his officials could use. In this respect he resembles the editor-scholars of later centuries, who
+              built reference works by combining the labour of many contributors with a strong editorial plan.
+            </p>
+
+            <h3 id="sources-and-informants">Sources, informants and maps</h3>
+            <p>
+              The sources of the Book of Roger fall into three broad groups. First came the Greek and Arabic
+              geographical tradition: Ptolemy’s <em>Geography</em>, the astronomical and geographical works of
+              al-Khwarizmi and other Abbasid scholars, and the travel and regional writings of authors such as
+              al-Mas‘udi and al-Bakri. Second came written itineraries, administrative records and reports from
+              officials and merchants. Third came oral testimony: al-Idrisi and his assistants questioned travellers,
+              pilgrims, sailors and traders who had visited distant regions and compared their accounts with the written
+              sources.
+            </p>
+            <p>
+              This method had its limits. Oral reports could be exaggerated or inaccurate, and the written tradition
+              contained its own errors. But the willingness to test authorities against testimony, and to describe places
+              in terms of their economy and society rather than merely their coordinates, gave the Book of Roger its
+              distinctive character. It also explains why the work was valued by rulers and merchants as well as
+              scholars: it was a practical geography as well as a learned one.
+            </p>
+            <p>
+              The maps were produced alongside the text, and the two were meant to be read together. The regional maps
+              plotted the information in each section, while the text explained the names and features that a reader
+              would find on the map. The surviving manuscripts vary in quality and detail, and some maps were copied or
+              adapted by later scribes. Konrad Miller’s 1928 reconstruction attempted to recover the original scheme by
+              comparing the surviving manuscript maps and the text, and it remains the basis for most modern
+              reproductions.
+            </p>
+            <p>
+              The collaboration between a scholar and a royal patron also shaped the work’s tone. Al-Idrisi wrote for a
+              king who wanted to know the world, and he emphasized the practical and political dimensions of geography:
+              routes, ports, revenues, frontiers and the customs of allies and rivals. At the same time, the book is full
+              of wonder and curiosity, from strange plants and animals to the monuments of ancient cities. That mixture
+              of usefulness and delight is one of the reasons it remains so engaging to read.
+            </p>
+          </section>
+
+          <!-- 10 -->
+          <section>
+            <h2 id="legacy">Al-Idrisi’s legacy</h2>
+            <p>
+              Al-Idrisi died in Sicily around 1165 or 1166, but his influence long outlived him. Arabic geographers and
+              historians quoted the Book of Roger, and his maps were studied and copied for centuries. In Europe, the
+              Latin <em>Geographia nubiensis</em> made him a standard authority on Africa, Asia and the Muslim world, and
+              his work remained in print and in scholarly use into the modern period.
+            </p>
+
+            <h3 id="ptolemy-and-the-arab-tradition">Ptolemy and the Arabic geographical tradition</h3>
+            <p>
+              Al-Idrisi’s relationship to <a href="/blog/claudius-ptolemy/">Claudius Ptolemy</a> is a useful measure of
+              his originality. He adopted Ptolemy’s seven climes and his framework of latitudes and longitudes, and he
+              respected the ancient authority of the <em>Geography</em>. But he did not hesitate to depart from it when
+              evidence demanded. His open Indian Ocean, his more detailed knowledge of Africa and Asia, and his
+              integration of contemporary travel reports mark a clear advance on the ancient model. In the history of
+              cartography, al-Idrisi is therefore both an heir to Ptolemy and a bridge to the early modern mapmakers who
+              would eventually surpass them both.
+            </p>
+            <p>
+              That bridge is visible in the later history of the map. The 1569 world map of
+              <a href="/blog/gerardus-mercator/">Gerardus Mercator</a> and the sixteenth-century printed atlases transformed
+              European cartography with new projections, new surveys and new ocean routes. But the idea of a systematic,
+              text-supported world geography, organized by region and designed for practical use, had been pioneered by
+              scholars like al-Idrisi. His work is a reminder that the “cartographic revolution” of the Renaissance drew
+              on a much longer, more global history of mapmaking and geographical scholarship.
+            </p>
+
+            <h3 id="early-modern-afterlife">Print, translation and the early modern afterlife</h3>
+            <p>
+              The print history of al-Idrisi’s work is a story in itself. The Arabic editio princeps of 1592, the Latin
+              translation of 1619, Hartmann’s <em>Edrisii Africa</em> of 1796, Conde’s Spanish version of 1799,
+              Jaubert’s French translation of 1836–1840, and Dozy and de Goeje’s critical edition of 1866 all testify to
+              the continuing demand for his geography. Each generation of scholars returned to the text with new
+              questions: about the Islamic world, about Africa, about the Mediterranean economy, about the history of
+              cartography.
+            </p>
+            <p>
+              In the nineteenth and twentieth centuries, al-Idrisi became a central figure in the emerging history of
+              geography. Konrad Miller’s <em>Charta Rogeriana</em> (1928) made the world map widely available in a
+              convenient facsimile, and his <em>Mappae Arabicae</em> placed al-Idrisi within the broader tradition of
+              Arabic cartography. Modern editions and translations of the Book of Roger, together with studies of its
+              manuscripts and its sources, have continued to deepen our understanding of the work.
+            </p>
+
+            <h3 id="modern-scholarship">Al-Idrisi in modern scholarship</h3>
+            <p>
+              Today al-Idrisi is studied by historians of cartography, Islamic science, medieval trade and the
+              Mediterranean world. His descriptions of al-Andalus, the Maghreb, the Sudan, Syria and the Indian Ocean are
+              used alongside archaeology, numismatics and documentary sources to reconstruct the medieval past. His
+              world map is a fixture of exhibitions and textbooks, and the iconic image of the south-up Tabula
+              Rogeriana has become one of the most recognisable medieval maps in the world.
+            </p>
+            <p>
+              Modern scholars are careful not to treat al-Idrisi as a neutral observer. His geography reflects the
+              interests of his patron, the conventions of his sources and the assumptions of his time. But that is
+              precisely what makes the Book of Roger so valuable: it is a portrait of the twelfth-century world as seen
+              from the court of Palermo, by a scholar who moved between Arabic, Mediterranean and Norman worlds. Read
+              critically, it is both a geographical reference and a document of cultural encounter.
+            </p>
+          </section>
+
+          <AdSlot placement="in-article" class="my-12" label="Advertisement" />
+
+          <!-- 11 -->
+          <section>
+            <h2 id="books">Al-Idrisi in print: books and editions</h2>
+            <p>
+              The reading list below was drawn from Open Library and begins with modern editions, translations and
+              studies for English-speaking readers, followed by early printed editions and later reprints for anyone who
+              wants to trace the text’s history. Each book links to its Open Library record; the “Search on Amazon” links
+              are affiliate links that help support the archive at no extra cost to you.
+            </p>
+
+            <h3 id="recommended-books">Modern translations, editions and scholarship</h3>
+            <ul class="not-prose mt-6 space-y-4">
+              {
+                recommendedBooks.map((book) => (
+                  <li class="paper-note flex gap-4 p-4 sm:gap-5 sm:p-5">
+                    {book.coverUrl ? (
+                      <a
+                        href={book.olUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="block shrink-0 self-start bg-paper-deep"
+                        aria-label={`${book.title} — Open Library record`}
+                      >
+                        <img
+                          src={book.coverUrl}
+                          alt={`Cover of ${book.title}`}
+                          loading="lazy"
+                          decoding="async"
+                          class="h-auto w-[74px] border border-line sm:w-[86px]"
+                        />
+                      </a>
+                    ) : (
+                      <div
+                        class="flex h-32 w-[74px] shrink-0 flex-col justify-between border border-line bg-paper-deep p-2 sm:w-[86px]"
+                        aria-hidden="true"
+                      >
+                        <span class="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">{book.year ?? 'Book'}</span>
+                        <span class="font-display text-2xl leading-none text-ochre">“</span>
+                        <span class="font-mono text-[8px] uppercase leading-tight tracking-[0.1em] text-muted">
+                          Vintage Maps Archive
+                        </span>
+                      </div>
+                    )}
+                    <div class="min-w-0 flex-1">
+                      <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-ochre">
+                        {book.year} · {book.category}
+                      </p>
+                      <h4 class="mt-1 font-display text-xl font-medium leading-snug tracking-tight text-ink">
+                        <a href={book.olUrl} target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent">
+                          {book.title}
+                        </a>
+                      </h4>
+                      <p class="mt-1 text-sm leading-relaxed text-muted">
+                        {`${book.authors.join(', ')}${book.publisher ? ` · ${book.publisher}` : ''}${book.place ? `, ${book.place}` : ''}`}
+                      </p>
+                      <p class="mt-2 text-[15px] leading-relaxed text-muted">{book.note}</p>
+                      <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[9px] uppercase tracking-[0.12em]">
+                        <a
+                          href={book.olUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-accent hover:underline"
+                        >
+                          Open Library record ↗
+                        </a>
+                        <a
+                          href={book.amazonUrl}
+                          target="_blank"
+                          rel="sponsored nofollow noopener noreferrer"
+                          class="text-muted hover:text-accent hover:underline"
+                        >
+                          Search on Amazon ↗
+                        </a>
+                      </p>
+                      {book.isbn13 && (
+                        <p class="mt-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+                          ISBN {book.isbn13}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <h3 id="historical-works">Early editions, translations and reprints</h3>
+            <ol class="not-prose mt-6 divide-y divide-line border-y border-line">
+              {
+                historicalWorks.map((work) => (
+                  <li class="grid gap-2 py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:gap-5">
+                    <p class="pt-1 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-ochre">
+                      {work.year}
+                      {work.editionYear && (
+                        <>
+                          <br />
+                          <span class="text-muted">ed. {work.editionYear}</span>
+                        </>
+                      )}
+                    </p>
+                    <div>
+                      <h4 class="font-display text-lg font-medium leading-snug tracking-tight text-ink">
+                        <a href={work.olUrl} target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent">
+                          {work.title}
+                        </a>
+                      </h4>
+                      <p class="mt-1 text-[13px] leading-relaxed text-muted">
+                        {`${work.authors.join(', ')}${work.publisher ? ` · ${work.publisher}` : ''}${work.place ? `, ${work.place}` : ''}`}
+                      </p>
+                      <p class="mt-1.5 text-[15px] leading-relaxed text-muted">{work.note}</p>
+                      <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.12em]">
+                        <a
+                          href={work.olUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-accent hover:underline"
+                        >
+                          Open Library record ↗
+                        </a>
+                      </p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-muted">
+              Bibliographic data and cover images from Open Library. Titles, imprints and dates of early printed books
+              follow the catalog records and may vary between copies.
+            </p>
+          </section>
+
+          <!-- 12 -->
+          <section>
+            <h2 id="gallery">Gallery: Al-Idrisi in European collections</h2>
+            <p>
+              Search Europeana, the European Union’s shared cultural heritage platform, for the person “Al-Idrisi,” and
+              the <a href="https://www.europeana.eu/en/collections/person/167421-abu-abdullah-muhammad-al-idrisi-al-qurtubi-al-hasani-as-sabti" target="_blank" rel="noopener noreferrer">Europeana
+              person collection</a> returns 32 records: reproductions of the 1928 Charta Rogeriana, the 1592 Arabic
+              print of the Nuzhat al-muštāq, the 1619 Geographia nubiensis, and eighteenth- and nineteenth-century
+              editions of the Hispania, Africa and Syria chapters. Institutions represented include the Bavarian State
+              Library, the Austrian National Library, the Bodleian Libraries at Oxford, the National Library of Spain and
+              the Complutense University of Madrid.
+            </p>
+            <p>
+              Eighteen highlights from all 32 cached records are gathered below, grouped by theme. Each image is linked to
+              its Europeana record and contributing institution, and each carries its own rights statement; the records
+              include no-known-copyright statements, in-copyright labels and Creative Commons non-commercial licenses,
+              so check before reusing an image. Every record shown here — title, institution, media type, preview image,
+              credit and rights — was cached at build time from the Europeana Search API, so the page makes no search
+              requests when you open it.
+            </p>
+            <EuropeanaGallery
+              groups={alIdrisiEuropeana.groups}
+              highlights={alIdrisiEuropeana.highlights}
+              totalRecords={alIdrisiEuropeana.meta.fetched}
+              entityUrl="https://www.europeana.eu/en/collections/person/167421-abu-abdullah-muhammad-al-idrisi-al-qurtubi-al-hasani-as-sabti"
+              rightsNote={alIdrisiEuropeana.meta.rightsNote}
+            />
+          </section>
+
+          <!-- 13 -->
+          <section>
+            <h2 id="timeline">Timeline of Al-Idrisi’s life and works</h2>
+            <p>A chronological overview of al-Idrisi’s life, publications and afterlife.</p>
+            <ol class="not-prose relative mt-8 space-y-0 border-l border-line pl-6 sm:pl-8">
+              {
+                alIdrisiTimeline.map((entry) => (
+                  <li class="relative pb-8 last:pb-0">
+                    <span
+                      class="absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-paper bg-ochre sm:-left-[2.35rem]"
+                      aria-hidden="true"
+                    />
+                    <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ochre">{entry.year}</p>
+                    <h3 class="mt-1 font-display text-xl font-medium leading-snug tracking-tight text-ink sm:text-[1.35rem]">
+                      {entry.title}
+                    </h3>
+                    <p class="mt-1.5 text-[15px] leading-relaxed text-muted sm:text-base">{entry.body}</p>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+
+          <!-- 14 -->
+          <section>
+            <h2 id="faq">Frequently asked questions about Al-Idrisi</h2>
+            <p>
+              Short answers to the questions readers ask most about al-Idrisi, his world map and the Book of Roger.
+            </p>
+            <div class="not-prose mt-8 divide-y divide-line border-y border-line">
+              {
+                alIdrisiFaq.map((item, index) => (
+                  <div class="grid gap-2 py-5 sm:grid-cols-[2rem_minmax(0,1fr)] sm:gap-4">
+                    <span class="pt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ochre" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div>
+                      <h3 id={item.id} class="scroll-mt-28 font-display text-xl font-medium leading-snug tracking-tight text-ink">
+                        {item.question}
+                      </h3>
+                      <p class="mt-2 text-base leading-relaxed text-muted">{item.answer}</p>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- 15 -->
+          <section>
+            <h2 id="sources">Sources and credits</h2>
+            <p>
+              The facts in this article were checked against the sources below and cached at build time. Where the
+              article draws on Wikipedia, attribution is given under its Creative Commons Attribution-ShareAlike license.
+            </p>
+            <ul class="not-prose mt-6 space-y-4">
+              {
+                alIdrisiSources.map((source) => (
+                  <li class="border-l-2 border-line pl-4">
+                    <a
+                      href={source.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-display text-lg font-medium text-ink hover:text-accent"
+                    >
+                      {source.label} ↗
+                    </a>
+                    <p class="mt-1 text-sm leading-relaxed text-muted">{source.note}</p>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="mt-6 text-sm leading-relaxed text-muted">
+              <strong>Images.</strong> The hero image is a detail of Konrad Miller’s 1928 facsimile and Latin
+              transliteration of the Tabula Rogeriana (<em>Charta Rogeriana</em>), public domain via Wikimedia Commons,
+              shown with north at the bottom as in the original. The portrait is a later imaginary sketch of al-Idrisi
+              from <em>Sayr mulhimah min al-Sharq wa-al-Gharb</em>, public domain via Wikimedia Commons; no contemporary
+              portrait survives. Gallery images are reproduced from Europeana preview images with each item’s institution
+              and rights label shown. Book covers are supplied by Open Library.
+            </p>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong>How this article was made.</strong> Structured facts (Wikidata Q173441), catalog records (Europeana
+              agent entity 167421) and bibliographic data (Open Library author OL149346A) were fetched once with a Node
+              script during development and saved as static JSON. When you open this page, no API calls are made; preview
+              images and book covers load from their respective catalogs.
+            </p>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong>Disclosure.</strong> This page contains Amazon affiliate links. If you buy through them, the
+              archive may earn a small commission at no extra cost to you; this does not affect which books are
+              recommended.
+            </p>
+          </section>
+        </article>
+
+        <aside class="hidden lg:block" aria-label="Article sidebar">
+          <div class="sticky top-24 space-y-5">
+            <ArticleToc items={alIdrisiToc} class="toc-scroll max-h-[calc(100vh-7.5rem)] overflow-y-auto" />
+            <AdSlot placement="sidebar" format="rectangle" />
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== RELATED READING / EXPLORE MORE ============================== -->
+  <section id="explore" class="border-t border-line bg-surface/30">
+    <div class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16">
+      <div class="mx-auto max-w-5xl">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+          <div>
+            <p class="eyebrow">Related reading</p>
+            <h2 class="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">Explore more</h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-muted">
+            World maps in the archive, the collections where al-Idrisi’s world lives, and a way back to the journal.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+              <h3 class="font-display text-2xl font-medium tracking-tight">World maps in the archive</h3>
+              <a
+                href="/collections/world-maps/"
+                class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent transition-colors hover:text-ink"
+              >
+                All world maps →
+              </a>
+            </div>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+              Al-Idrisi drew the known world as a connected expanse from the Atlantic to East Asia. These maps from the
+              archive show how later European mapmakers continued that project. Each record links to its source
+              institution and license.
+            </p>
+            <div class="mt-5 grid gap-5 sm:grid-cols-2">
+              {featuredMaps.map((item) => <MapTile item={item} />)}
+            </div>
+
+            <h3 class="mt-10 font-display text-2xl font-medium tracking-tight">Continue reading</h3>
+            <ul class="mt-4 divide-y divide-line border-y border-line">
+              <li class="py-3.5">
+                <a href="/blog/claudius-ptolemy/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      Claudius Ptolemy: The Astronomer-Geographer Who Mapped the Known World
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      The ancient Geography, its seven climes and its maps — the tradition al-Idrisi inherited and
+                      corrected.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="py-3.5">
+                <a href="/blog/gerardus-mercator/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      Gerardus Mercator: The Mapmaker Who Gave the Sea Its Map
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      How a Flemish cartographer re-engraved Ptolemy, built Europe’s finest globes and gave navigators
+                      straight-line compass courses.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="py-3.5">
+                <a href="/blog/william-smith/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      William Smith: The Lexicographer Who Put the Ancient World in Order
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      The nineteenth-century dictionaries and atlas that turned ancient and biblical geography into a
+                      reference shelf.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="py-3.5">
+                <a href="/blog/" class="group flex items-baseline justify-between gap-4">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      The Blog: all articles
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      Long-form guides to the people, techniques and objects behind historical maps.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-display text-2xl font-medium tracking-tight">Collections to browse</h3>
+            <ul class="mt-4 divide-y divide-line border-y border-line">
+              {
+                relatedCollections.map(({ slug, collection, pitch }) => (
+                  <li>
+                    <a href={`/collections/${slug}/`} class="group flex items-baseline justify-between gap-4 py-3.5">
+                      <span>
+                        <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                          {collection.title}
+                        </span>
+                        <span class="mt-1 block text-sm leading-relaxed text-muted">{pitch}</span>
+                      </span>
+                      <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                        {collection.items.length} maps
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <div class="paper-note mt-8 p-5">
+              <p class="eyebrow">Keep exploring</p>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Enjoyed this guide? Start from the
+                <a href="/collections/world-maps/" class="font-medium text-accent underline underline-offset-4 hover:text-ink">world maps collection</a>
+                or see how
+                <a href="/collections/ancient-geography/" class="font-medium text-accent underline underline-offset-4 hover:text-ink">ancient and classical geography</a>
+                in the archive turned the known world into something a reader could survey on paper.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

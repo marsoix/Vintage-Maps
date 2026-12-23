@@ -9,6 +9,7 @@ import {
 } from './blog';
 import { smithAssets, smithPost, smithWikidata } from './blog-william-smith';
 import { ptolemyAssets, ptolemyPost, ptolemyWikidata } from './blog-claudius-ptolemy';
+import { alIdrisiAssets, alIdrisiPost, alIdrisiWikidata } from './blog-al-idrisi';
 import { absoluteUrl } from './seo';
 
 const BLOG_NAME = `${SITE.name} Blog`;
@@ -536,6 +537,166 @@ export function ptolemyPersonJsonLd(canonical: string) {
     ],
     knowsLanguage: ['Ancient Greek'],
     sameAs: ptolemyWikidata.sameAs,
+  };
+}
+
+/** Article JSON-LD for the Al-Idrisi post (about the Person defined by alIdrisiPersonJsonLd). */
+export function alIdrisiArticleJsonLd(canonical: string) {
+  const personId = `${canonical}#person`;
+  const wikipedia = alIdrisiWikidata.wikipedia?.url ?? 'https://en.wikipedia.org/wiki/Muhammad_al-Idrisi';
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${canonical}#article`,
+    url: canonical,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    headline: alIdrisiPost.headline,
+    description: alIdrisiPost.description,
+    image: [
+      {
+        '@type': 'ImageObject',
+        url: absoluteUrl(alIdrisiPost.ogImage),
+        width: alIdrisiAssets.og.width,
+        height: alIdrisiAssets.og.height,
+        caption: alIdrisiPost.ogImageAlt,
+      },
+      {
+        '@type': 'ImageObject',
+        url: absoluteUrl(alIdrisiAssets.hero.src),
+        width: alIdrisiAssets.hero.width,
+        height: alIdrisiAssets.hero.height,
+        caption: alIdrisiPost.heroImageCaption,
+      },
+      {
+        '@type': 'ImageObject',
+        url: absoluteUrl(alIdrisiAssets.portrait.src),
+        width: alIdrisiAssets.portrait.width,
+        height: alIdrisiAssets.portrait.height,
+        caption: alIdrisiAssets.portrait.alt,
+      },
+    ],
+    datePublished: alIdrisiPost.datePublished,
+    dateModified: alIdrisiPost.dateModified,
+    inLanguage: 'en-US',
+    wordCount: alIdrisiPost.wordCount,
+    timeRequired: `PT${alIdrisiPost.readingMinutes}M`,
+    articleSection: alIdrisiPost.category,
+    genre: 'History of cartography',
+    keywords: alIdrisiPost.keywords.join(', '),
+    author: {
+      '@type': 'Organization',
+      name: alIdrisiPost.author.name,
+      url: absoluteUrl(alIdrisiPost.author.url),
+    },
+    publisher: organizationRef(),
+    isAccessibleForFree: true,
+    isPartOf: {
+      '@type': 'Blog',
+      '@id': `${BLOG_URL}#blog`,
+      name: BLOG_NAME,
+      url: BLOG_URL,
+    },
+    about: [
+      { '@type': 'Person', '@id': personId, name: 'Al-Idrisi' },
+      {
+        '@type': 'Thing',
+        name: 'Tabula Rogeriana',
+        sameAs: 'https://www.wikidata.org/wiki/Q1089336',
+      },
+      {
+        '@type': 'Thing',
+        name: 'Kitāb Nuzhat al-muštāq',
+        sameAs: 'https://www.wikidata.org/wiki/Q42191879',
+      },
+    ],
+    mentions: [
+      {
+        '@type': 'Thing',
+        name: 'Geographia nubiensis',
+      },
+      {
+        '@type': 'Person',
+        name: 'Roger II of Sicily',
+        sameAs: 'https://www.wikidata.org/wiki/Q193901',
+      },
+      {
+        '@type': 'Person',
+        name: 'Claudius Ptolemy',
+        sameAs: 'https://www.wikidata.org/wiki/Q34943',
+      },
+      {
+        '@type': 'Person',
+        name: 'Gerardus Mercator',
+        sameAs: 'https://www.wikidata.org/wiki/Q6353',
+      },
+      {
+        '@type': 'Person',
+        name: 'William Smith',
+        sameAs: 'https://www.wikidata.org/wiki/Q559411',
+      },
+    ],
+    citation: [wikipedia, 'https://www.wikidata.org/wiki/Q173441'],
+    isBasedOn: [wikipedia, 'https://www.wikidata.org/wiki/Q173441'],
+  };
+}
+
+/** Standalone Person JSON-LD for Al-Idrisi, built from the cached Wikidata facts. */
+export function alIdrisiPersonJsonLd(canonical: string) {
+  const person = alIdrisiWikidata.person;
+  const alternateNames = [person.name, ...person.aliases].filter(
+    (alias, index, all) => alias && all.indexOf(alias) === index && alias !== 'Al-Idrisi',
+  );
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${canonical}#person`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    name: 'Al-Idrisi',
+    givenName: 'Muhammad',
+    familyName: 'al-Idrisi',
+    alternateName: alternateNames,
+    description:
+      'Arab geographer and cartographer (c. 1100–1165/66) who served Roger II of Sicily and created the Tabula Rogeriana and the Book of Roger.',
+    image: {
+      '@type': 'ImageObject',
+      url: absoluteUrl(alIdrisiAssets.portrait.src),
+      width: alIdrisiAssets.portrait.width,
+      height: alIdrisiAssets.portrait.height,
+      caption: 'A later imaginary sketch of al-Idrisi (public domain)',
+    },
+    birthDate: person.birth?.iso ?? '1100',
+    deathDate: person.death?.iso ?? '1165',
+    birthPlace: {
+      '@type': 'Place',
+      name: 'Ceuta',
+      containedInPlace: { '@type': 'Place', name: 'Almoravid dynasty' },
+    },
+    deathPlace: {
+      '@type': 'Place',
+      name: person.deathPlace?.name ?? 'Sicily',
+      containedInPlace: { '@type': 'Place', name: 'Kingdom of Sicily' },
+    },
+    nationality: 'Arab',
+    jobTitle: ['Geographer', 'Cartographer', 'Scholar', 'Writer'],
+    knowsAbout: [
+      'Geography',
+      'Cartography',
+      'Medieval geography',
+      'Al-Andalus',
+      'Mediterranean world',
+      'Norman Sicily',
+      'Tabula Rogeriana',
+      'Kitāb Nuzhat al-muštāq',
+    ],
+    knowsLanguage: ['Arabic'],
+    notableWorks: person.notableWorks.map((work) => ({
+      '@type': 'CreativeWork',
+      name: work.name,
+      sameAs: `https://www.wikidata.org/wiki/${work.wikidata}`,
+    })),
+    sameAs: alIdrisiWikidata.sameAs,
   };
 }
 
