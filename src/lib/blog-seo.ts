@@ -38,7 +38,7 @@ export function blogIndexJsonLd(posts: BlogPostMeta[], canonical: string) {
     '@id': `${canonical}#blog`,
     name: BLOG_NAME,
     description:
-      'In-depth guides to cartographers, classical dictionaries, atlases and map projections, researched from open cultural heritage data.',
+      'In-depth guides to railway and route maps, atlases, world maps, military maps and 1970s maps, plus biographies of the cartographers and scholars behind them.',
     url: canonical,
     inLanguage: 'en-US',
     publisher: organizationRef(),

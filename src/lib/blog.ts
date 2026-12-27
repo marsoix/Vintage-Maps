@@ -109,11 +109,14 @@ export const mercatorPost: BlogPostMeta = {
 
 export const blogTopics = [
   { label: 'World maps', href: '/collections/world-maps/' },
-  { label: 'Ancient geography', href: '/collections/ancient-geography/' },
+  { label: 'Railway & route maps', href: '/collections/railway-route-maps/' },
+  { label: 'Military maps', href: '/collections/military-maps/' },
   { label: 'Atlases', href: '/collections/atlases/' },
+  { label: '1970s maps', href: '/collections/1970s/' },
   { label: 'Nautical charts', href: '/collections/nautical-charts/' },
   { label: '19th century', href: '/collections/19th-century/' },
   { label: 'City plans', href: '/collections/city-plans/' },
+  { label: 'Ancient geography', href: '/collections/ancient-geography/' },
 ];
 
 /** Section navigation. `id` values must match the headings in the article page. */

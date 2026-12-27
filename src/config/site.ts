@@ -133,6 +133,16 @@ export const DECADE_BLURBS: Record<string, string> = {
     'Mass tourism, motorways and new national atlases brought cartography into everyday life.',
   '1960s':
     'Specialist thematic maps, educational atlases and early computer plotting began to change the craft.',
+  '1970s':
+    'The last great age of the printed map: bold offset colour, metrication, new nations and the first Landsat and GPS-era tools.',
+  '1980s':
+    'Digital cartography arrives in the drawing office while glossy road atlases and city plans reach their widest audience.',
+  '1990s':
+    'Satellite navigation, desktop GIS and the first web maps begin to redraw how maps are made and used.',
+  '2000s':
+    'Web mapping, satellite imagery and open data turn the map from a printed sheet into a live, searchable layer.',
+  '2010s':
+    'Smartphones, open street data and interactive cartography put a map in every pocket — and keep vintage paper maps in demand.',
   'Early Maps':
     'Rare cartographic fragments from the earliest centuries of European print and manuscript culture.',
   Undated:

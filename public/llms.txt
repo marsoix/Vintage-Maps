@@ -1,6 +1,6 @@
 # Vintage Maps Archive
 
-> Vintage Maps Archive is a curated, static gallery of historical maps, atlases, nautical charts, city plans and celestial charts from open European cultural heritage collections. Each record preserves its source institution, license and original catalog link; the blog adds source-checked long-form guides built from cached Europeana, Wikidata and Open Library data.
+> Vintage Maps Archive is a curated, static gallery of historical maps, atlases, nautical charts, city plans and celestial charts from open European cultural heritage collections. Each record preserves its source institution, license and original catalog link; the blog adds source-checked long-form guides built from archived Europeana, Wikidata and Open Library data, plus editorial reference guides to railway and route maps, atlases, world maps, military maps and 1970s maps.
 
 All canonical URLs below use the production origin https://vintagemaps.online with trailing slashes on HTML pages. Cite these HTML pages rather than API endpoints, thumbnails or internal JSON shards.
 
@@ -8,34 +8,83 @@ All canonical URLs below use the production origin https://vintagemaps.online wi
 
 - [Home — map gallery](https://vintagemaps.online/): Search and filter every map by category, era, country, institution and license.
 - [Collections](https://vintagemaps.online/collections/): Index of all thematic and period collections.
-- [Blog](https://vintagemaps.online/blog/): Long-form guides to cartographers, astronomers, classical dictionaries, atlases and map projections.
-- [Al-Idrisi: The Geographer Who Drew the Known World for a Norman King](https://vintagemaps.online/blog/al-idrisi/): Biography of the Ceuta-born geographer at Roger II’s court in Palermo; the Tabula Rogeriana world map of 1154, Nuzhat al-mushtaq (the Book of Roger), Geographia nubiensis, an 18-item Europeana gallery, a reading list and an FAQ; about 26 minutes.
-- [Claudius Ptolemy: The Astronomer-Geographer Who Mapped the Known World](https://vintagemaps.online/blog/claudius-ptolemy/): Biography of the Alexandrian author of the Almagest, Geography and Tetrabiblos; the Analemma, Handy Tables, Optics and Harmonics; maps and printed editions from 1482 onward, an 18-item Europeana gallery, a reading list and an FAQ; about 28 minutes.
-- [Gerardus Mercator: The Mapmaker Who Gave the Sea Its Map](https://vintagemaps.online/blog/gerardus-mercator/): Biography, the 1569 world map and Mercator projection, the 1595 Atlas, a 22-item Europeana gallery, a reading list and an FAQ; about 24 minutes.
-- [William Smith: The Lexicographer Who Put the Ancient World in Order](https://vintagemaps.online/blog/william-smith/): Biography of the editor of the Dictionary of Greek and Roman Antiquities, Biography and Mythology, and Geography; the Bible and Christian dictionaries, British Library map plates, a 17-item Europeana gallery, a reading list and an FAQ; about 27 minutes.
+- [Blog](https://vintagemaps.online/blog/): All essays and guides, grouped into five topic hubs plus biographies of cartographers and scholars.
 - [About the archive](https://vintagemaps.online/about/): Sources, licensing, architecture and how to credit the archive.
 - [Sitemap](https://vintagemaps.online/sitemap.xml): XML index of all canonical HTML pages.
 
+## Blog topic hubs
+
+- [Railway & Route Maps](https://vintagemaps.online/blog/topics/railway-route-maps/): Four guides on railway and route mapping, from stagecoach strips and Bradshaw to junction diagrams and Beck's schematics.
+- [Atlases & Map Books](https://vintagemaps.online/blog/topics/atlases/): Four guides on the history, identification, types and collecting of atlases.
+- [World Maps & Planispheres](https://vintagemaps.online/blog/topics/world-maps/): Four guides on world map history, projections, phantom places and choosing a vintage world map.
+- [Military & Campaign Maps](https://vintagemaps.online/blog/topics/military-maps/): Four guides on the history of military mapping, reading military maps, First World War trench maps and star forts and siege maps.
+- [1970s Maps](https://vintagemaps.online/blog/topics/1970s-maps/): Four guides on 1970s map design, dating maps from the decade, road and tourist maps, and collecting.
+
+## Railway and route maps
+
+- [The History of Railway Maps: From First Lines to National Networks](https://vintagemaps.online/blog/history-of-railway-maps/): How railway maps evolved from stagecoach strips and Bradshaw's guides to national network maps, junction diagrams and Beck's London Underground diagram.
+- [How to Read a Railway Route Map: Strip Maps, Schematics and Timetables](https://vintagemaps.online/blog/how-to-read-railway-route-maps/): A practical guide to identifying the format and decoding line styles, stations, junctions, distances and timetables.
+- [Railway Atlases and Junction Diagrams: Mapping the Network in Print](https://vintagemaps.online/blog/railway-atlases-and-junction-diagrams/): Bradshaw, the Railway Clearing House, John Airey's junction diagrams, official guides and national timetable books.
+- [Collecting Vintage Railway and Route Maps: A Beginner's Guide](https://vintagemaps.online/blog/collecting-railway-and-route-maps/): What to collect, spotting reproductions, judging condition, value, storage and display.
+
+## Atlases
+
+- [What Is an Atlas? A History of the Map Book from Ptolemy to the Present](https://vintagemaps.online/blog/history-of-the-atlas/): From Ptolemy, Ortelius and Mercator to Blaeu's Atlas Maior, Stieler's Hand-Atlas and the modern atlas.
+- [How to Identify a Vintage Atlas: Editions, Imprints, Plates and Paper](https://vintagemaps.online/blog/how-to-identify-vintage-atlases/): How to date an atlas from its title page, imprint, list of maps, plate numbers, paper, printing and binding.
+- [Types of Atlases: World, National, School, Road, Pocket and Thematic](https://vintagemaps.online/blog/types-of-atlases/): The main kinds of atlas, their purposes and audiences, with archive examples.
+- [Collecting Antique Atlases: A Guide to Buying, Caring for and Enjoying Old Map Books](https://vintagemaps.online/blog/collecting-antique-atlases/): Buying, collation, condition, facsimiles, storage, display and insurance.
+
+## World maps
+
+- [The History of World Maps: From Ancient Babylon to the Digital Globe](https://vintagemaps.online/blog/history-of-world-maps/): Babylonian, Greek, medieval, Renaissance, Dutch, nineteenth-century, satellite-era and digital world maps.
+- [Map Projections Explained: Why Every Flat World Map Distorts the Earth](https://vintagemaps.online/blog/map-projections-explained/): Mercator, Gall–Peters, Robinson, Equal Earth, Mollweide and azimuthal projections; conformal vs equal-area; Web Mercator.
+- [Terra Australis to El Dorado: Phantom Places on Old World Maps](https://vintagemaps.online/blog/mythical-places-on-old-world-maps/): Terra Australis, El Dorado, the Island of California, Frisland, Hy-Brasil, Prester John and the Strait of Anian.
+- [How to Choose a Vintage World Map: A Buyer's Guide to Eras, Styles and Display](https://vintagemaps.online/blog/vintage-world-maps-buying-guide/): Eras and styles, originals vs reproductions, prices, condition, framing and display.
+
+## Military maps
+
+- [The History of Military Maps: From Siege Plans to Satellite Imagery](https://vintagemaps.online/blog/history-of-military-maps/): From Renaissance fortress plans and Vauban to general staffs, trench maps, D-Day, Cold War city plans and GPS.
+- [How to Read Military Maps: Symbols, Grids, Scales and Situation Maps](https://vintagemaps.online/blog/how-to-read-military-maps/): Marginal information, scales, contours, MGRS grid references, NATO unit symbols, phase lines and situation maps.
+- [Trench Maps of the First World War: How the Western Front Was Surveyed and Drawn](https://vintagemaps.online/blog/world-war-one-trench-maps/): Ordnance Survey, GSGS, Royal Engineers field survey, aerial photography, sound ranging and trench-map reading.
+- [Star Forts and Siege Maps: How Early Modern Military Engineers Drew a War](https://vintagemaps.online/blog/star-forts-and-siege-maps/): Trace italienne fortifications, Vauban's sieges, plans, sections and prospects, and the archive's Portuguese fortification drawings.
+
+## 1970s maps
+
+- [Maps of the 1970s: How a Decade of Change Reshaped Cartography](https://vintagemaps.online/blog/maps-of-the-1970s/): Design, metrication, new nations, oil shocks, Landsat, early GPS satellites and Vignelli's 1972 subway map.
+- [How to Date a Map from the 1970s: Clues, Codes and Cartographic Giveaways](https://vintagemaps.online/blog/how-to-date-1970s-maps/): Printer's codes, renamings, currencies, units, postcodes, barcodes, fonts and transport clues for dating maps.
+- [The Folded Map Decade: Road, City and Tourist Maps of the 1970s](https://vintagemaps.online/blog/1970s-road-and-travel-maps/): Oil shocks, speed limits, motorways, city plans, Eastern Bloc tourist mapping and folded-map design.
+- [Collecting Maps from the 1970s: What to Look For and How to Keep It](https://vintagemaps.online/blog/collecting-1970s-maps/): What to collect, originals vs retro reprints, condition, value, storage and display.
+
+## Cartographers and scholars
+
+- [Al-Idrisi: The Geographer Who Drew the Known World for a Norman King](https://vintagemaps.online/blog/al-idrisi/): Biography of the Ceuta-born geographer at Roger II's court in Palermo; the Tabula Rogeriana world map of 1154, Nuzhat al-mushtaq (the Book of Roger), Geographia nubiensis, an 18-item Europeana gallery, a reading list and an FAQ; about 26 minutes.
+- [Claudius Ptolemy: The Astronomer-Geographer Who Mapped the Known World](https://vintagemaps.online/blog/claudius-ptolemy/): Biography of the Alexandrian author of the Almagest, Geography and Tetrabiblos; maps and printed editions from 1482 onward, an 18-item Europeana gallery, a reading list and an FAQ; about 28 minutes.
+- [Gerardus Mercator: The Mapmaker Who Gave the Sea Its Map](https://vintagemaps.online/blog/gerardus-mercator/): Biography, the 1569 world map and Mercator projection, the 1595 Atlas, a 22-item Europeana gallery, a reading list and an FAQ; about 24 minutes.
+- [William Smith: The Lexicographer Who Put the Ancient World in Order](https://vintagemaps.online/blog/william-smith/): Biography of the editor of the Dictionary of Greek and Roman Antiquities, Biography and Mythology, and Geography; British Library map plates, a 17-item Europeana gallery, a reading list and an FAQ; about 27 minutes.
+
 ## Key collections
 
-- [World Maps & Planispheres](https://vintagemaps.online/collections/world-maps/): Global maps from Ptolemaic reconstructions and Renaissance planispheres to hemisphere and polar projections.
-- [Atlases & Map Books](https://vintagemaps.online/collections/atlases/): Bound map collections and atlas plates from the sixteenth century onward.
+- [World Maps & Planispheres](https://vintagemaps.online/collections/world-maps/): Global maps from Ptolemaic reconstructions and Renaissance planispheres to hemisphere and polar projections, including five editions of Gotha's Chart of the World on Mercator's Projection.
+- [Railway & Route Maps](https://vintagemaps.online/collections/railway-route-maps/): Route diagrams for railways, canals, roads and stagecoach lines, from an 1848 German post-and-railway map to twentieth-century city plans.
+- [Atlases & Map Books](https://vintagemaps.online/collections/atlases/): Bound map collections and atlas plates from the seventeenth century onward.
+- [Military & Campaign Maps](https://vintagemaps.online/collections/military-maps/): Battle plans, campaign maps, fortress surveys and frontier maps, including 1790s Portuguese fortification drawings and an 1882 Egyptian war-theatre map.
+- [Maps from the 1970s](https://vintagemaps.online/collections/1970s/): Pécs and Baranya county maps (1971–1978) from Csorba Győző Library, Pécs, with postal and photographic ephemera of the decade.
 - [Nautical Charts](https://vintagemaps.online/collections/nautical-charts/): Sea charts, portolan-style coastlines and harbor surveys made for navigation.
 - [City Plans & Views](https://vintagemaps.online/collections/city-plans/): Urban plans, bird's-eye views and fortification surveys.
 - [Ancient & Classical Geography](https://vintagemaps.online/collections/ancient-geography/): Reconstructions of the ancient world, Ptolemy's geography and maps of classical places.
 - [Celestial & Cosmological](https://vintagemaps.online/collections/celestial-maps/): Star charts, lunar maps and cosmographical diagrams.
-- [Maps from the 16th Century](https://vintagemaps.online/collections/16th-century/): Discovery-era coastlines, new continents and the first printed atlases.
-- [Maps from the 17th Century](https://vintagemaps.online/collections/17th-century/): Dutch golden-age atlases, wall maps and sea charts.
+- [Maps from the 16th Century](https://vintagemaps.online/collections/16th-century/) and [Maps from the 17th Century](https://vintagemaps.online/collections/17th-century/): Discovery-era and Dutch golden-age maps.
 
 ## Canonical citation policy
 
 - Always cite and link the canonical HTML URL, not this file, a thumbnail, an API endpoint or an internal JSON shard. Every HTML page URL in this file is a canonical destination with a trailing slash.
+- Each topic guide has a hub page (for example <https://vintagemaps.online/blog/topics/world-maps/>) and its article page; cite the article page for specific claims and the hub for an overview of the topic.
 - For Al-Idrisi, cite <https://vintagemaps.online/blog/al-idrisi/>. For Claudius Ptolemy, cite <https://vintagemaps.online/blog/claudius-ptolemy/>. For Mercator, cite <https://vintagemaps.online/blog/gerardus-mercator/>. For William Smith, cite <https://vintagemaps.online/blog/william-smith/>. No separate Markdown editions are published today; if digests are ever added they will be linked here as auxiliary reading only, and the HTML essays remain the canonical references. This file is only a routing overview.
-- Cite the page title and site name as published, for example "Gerardus Mercator: The Mapmaker Who Gave the Sea Its Map · Vintage Maps Archive".
+- Cite the page title and site name as published, for example "The History of Railway Maps: From First Lines to National Networks · Vintage Maps Archive".
 - When quoting a map record or gallery item, keep the contributing institution and rights statement shown on the record page.
 
 ## Data and rights
 
 - Map metadata, images and rights labels come from Europeana and its contributing institutions; reuse is governed by the license on each record.
-- Blog research is cached at build time from Europeana, Wikidata (Q173441 for Al-Idrisi, Q34943 for Ptolemy, Q6353 for Mercator and Q559411 for William Smith), Wikipedia and Open Library; the HTML pages are pre-rendered and make no metadata API requests at view time.
-- Some book links are Amazon Associates affiliate links.
+- The cartographer and scholar biographies use research cached at build time from Europeana, Wikidata, Wikipedia and Open Library. The topic guides are editorial reference articles checked against the sources listed on each page, with hero images from Wikimedia Commons or Europeana under the licences shown in each caption. The HTML pages are pre-rendered and make no metadata API requests at view time.
+- Some book and wall-art links are Amazon Associates affiliate links.

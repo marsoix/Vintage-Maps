@@ -1,0 +1,541 @@
+﻿---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MapTile from '../../components/MapTile.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ArticleToc from '../../components/blog/ArticleToc.astro';
+import { SITE } from '../../config/site';
+import { getMapById } from '../../lib/maps';
+import { getCollectionBySlug } from '../../lib/collections';
+import { breadcrumbJsonLd } from '../../lib/seo';
+import { faqJsonLd } from '../../lib/blog-seo';
+import { collectionPath, mapPath } from '../../lib/format';
+import {
+  buildToc,
+  entryReadingMinutes,
+  entryWordCount,
+  getBlogCluster,
+  getPostIndex,
+  guideArticleJsonLd,
+  hubPath,
+  postPath,
+  resolveRelatedPosts,
+  toPostCard,
+} from '../../lib/blog-hub';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('blog');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+const cluster = getBlogCluster(data.cluster);
+const card = toPostCard(entry);
+const { Content, headings } = await render(entry);
+
+const index = await getPostIndex();
+const related = resolveRelatedPosts(data.relatedPosts, index, entry.id);
+const clusterGuides = index.guides
+  .filter((guide) => guide.cluster === cluster.id)
+  .sort((a, b) => a.published.localeCompare(b.published) || a.title.localeCompare(b.title));
+const clusterPosition = clusterGuides.findIndex((guide) => guide.slug === entry.id);
+const previousGuide = clusterPosition > 0 ? clusterGuides[clusterPosition - 1] : null;
+const nextGuide = clusterPosition >= 0 && clusterPosition < clusterGuides.length - 1 ? clusterGuides[clusterPosition + 1] : null;
+
+const canonical = new URL(postPath(entry.id), SITE.url).toString();
+const hubUrl = hubPath(cluster.slug);
+const path = postPath(entry.id);
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: cluster.shortName, href: hubUrl },
+  { name: data.title, href: path },
+];
+
+const faq = data.faq.map((item, i) => ({
+  id: `faq-${i + 1}`,
+  question: item.question,
+  answer: item.answer,
+}));
+
+const toc = buildToc(headings, {
+  timeline: data.timeline.length,
+  books: data.books.length,
+  faq: faq.length,
+});
+
+const jsonLd = [
+  guideArticleJsonLd({ card, cluster, canonical, sources: data.sources }),
+  faqJsonLd(faq, canonical),
+  breadcrumbJsonLd(crumbs),
+];
+
+const wordCount = entryWordCount(entry);
+const readingMinutes = entryReadingMinutes(entry);
+
+const featuredMaps = data.featuredMapIds.map((id) => {
+  const item = getMapById(id);
+  if (!item) throw new Error(`Unknown featured map "${id}" in blog guide "${entry.id}"`);
+  return item;
+});
+
+const collection = getCollectionBySlug(cluster.collectionSlug);
+const relatedCollections = index.guides.length
+  ? cluster.relatedClusters
+      .map((id) => getBlogCluster(id))
+      .map((relatedCluster) => ({
+        cluster: relatedCluster,
+        collection: getCollectionBySlug(relatedCluster.collectionSlug),
+      }))
+      .filter((item): item is { cluster: typeof cluster; collection: NonNullable<typeof item.collection> } =>
+        Boolean(item.collection),
+      )
+  : [];
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+const publishedLabel = formatDate(data.published);
+const modifiedLabel = formatDate(data.updated);
+---
+
+<BaseLayout
+  title={data.seoTitle ?? data.title}
+  description={data.description}
+  image={data.og.src}
+  imageAlt={data.og.alt}
+  type="article"
+  canonical={canonical}
+  publishedTime={data.published}
+  modifiedTime={data.updated}
+  articleSection={cluster.name}
+  tags={data.tags}
+  jsonLd={jsonLd}
+>
+  <!-- ============================== HERO ============================== -->
+  <header class="border-b border-line">
+    <div class="mx-auto max-w-[1440px] px-5 py-9 sm:px-8 sm:py-12">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div class="max-w-4xl">
+          <p class="eyebrow">Blog · {cluster.name}</p>
+          <h1 class="display-title mt-4 text-[clamp(2.4rem,5.2vw,4.5rem)]">{data.title}</h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{data.dek}</p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          By <span class="text-ink">{card.author.name}</span>
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Published <time datetime={data.published} class="text-ink">{publishedLabel}</time>
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          <span class="text-ink">{readingMinutes} min</span> read
+        </p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          Updated <time datetime={data.updated}>{modifiedLabel}</time>
+        </p>
+      </div>
+
+      <div class="mt-5 flex flex-wrap gap-2">
+        <a href={hubUrl} class="chip">{cluster.name}</a>
+        {collection && <a href={collectionPath(collection.slug)} class="chip">{collection.title} collection</a>}
+        {data.tags
+          .filter((tag) => tag.toLowerCase() !== cluster.shortName.toLowerCase())
+          .slice(0, 3)
+          .map((tag) => <span class="chip">{tag}</span>)}
+      </div>
+    </div>
+  </header>
+
+  <div>
+    <!-- ============================== HERO FIGURE ============================== -->
+    <div class="mx-auto max-w-[1440px] px-5 pt-8 sm:px-8 sm:pt-10">
+      <figure class="paper-note p-3 sm:p-5">
+        <img
+          src={data.hero.src}
+          alt={data.hero.alt}
+          width={data.hero.width}
+          height={data.hero.height}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          class="h-auto w-full"
+        />
+        <figcaption class="mt-4 flex flex-col gap-1 border-t border-line px-1 pt-3 text-[13px] leading-relaxed text-muted sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          <span class="max-w-4xl">{data.hero.caption}</span>
+          <a
+            href={data.hero.source}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent"
+          >
+            {data.hero.credit} ↗
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- ============================== TL;DR + KEY FACTS ============================== -->
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8">
+      <div class="mx-auto mt-10 grid max-w-5xl gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <section aria-labelledby="tldr-heading" class="paper-note p-5 sm:p-7">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="tldr-heading" class="eyebrow">TL;DR · Summary</h2>
+            <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">3 sentences</span>
+          </div>
+          <p class="mt-3 font-display text-xl leading-relaxed tracking-tight text-ink sm:text-[1.28rem] sm:leading-[1.55]">
+            {data.tldr}
+          </p>
+        </section>
+
+        <section aria-labelledby="key-facts-heading" class="paper-note p-5 sm:p-7">
+          <h2 id="key-facts-heading" class="eyebrow">Key facts</h2>
+          <table class="mt-3 w-full border-collapse text-left text-sm leading-snug">
+            <caption class="sr-only">Key facts about {data.title}</caption>
+            <tbody class="divide-y divide-line">
+              {
+                data.keyFacts.map((fact) => (
+                  <tr>
+                    <th
+                      scope="row"
+                      class="w-[7.25rem] py-2.5 pr-4 align-top font-mono text-[9px] font-normal uppercase tracking-[0.14em] text-muted"
+                    >
+                      {fact.label}
+                    </th>
+                    <td class="py-2.5" set:html={fact.value} />
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- ============================== BODY + ASIDE ============================== -->
+      <div class="mx-auto mt-14 grid max-w-5xl gap-12 pb-16 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
+        <article class="article-body min-w-0">
+          <details class="paper-note mb-10 p-5 lg:hidden">
+            <summary class="eyebrow cursor-pointer select-none">In this guide · {toc.length} sections</summary>
+            <ol class="not-prose mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
+              {
+                toc.map((item, i) => (
+                  <li>
+                    <a href={`#${item.id}`} class="flex gap-2 text-muted transition-colors hover:text-accent">
+                      <span class="pt-0.5 font-mono text-[10px] tabular-nums text-ochre" aria-hidden="true">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+          </details>
+
+          <Content />
+
+          <AdSlot placement="in-article" class="my-12" label="Advertisement" />
+
+          {
+            data.timeline.length > 0 && (
+              <section aria-labelledby="timeline">
+                <h2 id="timeline">Timeline</h2>
+                <p>A quick chronological overview of the people, maps and events discussed in this guide.</p>
+                <ol class="not-prose relative mt-8 space-y-0 border-l border-line pl-6 sm:pl-8">
+                  {data.timeline.map((item) => (
+                    <li class="relative pb-8 last:pb-0">
+                      <span
+                        class="absolute -left-[1.85rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-paper bg-ochre sm:-left-[2.35rem]"
+                        aria-hidden="true"
+                      />
+                      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ochre">{item.year}</p>
+                      <h3 class="mt-1 font-display text-xl font-medium leading-snug tracking-tight text-ink sm:text-[1.35rem]">
+                        {item.title}
+                      </h3>
+                      <p class="mt-1.5 text-[15px] leading-relaxed text-muted sm:text-base">{item.body}</p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )
+          }
+
+          {
+            data.books.length > 0 && (
+              <section aria-labelledby="further-reading">
+                <h2 id="further-reading">Further reading</h2>
+                <p>Books and reference works that reward a closer look if you want to take this subject further.</p>
+                <ul class="not-prose mt-6 divide-y divide-line border-y border-line">
+                  {data.books.map((book) => (
+                    <li class="grid gap-1 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-5">
+                      <div>
+                        <p class="font-display text-lg font-medium leading-snug tracking-tight text-ink">{book.title}</p>
+                        {book.note && <p class="mt-1 text-[15px] leading-relaxed text-muted">{book.note}</p>}
+                      </div>
+                      {book.author && (
+                        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{book.author}</p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          <section aria-labelledby="faq">
+            <h2 id="faq">Frequently asked questions</h2>
+            <p>Short answers to the questions readers ask most about {cluster.shortName.toLowerCase()}.</p>
+            <div class="not-prose mt-8 divide-y divide-line border-y border-line">
+              {
+                faq.map((item, i) => (
+                  <div class="grid gap-2 py-5 sm:grid-cols-[2rem_minmax(0,1fr)] sm:gap-4">
+                    <span class="pt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ochre" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div>
+                      <h3 id={item.id} class="scroll-mt-28 font-display text-xl font-medium leading-snug tracking-tight text-ink">
+                        {item.question}
+                      </h3>
+                      <p class="mt-2 text-base leading-relaxed text-muted">{item.answer}</p>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <section aria-labelledby="sources">
+            <h2 id="sources">Sources and credits</h2>
+            <p>
+              The facts in this guide were checked against the reference works, institutional collections and catalogues
+              listed below. Museum, library and archive records are the best place to verify dates, titles and rights
+              statements for individual maps.
+            </p>
+            <ul class="not-prose mt-6 space-y-4">
+              {
+                data.sources.map((source) => (
+                  <li class="border-l-2 border-line pl-4">
+                    <a
+                      href={source.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-display text-lg font-medium text-ink hover:text-accent"
+                    >
+                      {source.label} ↗
+                    </a>
+                    <p class="mt-1 text-sm leading-relaxed text-muted">{source.note}</p>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="mt-6 text-sm leading-relaxed text-muted">
+              <strong>Images.</strong> The hero image is {data.hero.credit}. Gallery thumbnails and map records in the
+              archive remain with their contributing institutions and keep the licence shown on each record. Book covers
+              and third-party images referenced in the text belong to their respective owners.
+            </p>
+            <p class="text-sm leading-relaxed text-muted">
+              <strong>How this guide was made.</strong> This is an editorial reference article written for the Vintage
+              Maps Archive and checked against the sources above. Archive map records referenced in the text are real
+              items in the collection; titles and dates follow each institution’s catalogue metadata.
+            </p>
+          </section>
+        </article>
+
+        <aside class="hidden lg:block" aria-label="Article sidebar">
+          <div class="sticky top-24 space-y-5">
+            <ArticleToc items={toc} class="toc-scroll max-h-[calc(100vh-7.5rem)] overflow-y-auto" />
+            <AdSlot placement="sidebar" format="rectangle" />
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== RELATED READING / EXPLORE MORE ============================== -->
+  <section id="explore" class="border-t border-line bg-surface/30">
+    <div class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16">
+      <div class="mx-auto max-w-5xl">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+          <div>
+            <p class="eyebrow">Related reading</p>
+            <h2 class="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">Explore more</h2>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-muted">
+            Maps from the archive that illustrate this guide, the topic hub where it belongs, and related articles to
+            read next.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+              <h3 class="font-display text-2xl font-medium tracking-tight">In the archive</h3>
+              {
+                collection && (
+                  <a
+                    href={collectionPath(collection.slug)}
+                    class="font-mono text-[10px] uppercase tracking-[0.14em] text-accent transition-colors hover:text-ink"
+                  >
+                    All {collection.items.length} maps →
+                  </a>
+                )
+              }
+            </div>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+              These records from the {collection?.title ?? cluster.name} collection show the maps discussed above at
+              first hand. Each links to its full record, source institution and licence.
+            </p>
+            <div class="mt-5 grid gap-5 sm:grid-cols-2">
+              {featuredMaps.map((item) => <MapTile item={item} />)}
+            </div>
+
+            <h3 class="mt-10 font-display text-2xl font-medium tracking-tight">Continue reading</h3>
+            <ul class="mt-4 divide-y divide-line border-y border-line">
+              {
+                related.map((post) => (
+                  <li>
+                    <a href={postPath(post.slug)} class="group flex items-baseline justify-between gap-4 py-3.5">
+                      <span>
+                        <span class="block font-display text-lg font-medium leading-snug tracking-tight transition-colors group-hover:text-accent">
+                          {post.title}
+                        </span>
+                        <span class="mt-1 block text-sm leading-relaxed text-muted">{post.description}</span>
+                        <span class="mt-1.5 block font-mono text-[9px] uppercase tracking-[0.12em] text-ochre">
+                          {post.category} · {post.readingMinutes} min read
+                        </span>
+                      </span>
+                      <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">
+                        →
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+              <li>
+                <a href="/blog/" class="group flex items-baseline justify-between gap-4 py-3.5">
+                  <span>
+                    <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                      The Blog: all articles
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted">
+                      Every guide and essay in the journal, grouped by topic.
+                    </span>
+                  </span>
+                  <span class="font-mono text-xs text-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-display text-2xl font-medium tracking-tight">More in {cluster.shortName.toLowerCase()}</h3>
+            <ul class="mt-4 divide-y divide-line border-y border-line">
+              {
+                clusterGuides
+                  .filter((guide) => guide.slug !== entry.id)
+                  .map((guide) => (
+                    <li>
+                      <a href={postPath(guide.slug)} class="group flex items-baseline justify-between gap-4 py-3.5">
+                        <span>
+                          <span class="block font-display text-lg font-medium leading-snug tracking-tight transition-colors group-hover:text-accent">
+                            {guide.title}
+                          </span>
+                          <span class="mt-1 block text-sm leading-relaxed text-muted">{guide.dek}</span>
+                        </span>
+                        <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                          {guide.readingMinutes} min
+                        </span>
+                      </a>
+                    </li>
+                  ))
+              }
+            </ul>
+
+            <div class="paper-note mt-6 p-5">
+              <p class="eyebrow">Topic hub</p>
+              <a
+                href={hubUrl}
+                class="mt-2 block font-display text-xl font-medium tracking-tight text-ink hover:text-accent"
+              >
+                {cluster.name} →
+              </a>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                The hub collects every guide in this topic, the key questions answered and the matching collection in
+                the archive.
+              </p>
+            </div>
+
+            {
+              relatedCollections.length > 0 && (
+                <div class="mt-8">
+                  <h3 class="font-display text-xl font-medium tracking-tight">Collections to browse</h3>
+                  <ul class="mt-3 divide-y divide-line border-y border-line">
+                    {relatedCollections.map(({ cluster: relatedCluster, collection: relatedCollection }) => (
+                      <li>
+                        <a
+                          href={collectionPath(relatedCollection.slug)}
+                          class="group flex items-baseline justify-between gap-4 py-3.5"
+                        >
+                          <span>
+                            <span class="block font-display text-lg font-medium tracking-tight transition-colors group-hover:text-accent">
+                              {relatedCollection.title}
+                            </span>
+                            <span class="mt-1 block text-sm leading-relaxed text-muted">
+                              {relatedCluster.dek}
+                            </span>
+                          </span>
+                          <span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                            {relatedCollection.items.length} maps
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            }
+          </div>
+        </div>
+
+        {
+          (previousGuide || nextGuide) && (
+            <nav aria-label={`More guides in ${cluster.name}`} class="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
+              {previousGuide ? (
+                <a href={postPath(previousGuide.slug)} class="map-frame group flex flex-col p-5">
+                  <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">← Previous in {cluster.shortName}</span>
+                  <span class="mt-2 font-display text-xl font-medium leading-snug tracking-tight transition-colors group-hover:text-accent">
+                    {previousGuide.title}
+                  </span>
+                </a>
+              ) : (
+                <span aria-hidden="true" />
+              )}
+              {nextGuide && (
+                <a href={postPath(nextGuide.slug)} class="map-frame group flex flex-col p-5 sm:text-right">
+                  <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">Next in {cluster.shortName} →</span>
+                  <span class="mt-2 font-display text-xl font-medium leading-snug tracking-tight transition-colors group-hover:text-accent">
+                    {nextGuide.title}
+                  </span>
+                </a>
+              )}
+            </nav>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

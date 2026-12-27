@@ -18,7 +18,7 @@ The site is fully static: no backend, database, accounts or tracking. It deploys
 - JSON-LD (`Map`, `CollectionPage`, `BreadcrumbList`, `WebSite`), dynamic Open Graph/Twitter tags, `sitemap.xml` (plus `sitemap-index.xml`) and `robots.txt`.
 - Pinterest-ready metadata and save buttons on cards, modal and detail pages.
 - Cloudflare Pages `_headers` file with caching and security defaults.
-- A static `/blog/` with long-form guides (Gerardus Mercator and William Smith), build-time cached reference data (Europeana, Wikidata, Open Library), a public `/llms.txt` and optional Google AdSense slots.
+- A static `/blog/` with five topic hubs and 20 in-depth guides (railway and route maps, atlases, world maps, military maps and 1970s maps), four long-form biographies (Al-Idrisi, Ptolemy, Mercator and William Smith), build-time cached reference data (Europeana, Wikidata, Open Library), a public `/llms.txt` and optional Google AdSense slots.
 
 ## Scalable gallery index
 
@@ -186,6 +186,39 @@ Gallery records reproduce each contributing institution's rights label and
 link to the Europeana record. Open Library covers are hot-linked; titles
 without a cover show a typographic placeholder. Wikipedia-derived facts are
 attributed under CC BY-SA 4.0.
+
+### Topic guides (railway maps, atlases, world maps, military maps, 1970s maps)
+
+Next to the biographies, the blog publishes 20 data-driven reference guides:
+four each for railway and route maps, atlases, world maps, military maps and
+1970s maps.
+
+- **Content** lives in `src/content/blog/<slug>.md` (Markdown body plus YAML
+  frontmatter: title, SEO title, description, cluster, dates, TL;DR, key facts,
+  hero/OG images, featured map ids, related posts, FAQ, timeline, sources and
+  further reading). The schema is `src/content.config.ts`.
+- **Clusters and helpers** live in `src/lib/blog-hub.ts`: five topic
+  definitions, post cards, reading-time calculation, TOC building and the
+  `Article`, `CollectionPage`/`Blog` and FAQ JSON-LD builders.
+- **Pages:** `src/pages/blog/[slug].astro` renders each guide (hero, TL;DR,
+  key facts, Markdown body, timeline, FAQ, sources, related archive maps,
+  related posts, previous/next in the cluster).
+  `src/pages/blog/topics/[slug].astro` renders the five pillar hubs at
+  `/blog/topics/<cluster>/`. `src/pages/blog/index.astro` lists every guide by
+  topic alongside the biographies.
+- **Internal linking:** collection pages (`src/pages/collections/[slug].astro`)
+  list the guides and biographies that belong to them; each guide links back
+  to its hub, its collection, archive map records (`/map/<id>/`) and sibling or
+  cross-topic guides.
+- **Images:** `scripts/fetch-blog-images.mjs` (`npm run blog:images`) fetches
+  each public-domain source image (Wikimedia Commons or a Europeana archive
+  record), crops the 1600×900 hero and renders the 1200×630 Open Graph card
+  into `public/blog/`. The outputs are committed, so the build stays offline.
+- **Checks:** `npm run check:blog` validates frontmatter, featured map ids,
+  related posts and in-body links against the archive data. After a build,
+  `npm run check:links` verifies every internal link and on-page anchor in
+  `dist/`, and `npm run check:links:external` additionally probes external
+  source URLs.
 
 ### Optional AdSense
 
