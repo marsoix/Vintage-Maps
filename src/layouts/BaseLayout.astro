@@ -19,6 +19,12 @@ interface Props {
   modifiedTime?: string;
   articleSection?: string;
   tags?: string[];
+  /**
+   * Render a self-contained page: no global header/footer, no third-party font
+   * stylesheet and no ad code. Use the `minimal-header` and `minimal-footer`
+   * named slots to supply page-specific chrome.
+   */
+  minimal?: boolean;
 }
 
 const {
@@ -34,13 +40,14 @@ const {
   modifiedTime,
   articleSection,
   tags = [],
+  minimal = false,
 } = Astro.props;
 
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE.url).toString();
 const imageUrl = absoluteUrl(image);
 const fullTitle = pageTitle(title);
 const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const adsenseClient = (import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '').trim();
+const adsenseClient = minimal ? '' : (import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '').trim();
 ---
 
 <!doctype html>
@@ -93,12 +100,18 @@ const adsenseClient = (import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '').trim();
       )
     }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    {
+      !minimal && (
+        <>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+          <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"
+            rel="stylesheet"
+          />
+        </>
+      )
+    }
 
     <script is:inline>
       (() => {
@@ -121,10 +134,10 @@ const adsenseClient = (import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '').trim();
     >
       {SITE.ui.skipToContent}
     </a>
-    <Header />
+    {minimal ? <slot name="minimal-header" /> : <Header />}
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    {minimal ? <slot name="minimal-footer" /> : <Footer />}
   </body>
 </html>

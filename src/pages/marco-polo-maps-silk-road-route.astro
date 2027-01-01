@@ -1,0 +1,348 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArchiveGallery from '../components/marco-polo/ArchiveGallery.tsx';
+import SilkRoadExplorer from '../components/marco-polo/SilkRoadExplorer.tsx';
+import { SITE } from '../config/site';
+import { breadcrumbJsonLd } from '../lib/seo';
+import {
+  MARCO_POLO_CRUMBS,
+  MARCO_POLO_PAGE,
+  MARCO_POLO_TOC,
+  marcoPoloArticleJsonLd,
+  marcoPoloFaqJsonLd,
+} from '../lib/marco-polo';
+
+const canonical = new URL(MARCO_POLO_PAGE.path, SITE.url).toString();
+const jsonLd = [
+  marcoPoloArticleJsonLd(canonical),
+  marcoPoloFaqJsonLd(canonical),
+  breadcrumbJsonLd(MARCO_POLO_CRUMBS),
+];
+
+const europeanaKey = (import.meta.env.PUBLIC_EUROPEANA_API_KEY ?? '').trim() || 'api2demo';
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+const publishedLabel = formatDate(MARCO_POLO_PAGE.datePublished);
+const modifiedLabel = formatDate(MARCO_POLO_PAGE.dateModified);
+
+const tocLabels = ['Mapmaking', 'Route & waypoints', 'Overland vs. sea', 'FAQ'];
+---
+
+<BaseLayout
+  title={MARCO_POLO_PAGE.seoTitle}
+  description={MARCO_POLO_PAGE.description}
+  image={MARCO_POLO_PAGE.ogImage}
+  imageAlt={MARCO_POLO_PAGE.ogImageAlt}
+  type="article"
+  canonical={canonical}
+  publishedTime={MARCO_POLO_PAGE.datePublished}
+  modifiedTime={MARCO_POLO_PAGE.dateModified}
+  articleSection={MARCO_POLO_PAGE.section}
+  tags={[...MARCO_POLO_PAGE.tags]}
+  jsonLd={jsonLd}
+  minimal
+>
+  <!-- ============================== MINIMAL HEADER ============================== -->
+  <header
+    slot="minimal-header"
+    class="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85"
+  >
+    <div class="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-5 py-3 sm:px-8">
+      <a href="#top" class="group flex min-w-0 items-center gap-3" aria-label="Vintage Maps Archive — back to top">
+        <span
+          class="flex h-9 w-9 shrink-0 items-center justify-center border border-line-strong bg-surface text-accent"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.3">
+            <circle cx="12" cy="12" r="8.5"></circle>
+            <path d="m15.4 8.6-2 4.8-4.8 2 2-4.8 4.8-2Z" fill="currentColor" stroke="none"></path>
+            <path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="min-w-0">
+          <span
+            class="block truncate font-display text-[1.02rem] font-medium leading-tight tracking-tight text-ink transition-colors group-hover:text-accent sm:text-[1.08rem]"
+          >
+            Vintage Maps Archive
+          </span>
+          <span class="block font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Cartographic journal</span>
+        </span>
+      </a>
+      <nav aria-label="Primary" class="flex shrink-0 items-center gap-1 sm:gap-2">
+        <a
+          href="/collections/"
+          class="px-2 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent sm:px-3 sm:tracking-[0.14em]"
+        >
+          Collections
+        </a>
+        <a
+          href="/collections/atlases/"
+          class="border border-line-strong px-2.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink transition-colors hover:border-accent hover:text-accent sm:px-3 sm:tracking-[0.14em]"
+        >
+          <span class="sm:hidden">Atlases</span>
+          <span class="hidden sm:inline">Atlases &amp; Map Books</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <article id="top" class="pb-2">
+    <!-- ============================== HERO ============================== -->
+    <header class="border-b border-line">
+      <div class="mx-auto max-w-[1280px] px-5 pb-8 pt-7 sm:px-8 sm:pb-10 sm:pt-9">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            <li>
+              <a href="/collections/" class="transition-colors hover:text-accent">Collections</a>
+            </li>
+            <li aria-hidden="true" class="text-line-strong">/</li>
+            <li>
+              <a href="/collections/atlases/" class="transition-colors hover:text-accent">Atlases &amp; Map Books</a>
+            </li>
+            <li aria-hidden="true" class="text-line-strong">/</li>
+            <li aria-current="page" class="text-ink">Marco Polo Maps</li>
+          </ol>
+        </nav>
+
+        <div class="mt-7 max-w-4xl">
+          <p class="eyebrow">History of cartography · 1271–1295</p>
+          <h1 class="display-title mt-4 text-balance text-[clamp(2.25rem,5vw,4.25rem)]">
+            Marco Polo Maps (1271–1295): Exploring the Silk Road Through Medieval Cartography
+          </h1>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            By <span class="text-ink">{MARCO_POLO_PAGE.author}</span>
+          </p>
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            Published <time datetime={MARCO_POLO_PAGE.datePublished} class="text-ink">{publishedLabel}</time>
+          </p>
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            <span class="text-ink">{MARCO_POLO_PAGE.readingMinutes} min</span> read
+          </p>
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            Updated <time datetime={MARCO_POLO_PAGE.dateModified}>{modifiedLabel}</time>
+          </p>
+        </div>
+
+        <nav aria-label="On this page" class="mt-5 flex flex-wrap items-center gap-2">
+          <span class="mr-1 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">On this page</span>
+          {
+            MARCO_POLO_TOC.map((entry, index) => (
+              <a href={`#${entry.id}`} class="chip" title={entry.label}>
+                <span class="tabular-nums text-ochre" aria-hidden="true">
+                  0{index + 1}
+                </span>
+                {tocLabels[index] ?? entry.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <!-- ============================== HERO FIGURE ============================== -->
+    <div class="mx-auto max-w-[1280px] px-5 pt-7 sm:px-8 sm:pt-9">
+      <figure class="paper-note p-3 sm:p-5">
+        <img
+          src={MARCO_POLO_PAGE.hero.src}
+          alt={MARCO_POLO_PAGE.hero.alt}
+          width={MARCO_POLO_PAGE.hero.width}
+          height={MARCO_POLO_PAGE.hero.height}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          class="h-auto w-full"
+        />
+        <figcaption
+          class="mt-4 flex flex-col gap-1 border-t border-line px-1 pt-3 text-[13px] leading-relaxed text-muted sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+        >
+          <span class="max-w-4xl">
+            <span class="text-ink">The Catalan Atlas (1375)</span>, attributed to Abraham Cresques and workshop. Public
+            domain.
+          </span>
+          <span class="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em]">Six illuminated panels · 1375</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- ============================== ARTICLE INTRO ============================== -->
+    <div class="mx-auto max-w-[1280px] px-5 pt-10 sm:px-8 sm:pt-12">
+      <div class="article-body mx-auto max-w-3xl">
+        <p>
+          Few journeys reshaped European geography as profoundly as Marco Polo’s 24-year expedition across Asia. When the
+          Venetian merchant returned from the court of Kublai Khan in 1295, Europe’s understanding of the East was still
+          rooted in mythical <em>mappae mundi</em>. Over the next two centuries, cartographers translated Polo’s dictated
+          travels (<em>Il Milione</em>) into some of the most famous nautical charts and world atlases ever drawn.
+        </p>
+        <p>
+          In this guide, explore digitized archival records alongside modern geographic data to trace how medieval
+          mapmakers turned travelers' tales into navigable routes. Browse more historical cartography in our <a
+            href="/collections/">Vintage Maps Archive Collections</a
+          > and our curated <a href="/collections/atlases/">Atlases &amp; Map Books</a>.
+        </p>
+
+        <!-- ============================== SECTION 1 ============================== -->
+        <h2 id="how-marco-polo-changed-medieval-mapmaking">How Marco Polo Changed Medieval Mapmaking</h2>
+        <p>
+          Before the late 13th century, European world maps prioritized theological symbolism over physical distance.
+          Marco Polo’s account introduced <strong>observable geography</strong> to Western cartographers: distances
+          measured in days of travel, port cities along the Indian Ocean, and inland trade hubs across the Mongol Empire.
+        </p>
+        <p>Three landmark cartographic shifts directly reflect Polo’s legacy:</p>
+        <ol>
+          <li>
+            <strong>The Catalan Atlas (1375):</strong> Created by Majorcan cartographer Abraham Cresques, it is one of the
+            earliest surviving maps to illustrate the Polo caravan crossing Central Asia along the Silk Road, directly
+            citing <em>The Travels of Marco Polo</em>.
+          </li>
+          <li>
+            <strong>The Fra Mauro Map (c. 1450):</strong> Drawn in Venice—Polo's hometown—this monumental world map rejected
+            traditional sea-locked views of the Indian Ocean and explicitly referenced places Polo described in China (<em
+              >Cathay</em
+            >) and Southeast Asia.
+          </li>
+          <li>
+            <strong>Age of Discovery Influence:</strong> Printed editions of Polo’s travels were heavily annotated by
+            explorers like Christopher Columbus, who relied on medieval estimates of the distance from Europe to <em
+              >Cipangu</em
+            > (Japan).
+          </li>
+        </ol>
+      </div>
+
+      <!-- ============================== LIVE ARCHIVE GALLERY ============================== -->
+      <div class="mx-auto mt-9 max-w-[1180px]">
+        <ArchiveGallery client:load apiKey={europeanaKey} />
+      </div>
+
+      <!-- ============================== SECTION 2 ============================== -->
+      <div class="article-body mx-auto mt-2 max-w-3xl">
+        <h2 id="route-breakdown">Interactive Route Breakdown: Historical vs. Modern Place Names</h2>
+        <p>
+          Tracing a 13th-century itinerary requires translating medieval names into modern geography. Below is a
+          comparison of the major waypoints along Marco Polo’s outbound and return journeys, enriched with historical
+          context and modern coordinates:
+        </p>
+      </div>
+
+      <!-- ============================== WAYPOINT TABLE + INTERACTIVE MAP ============================== -->
+      <div class="mx-auto mt-7 max-w-[1180px]">
+        <SilkRoadExplorer client:load />
+      </div>
+
+      <!-- ============================== SECTION 3 ============================== -->
+      <div class="article-body mx-auto mt-2 max-w-3xl">
+        <h2 id="overland-vs-maritime">The Overland Route vs. The Maritime Return</h2>
+        <ul>
+          <li>
+            <strong>The Outbound Caravan (1271–1275):</strong> Facing treacherous deserts like the Taklamakan and the harsh
+            Pamir Mountains, the Polo party relied on the <em>Pax Mongolica</em>—a period of relative stability across
+            Eurasia that allowed merchants with golden tablets (<em>paiza</em>) to travel safely under imperial protection.
+          </li>
+          <li>
+            <strong>The Maritime Silk Road (1292–1295):</strong> Rather than risking the shifting politics of Central Asia
+            again, Polo escorted a Mongol princess by sea from southern China through the South China Sea, the Strait of
+            Malacca, around India, and back into the Persian Gulf.
+          </li>
+        </ul>
+
+        <!-- ============================== FAQ ============================== -->
+        <h2 id="faq">Frequently Asked Questions (FAQ)</h2>
+
+        <h3>Did Marco Polo actually draw maps himself?</h3>
+        <p>
+          No original maps drawn by Marco Polo are known to survive. Instead, he dictated his memories to writer
+          Rustichello da Pisa while imprisoned in Genoa in 1298. Later cartographers—particularly in Majorca and
+          Venice—mapped his geographic descriptions onto portolan charts and world atlases.
+        </p>
+
+        <h3>Why do vintage maps of Asia look stretched east-to-west?</h3>
+        <p>
+          Medieval European mapmakers lacked accurate longitudinal measurement tools (such as marine chronometers, invented
+          centuries later). Because Polo described journeys in "days traveled," cartographers consistently overestimated
+          the width of Asia, making it appear much closer to Europe by sea.
+        </p>
+
+        <h3>Where can I browse more digitized medieval atlases?</h3>
+        <p>
+          You can explore hundreds of open cultural heritage charts, world maps, and bound folios inside our <a
+            href="/collections/">Vintage Maps Collections</a
+          > and <a href="/collections/atlases/">Historical Atlases Archive</a>.
+        </p>
+      </div>
+
+      <!-- ============================== CONTINUE EXPLORING ============================== -->
+      <aside class="mx-auto mt-12 max-w-[1180px]" aria-label="Continue exploring the archive">
+        <div class="paper-note grid gap-6 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+          <div>
+            <p class="eyebrow">Continue exploring</p>
+            <h2 class="mt-2 font-display text-2xl font-medium tracking-tight text-ink sm:text-[1.85rem]">
+              From Polo’s itinerary to the atlas shelf
+            </h2>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+              Browse the wider archive of historical cartography, or step straight into bound atlases and map books.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="/collections/" class="btn btn-primary">Browse collections</a>
+            <a href="/collections/atlases/" class="btn">Explore atlases</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <!-- ============================== MINIMAL FOOTER ============================== -->
+  <footer slot="minimal-footer" class="mt-20 border-t border-line">
+    <div class="mx-auto grid max-w-[1280px] gap-8 px-5 py-10 sm:px-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
+      <div class="max-w-md">
+        <p class="font-display text-xl font-medium tracking-tight text-ink">Vintage Maps Archive</p>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Historical cartography from the age of exploration. Open cultural heritage, catalogued and mapped for curious
+          readers.
+        </p>
+      </div>
+      <nav aria-label="Footer" class="flex flex-col gap-2.5 md:items-end">
+        <a
+          href="/collections/"
+          class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent"
+        >
+          Browse all collections →
+        </a>
+        <a
+          href="/collections/atlases/"
+          class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent"
+        >
+          Atlases &amp; map books →
+        </a>
+        <a
+          href="#top"
+          class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent"
+        >
+          Back to top ↑
+        </a>
+      </nav>
+    </div>
+    <div class="border-t border-line">
+      <div
+        class="mx-auto flex max-w-[1280px] flex-col gap-2 px-5 py-5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8"
+      >
+        <span>© 2027 Vintage Maps Archive · Editorial guide</span>
+        <span>
+          Published <time datetime={MARCO_POLO_PAGE.datePublished}>{publishedLabel}</time> · Updated <time
+            datetime={MARCO_POLO_PAGE.dateModified}
+            >{modifiedLabel}</time
+          >
+        </span>
+      </div>
+    </div>
+  </footer>
+</BaseLayout>
