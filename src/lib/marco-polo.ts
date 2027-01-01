@@ -1,4 +1,5 @@
 import { SITE } from '../config/site';
+import type { BlogPostMeta } from '../types/blog';
 import { absoluteUrl } from './seo';
 
 export const MARCO_POLO_PAGE = {
@@ -143,6 +144,51 @@ export function marcoPoloArticleJsonLd(canonical: string) {
       { '@type': 'Person', name: 'Rustichello da Pisa' },
       { '@type': 'Person', name: 'Christopher Columbus' },
     ],
+  };
+}
+
+/** Card copy for the standalone guide's entry in the /blog/ index listing. */
+export const MARCO_POLO_INDEX_CARD = {
+  href: MARCO_POLO_PAGE.path,
+  title: MARCO_POLO_PAGE.title,
+  excerpt: MARCO_POLO_PAGE.description,
+  category: 'Interactive route guide',
+  published: MARCO_POLO_PAGE.datePublished,
+  modified: MARCO_POLO_PAGE.dateModified,
+  readingMinutes: MARCO_POLO_PAGE.readingMinutes,
+  thumbnail: MARCO_POLO_PAGE.ogImage,
+  thumbnailWidth: MARCO_POLO_PAGE.ogImageWidth,
+  thumbnailHeight: MARCO_POLO_PAGE.ogImageHeight,
+  thumbnailAlt: MARCO_POLO_PAGE.ogImageAlt,
+  tags: ['Marco Polo', 'Silk Road'],
+} as const;
+
+/** Blog-listing metadata for the standalone guide, used by the /blog/ JSON-LD. */
+export function marcoPoloIndexJsonLdPost(): BlogPostMeta {
+  return {
+    slug: 'marco-polo-maps-silk-road-route',
+    path: MARCO_POLO_PAGE.path,
+    title: MARCO_POLO_PAGE.title,
+    seoTitle: MARCO_POLO_PAGE.seoTitle,
+    headline: MARCO_POLO_PAGE.title,
+    dek: MARCO_POLO_PAGE.description,
+    description: MARCO_POLO_PAGE.description,
+    datePublished: MARCO_POLO_PAGE.datePublished,
+    dateModified: MARCO_POLO_PAGE.dateModified,
+    readingMinutes: MARCO_POLO_PAGE.readingMinutes,
+    wordCount: 640,
+    category: MARCO_POLO_INDEX_CARD.category,
+    tags: [...MARCO_POLO_PAGE.tags],
+    keywords: [...MARCO_POLO_PAGE.keywords],
+    author: { name: MARCO_POLO_PAGE.author, url: '/about/' },
+    heroImage: MARCO_POLO_PAGE.hero.src,
+    heroImageAlt: MARCO_POLO_PAGE.hero.alt,
+    heroImageCaption:
+      'The Catalan Atlas (1375), attributed to Abraham Cresques and workshop, Bibliothèque nationale de France, Paris. Public domain.',
+    ogImage: MARCO_POLO_PAGE.ogImage,
+    ogImageAlt: MARCO_POLO_PAGE.ogImageAlt,
+    featuredMapIds: [],
+    relatedCollectionSlugs: ['atlases'],
   };
 }
 

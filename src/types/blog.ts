@@ -187,6 +187,8 @@ export interface TocEntry {
 
 export interface BlogPostMeta {
   slug: string;
+  /** Canonical path when the guide lives outside `/blog/<slug>/` (e.g. a standalone route). */
+  path?: string;
   /** Short title used in cards and navigation. */
   title: string;
   /** SEO / Open Graph title, without the site suffix. */

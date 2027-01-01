@@ -43,21 +43,24 @@ export function blogIndexJsonLd(posts: BlogPostMeta[], canonical: string) {
     inLanguage: 'en-US',
     publisher: organizationRef(),
     isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
-    blogPost: posts.map((post) => ({
-      '@type': 'BlogPosting',
-      '@id': `${absoluteUrl(`/blog/${post.slug}/`)}#article`,
-      headline: post.headline,
-      description: post.description,
-      url: absoluteUrl(`/blog/${post.slug}/`),
-      datePublished: post.datePublished,
-      dateModified: post.dateModified,
-      image: absoluteUrl(post.ogImage),
-      author: {
-        '@type': 'Organization',
-        name: post.author.name,
-        url: absoluteUrl(post.author.url),
-      },
-    })),
+    blogPost: posts.map((post) => {
+      const path = post.path ?? `/blog/${post.slug}/`;
+      return {
+        '@type': 'BlogPosting',
+        '@id': `${absoluteUrl(path)}#article`,
+        headline: post.headline,
+        description: post.description,
+        url: absoluteUrl(path),
+        datePublished: post.datePublished,
+        dateModified: post.dateModified,
+        image: absoluteUrl(post.ogImage),
+        author: {
+          '@type': 'Organization',
+          name: post.author.name,
+          url: absoluteUrl(post.author.url),
+        },
+      };
+    }),
   };
 }
 
